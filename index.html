@@ -32,7 +32,7 @@
     
     <link rel="stylesheet" href="theme.css?v=158">
     <link rel="stylesheet" href="css/tailwind.css?v=158">
-    <link rel="stylesheet" href="css/index.css?v=169">
+    <link rel="stylesheet" href="css/index.css?v=170">
     <link rel="stylesheet" href="css/dala.css?v=158">
     <link rel="stylesheet" href="css/nav-shared.css?v=158">
     <link rel="stylesheet" href="css/dala-polish.css?v=164">
@@ -385,6 +385,10 @@
                     <ol class="od-top-list" id="odTopKills">
                         <li class="od-top-empty">Cargando ranking…</li>
                     </ol>
+                    <div class="od-top-grip" role="separator" tabindex="0" aria-orientation="horizontal"
+                         aria-label="Mostrar más o menos jugadores del top" aria-valuemin="5" aria-valuemax="10" aria-valuenow="5">
+                        <span class="od-top-grip__bar" aria-hidden="true"></span>
+                    </div>
                 </article>
 
                 <article class="od-top-card" data-top="money" aria-labelledby="odTopMoneyTitle">
@@ -400,6 +404,10 @@
                     <ol class="od-top-list" id="odTopMoney">
                         <li class="od-top-empty">Cargando ranking…</li>
                     </ol>
+                    <div class="od-top-grip" role="separator" tabindex="0" aria-orientation="horizontal"
+                         aria-label="Mostrar más o menos jugadores del top" aria-valuemin="5" aria-valuemax="10" aria-valuenow="5">
+                        <span class="od-top-grip__bar" aria-hidden="true"></span>
+                    </div>
                 </article>
 
                 <article class="od-top-card" data-top="hours" aria-labelledby="odTopHoursTitle">
@@ -415,6 +423,10 @@
                     <ol class="od-top-list" id="odTopHours">
                         <li class="od-top-empty">Cargando ranking…</li>
                     </ol>
+                    <div class="od-top-grip" role="separator" tabindex="0" aria-orientation="horizontal"
+                         aria-label="Mostrar más o menos jugadores del top" aria-valuemin="5" aria-valuemax="10" aria-valuenow="5">
+                        <span class="od-top-grip__bar" aria-hidden="true"></span>
+                    </div>
                 </article>
             </div>
         </section>
@@ -2634,71 +2646,243 @@ function toggleLang() {
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
 
+        var TOP_SLOTS = 10;     // posiciones que se pintan siempre
+        var TOP_ROWS_MIN = 5;   // filas visibles por defecto
+        var TOP_ROWS_MAX = 10;  // filas visibles al agrandar
+
+        // Fila de un hueco vacio: mantiene el numero de posicion pero sin
+        // nombre ni valor, para que el top siempre muestre 10 sitios.
+        function filaVacia(posicion) {
+            var item = document.createElement('li');
+            item.className = 'od-top-row is-empty';
+            item.setAttribute('data-rank', String(posicion));
+
+            var rango = document.createElement('span');
+            rango.className = 'od-top-rank';
+            rango.textContent = posicion;
+
+            var avatar = document.createElement('span');
+            avatar.className = 'od-top-avatar od-top-avatar--empty';
+            avatar.setAttribute('aria-hidden', 'true');
+
+            var texto = document.createElement('span');
+            texto.className = 'od-top-name od-top-name--empty';
+            texto.textContent = '—';
+
+            var valor = document.createElement('span');
+            valor.className = 'od-top-value od-top-value--empty';
+            valor.textContent = '—';
+
+            item.appendChild(rango);
+            item.appendChild(avatar);
+            item.appendChild(texto);
+            item.appendChild(valor);
+            return item;
+        }
+
+        function filaJugador(fila, tipo) {
+            var nombre = limpiarNombre(fila.name);
+            var item = document.createElement('li');
+            item.className = 'od-top-row';
+            item.setAttribute('data-rank', String(fila.position));
+            // Entrada escalonada: cada fila aparece un poco despues.
+            item.style.animationDelay = Math.min(Math.max(fila.position - 1, 0), 9) * 45 + 'ms';
+
+            var rango = document.createElement('span');
+            rango.className = 'od-top-rank';
+            rango.textContent = fila.position;
+
+            var avatar = document.createElement('img');
+            avatar.className = 'od-top-avatar';
+            avatar.alt = '';
+            avatar.width = 28;
+            avatar.height = 28;
+            avatar.loading = 'lazy';
+            avatar.decoding = 'async';
+            // El servidor no es premium: los UUID no existen en Mojang,
+            // asi que mc-heads solo resuelve las cabezas por nombre.
+            avatar.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nombre) + '/56';
+            avatar.onerror = function () {
+                this.onerror = null;
+                this.src = avatarInicial(nombre);
+            };
+
+            var texto = document.createElement('span');
+            texto.className = 'od-top-name';
+            texto.textContent = nombre;
+            texto.title = nombre;
+
+            var valor = document.createElement('span');
+            valor.className = 'od-top-value';
+            valor.textContent = formatearValor(fila.value, tipo);
+
+            item.appendChild(rango);
+            item.appendChild(avatar);
+            item.appendChild(texto);
+            item.appendChild(valor);
+            return item;
+        }
+
         function pintarTop(lista, filas, tipo) {
             if (!lista) return;
             while (lista.firstChild) lista.removeChild(lista.firstChild);
 
-            if (!filas || !filas.length) {
-                var vacio = document.createElement('li');
-                vacio.className = 'od-top-empty';
+            // Indexa los jugadores por posicion para respetar huecos.
+            var porPosicion = {};
+            (filas || []).forEach(function (fila) {
+                var p = Number(fila.position);
+                if (p >= 1 && p <= TOP_SLOTS) porPosicion[p] = fila;
+            });
 
-                var vacioTitulo = document.createElement('span');
-                vacioTitulo.className = 'od-top-empty__title';
-                vacioTitulo.textContent = 'Sin datos todavía';
-
-                var vacioPista = document.createElement('span');
-                vacioPista.className = 'od-top-empty__hint';
-                vacioPista.textContent = 'Aparecerá cuando haya actividad en el servidor';
-
-                vacio.appendChild(vacioTitulo);
-                vacio.appendChild(vacioPista);
-                lista.appendChild(vacio);
-                return;
+            for (var i = 1; i <= TOP_SLOTS; i++) {
+                lista.appendChild(porPosicion[i] ? filaJugador(porPosicion[i], tipo) : filaVacia(i));
             }
 
-            filas.forEach(function (fila) {
-                var nombre = limpiarNombre(fila.name);
-                var item = document.createElement('li');
-                item.className = 'od-top-row';
-                item.setAttribute('data-rank', String(fila.position));
-                // Entrada escalonada: cada fila aparece un poco despues.
-                item.style.animationDelay = Math.min(Math.max(fila.position - 1, 0), 9) * 45 + 'ms';
+            var card = lista.closest('.od-top-card');
+            if (card) aplicarAltura(card, true);
+        }
 
-                var rango = document.createElement('span');
-                rango.className = 'od-top-rank';
-                rango.textContent = fila.position;
+        /* ------------------------------------------------------------------
+           Redimensionado del top con la barra del pie.
+           La lista contiene siempre las 10 filas; su max-height decide
+           cuantas se ven. Por defecto 5; arrastrando la barra hacia arriba
+           se agranda hasta 10 y hacia abajo se reduce otra vez a 5.
+           ------------------------------------------------------------------ */
+        function altoParaFilas(lista, filas) {
+            var primera = lista.querySelector('.od-top-row');
+            if (!primera) return null;
+            var estilo = window.getComputedStyle(lista);
+            var padTop = parseFloat(estilo.paddingTop) || 0;
+            var altoFila = primera.offsetHeight || 42;
+            return padTop + filas * altoFila;
+        }
 
-                var avatar = document.createElement('img');
-                avatar.className = 'od-top-avatar';
-                avatar.alt = '';
-                avatar.width = 28;
-                avatar.height = 28;
-                avatar.loading = 'lazy';
-                avatar.decoding = 'async';
-                // El servidor no es premium: los UUID no existen en Mojang,
-                // asi que mc-heads solo resuelve las cabezas por nombre.
-                avatar.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nombre) + '/56';
-                avatar.onerror = function () {
-                    this.onerror = null;
-                    this.src = avatarInicial(nombre);
-                };
+        function estadoTarjeta(card) {
+            if (!card._odTopEstado) {
+                card._odTopEstado = { filas: TOP_ROWS_MIN, arrastrando: false, filasFlotante: null };
+            }
+            return card._odTopEstado;
+        }
 
-                var texto = document.createElement('span');
-                texto.className = 'od-top-name';
-                texto.textContent = nombre;
-                texto.title = nombre;
+        function aplicarAltura(card, sinAnimacion) {
+            var lista = card.querySelector('.od-top-list');
+            var grip = card.querySelector('.od-top-grip');
+            if (!lista) return;
+            var estado = estadoTarjeta(card);
+            var alto = altoParaFilas(lista, estado.filas);
+            if (alto == null) return;
 
-                var valor = document.createElement('span');
-                valor.className = 'od-top-value';
-                valor.textContent = formatearValor(fila.value, tipo);
+            if (sinAnimacion) lista.style.transition = 'none';
+            lista.style.maxHeight = alto + 'px';
+            if (sinAnimacion) {
+                void lista.offsetHeight; // fuerza el reflow
+                lista.style.transition = '';
+            }
 
-                item.appendChild(rango);
-                item.appendChild(avatar);
-                item.appendChild(texto);
-                item.appendChild(valor);
-                lista.appendChild(item);
+            if (grip) {
+                grip.setAttribute('aria-valuenow', String(estado.filas));
+                grip.setAttribute('aria-valuetext', 'Mostrando ' + estado.filas + ' de ' + TOP_SLOTS + ' jugadores');
+            }
+            card.classList.toggle('is-clipped', estado.filas < TOP_SLOTS);
+        }
+
+        function fijarFilas(card, filas) {
+            var estado = estadoTarjeta(card);
+            estado.filas = Math.min(TOP_ROWS_MAX, Math.max(TOP_ROWS_MIN, Math.round(filas)));
+            aplicarAltura(card, false);
+        }
+
+        function inicializarGrip(card) {
+            var grip = card.querySelector('.od-top-grip');
+            var lista = card.querySelector('.od-top-list');
+            if (!grip || !lista || grip._odTopListo) return;
+            grip._odTopListo = true;
+
+            var estado = estadoTarjeta(card);
+            var inicioY = 0;
+            var inicioFilas = TOP_ROWS_MIN;
+            var altoFila = 42;
+            var movido = false;
+
+            grip.addEventListener('pointerdown', function (e) {
+                if (e.button != null && e.button !== 0) return;
+                var primera = lista.querySelector('.od-top-row');
+                if (!primera) return;
+                estado.arrastrando = true;
+                inicioY = e.clientY;
+                inicioFilas = estado.filas;
+                altoFila = primera.offsetHeight || 42;
+                movido = false;
+                lista.style.transition = 'none';
+                try { grip.setPointerCapture(e.pointerId); } catch (err) { }
+                e.preventDefault();
+            });
+
+            grip.addEventListener('pointermove', function (e) {
+                if (!estado.arrastrando) return;
+                var delta = inicioY - e.clientY; // arriba = agrandar
+                if (Math.abs(delta) > 3) movido = true;
+                var estilo = window.getComputedStyle(lista);
+                var padTop = parseFloat(estilo.paddingTop) || 0;
+                var filas = inicioFilas + delta / altoFila;
+                filas = Math.min(TOP_ROWS_MAX, Math.max(TOP_ROWS_MIN, filas));
+                lista.style.maxHeight = (padTop + filas * altoFila) + 'px';
+                estado.filasFlotante = filas;
+            });
+
+            function terminar(e) {
+                if (!estado.arrastrando) return;
+                estado.arrastrando = false;
+                lista.style.transition = '';
+                try { grip.releasePointerCapture(e.pointerId); } catch (err) { }
+                if (!movido) {
+                    // Un toque sin arrastrar alterna entre 5 y 10.
+                    fijarFilas(card, estado.filas >= TOP_ROWS_MAX ? TOP_ROWS_MIN : TOP_ROWS_MAX);
+                } else {
+                    fijarFilas(card, estado.filasFlotante != null ? estado.filasFlotante : estado.filas);
+                }
+                estado.filasFlotante = null;
+            }
+
+            grip.addEventListener('pointerup', terminar);
+            grip.addEventListener('pointercancel', terminar);
+
+            grip.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+                    fijarFilas(card, estado.filas + 1);
+                    e.preventDefault();
+                } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+                    fijarFilas(card, estado.filas - 1);
+                    e.preventDefault();
+                } else if (e.key === 'Home') {
+                    fijarFilas(card, TOP_ROWS_MIN);
+                    e.preventDefault();
+                } else if (e.key === 'End') {
+                    fijarFilas(card, TOP_ROWS_MAX);
+                    e.preventDefault();
+                } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                    fijarFilas(card, estado.filas >= TOP_ROWS_MAX ? TOP_ROWS_MIN : TOP_ROWS_MAX);
+                    e.preventDefault();
+                }
             });
         }
+
+        function inicializarTops() {
+            document.querySelectorAll('.od-top-card').forEach(function (card) {
+                inicializarGrip(card);
+                aplicarAltura(card, true);
+            });
+        }
+
+        var reajusteTimer = null;
+        window.addEventListener('resize', function () {
+            if (reajusteTimer) clearTimeout(reajusteTimer);
+            reajusteTimer = setTimeout(function () {
+                document.querySelectorAll('.od-top-card').forEach(function (card) {
+                    aplicarAltura(card, true);
+                });
+            }, 120);
+        });
 
         function cargarTops() {
             var config = window.SITE_CONFIG || {};
@@ -2734,10 +2918,15 @@ function toggleLang() {
                 });
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', cargarTops);
-        } else {
+        function iniciarTops() {
+            inicializarTops();
             cargarTops();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', iniciarTops);
+        } else {
+            iniciarTops();
         }
     })();
 </script>
