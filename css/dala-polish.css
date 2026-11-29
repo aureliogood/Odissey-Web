@@ -554,8 +554,11 @@ footer a:hover {
   stroke-width: 2 !important;
   stroke-linecap: round !important;
 }
-.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle__icon {
-  transform: rotate(90deg);
+/* Al abrir el menu el icono NO se gira: girar una hamburguesa 90 grados la
+   convierte en tres barras verticales, que no significa nada. El estado ya lo
+   comunica aria-expanded y el propio panel abierto. */
+.mobile-nav-toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.12) !important;
 }
 @media (max-width: 860px) {
   .od-header-inner,

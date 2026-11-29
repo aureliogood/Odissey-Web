@@ -414,3 +414,15 @@ input[type="range"] {
     max-height: 40px !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   El atributo hidden tiene que ganar siempre.
+   Muchas paginas marcan elementos con hidden desde JavaScript
+   (perfilBannerImg, btnAvatar, btnBanner...) pero su CSS lleva
+   display:block o display:flex, que gana al estilo del navegador. Resultado:
+   la imagen rota del banner y los botones de "cambiar foto/banner" seguian
+   visibles en el perfil publico de otro jugador.
+   --------------------------------------------------------------------------- */
+[hidden] {
+  display: none !important;
+}

@@ -43,7 +43,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="css/dala.css?v=147">
     <link rel="stylesheet" href="css/nav-shared.css?v=2">
-    <link rel="stylesheet" href="css/dala-polish.css?v=163">
+    <link rel="stylesheet" href="css/dala-polish.css?v=164">
         <script type="application/ld+json">
 {
 "@context":  "https://schema.org",
@@ -112,7 +112,7 @@
     <script src="js/seguro.js?v=155"></script>
     <script src="js/animacion.js?v=157"></script>
 <script src="js/mobile-nav.js?v=1" defer></script>
-<link rel="stylesheet" href="css/odissey-brand.css?v=1">
+<link rel="stylesheet" href="css/odissey-brand.css?v=3">
     <link rel="stylesheet" href="css/footer-links.css?v=1">
 <link rel="stylesheet" href="css/staff-flip.css?v=7">
     <link rel="stylesheet" href="css/auth.css?v=151">
@@ -448,7 +448,7 @@
         style="background-color: rgba(var(--od-marine-darker-rgb), 0.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);" aria-label="Diálogo">
         <button class="absolute top-6 right-6 text-white text-4xl hover:text-marine-accent transition-colors font-bold z-10" onclick="closeLightbox()" aria-label="&amp;times;">&times;</button>
         <div class="flex flex-col items-center max-w-4xl w-full">
-            <img id="lightboxImg" src="" alt="Build" width="1280" height="720" class="max-h-[75vh] w-auto max-w-full rounded-2xl shadow-2xl border-2 border-marine-accent object-contain">
+            <img id="lightboxImg" alt="Build" width="1280" height="720" class="max-h-[75vh] w-auto max-w-full rounded-2xl shadow-2xl border-2 border-marine-accent object-contain">
             <p id="lightboxCap" class="mt-4 text-center text-text-light font-medium text-base md:text-lg"></p>
         </div>
     </div>
@@ -1981,7 +1981,10 @@ function toggleLang() {
                 const g = localStorage.getItem('odissey_theme');
                 if (g === 'light' || g === 'dark') return g;
             } catch (e) { }
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+            /* El tema claro esta a medio hacer: muchas secciones llevan texto blanco
+               fijo y quedarian invisibles sobre fondo blanco. Hasta terminarlo, la
+               web se queda en oscuro aunque el sistema prefiera claro. El boton de
+               tema (cuando exista) sigue pudiendo guardar 'light' a mano. */
             return 'dark';
         }
         function applyTheme() {
@@ -2047,8 +2050,8 @@ function toggleLang() {
   <div class="cb-head">🍪</div>
   <div class="cb-text"></div>
   <div class="cb-actions">
-    <button type="button" class="cb-btn cb-decline" data-cb="decline" data-i18n="cb_decline" aria-label="Botón"></button>
-    <button type="button" class="cb-btn cb-accept" data-cb="accept" data-i18n="cb_accept" aria-label="Botón"></button>
+    <button type="button" class="cb-btn cb-decline" data-cb="decline" data-i18n="cb_decline"></button>
+    <button type="button" class="cb-btn cb-accept" data-cb="accept" data-i18n="cb_accept"></button>
   </div>
 </div>
 <script>
