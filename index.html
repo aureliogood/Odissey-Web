@@ -2820,7 +2820,10 @@ function toggleLang() {
 
             grip.addEventListener('pointermove', function (e) {
                 if (!estado.arrastrando) return;
-                var delta = inicioY - e.clientY; // arriba = agrandar
+                // La barra sigue al dedo: arrastrar hacia abajo agranda el
+                // cuadro y hacia arriba lo reduce. Asi el borde inferior se
+                // mueve pegado al puntero y no al reves.
+                var delta = e.clientY - inicioY;
                 if (Math.abs(delta) > 3) movido = true;
                 var estilo = window.getComputedStyle(lista);
                 var padTop = parseFloat(estilo.paddingTop) || 0;
@@ -2848,11 +2851,12 @@ function toggleLang() {
             grip.addEventListener('pointercancel', terminar);
 
             grip.addEventListener('keydown', function (e) {
-                if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
-                    fijarFilas(card, estado.filas + 1);
-                    e.preventDefault();
-                } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+                if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                    // Mismo sentido que arrastrar: arriba reduce.
                     fijarFilas(card, estado.filas - 1);
+                    e.preventDefault();
+                } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                    fijarFilas(card, estado.filas + 1);
                     e.preventDefault();
                 } else if (e.key === 'Home') {
                     fijarFilas(card, TOP_ROWS_MIN);
