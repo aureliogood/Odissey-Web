@@ -702,11 +702,11 @@
     // Volver de conectar Discord: el servidor deja el token en la URL
     const params = new URLSearchParams(location.search);
     if (params.get('discord_linked')) {
-      history.replaceState({}, '', location.pathname);
+      history.replaceState({}, '', (typeof window.ODISSEY_URL_VISIBLE === 'function' ? window.ODISSEY_URL_VISIBLE(['discord_linked', 'discord_error']) : location.pathname + location.hash));
       avisar('Discord conectado.', 'es-ok');
     }
     if (params.get('discord_error')) {
-      history.replaceState({}, '', location.pathname);
+      history.replaceState({}, '', (typeof window.ODISSEY_URL_VISIBLE === 'function' ? window.ODISSEY_URL_VISIBLE(['discord_linked', 'discord_error']) : location.pathname + location.hash));
       avisar('No se pudo conectar Discord.', 'es-error');
     }
 

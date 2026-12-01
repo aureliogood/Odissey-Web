@@ -107,6 +107,7 @@
 <!-- Turnstile: se carga la ULTIMA para ganar por cascada a dala.css. -->
     <link rel="stylesheet" href="css/turnstile.css?v=147">
     <link rel="stylesheet" href="css/responsive.css?v=2">
+    <script src="/js/rutas.js?v=1"></script>
     <script src="js/seguro.js?v=155"></script>
     <script src="js/animacion.js?v=157"></script>
 <script src="js/mobile-nav.js?v=1" defer></script>
@@ -936,7 +937,7 @@ try {
             const token = params.get('discord_session');
             const error = params.get('discord_error');
             if (params.has('discord_session') || params.has('discord_error')) {
-                history.replaceState({}, '', location.pathname + location.hash);
+                history.replaceState({}, '', (typeof window.ODISSEY_URL_VISIBLE === 'function' ? window.ODISSEY_URL_VISIBLE(['discord_session', 'discord_error']) : location.pathname + location.hash));
             }
             if (token) {
                 localStorage.setItem('odissey_discord_session', token);

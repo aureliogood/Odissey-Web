@@ -155,7 +155,7 @@
       if (appealId && usuario) {
         const ban = buscarBaneo(appealId);
         if (ban && activo(ban)) mostrarFormulario(ban);
-        history.replaceState(null, '', location.pathname);
+        history.replaceState(null, '', (typeof window.ODISSEY_URL_VISIBLE === 'function' ? window.ODISSEY_URL_VISIBLE(['appeal']) : location.pathname));
       }
     } catch (error) {
       console.error('No se pudo cargar el registro de baneos', error);
