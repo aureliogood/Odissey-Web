@@ -59,9 +59,14 @@ CREATE POLICY perfiles_editar ON public.profiles
 -- Insertar su propio perfil: lo hace el trigger de registro, que va con
 -- SECURITY DEFINER y ya se salta la policy. Se deja igualmente para que
 -- un alta manual desde el panel no se quede sin puerta.
+--
+-- El rol se fija a 'user' tambien aqui. Sin esta condicion, alguien podia
+-- llamar a la API con rol='admin' al crear su perfil y saltarse el trigger
+-- de alta. El trigger proteger_rol() impide cambiarlo despues, pero la
+-- puerta de entrada tambien tiene que estar cerrada.
 DROP POLICY IF EXISTS perfiles_insertar ON public.profiles;
 CREATE POLICY perfiles_insertar ON public.profiles
-  FOR INSERT WITH CHECK (auth.uid() = id);
+  FOR INSERT WITH CHECK (auth.uid() = id AND rol = 'user');
 
 
 -- ============================================================================
@@ -167,7 +172,11 @@ CREATE POLICY reports_leer ON public.reports
   FOR SELECT USING (auth.uid() = user_id OR public.es_staff(auth.uid()));
 DROP POLICY IF EXISTS reports_crear ON public.reports;
 CREATE POLICY reports_crear ON public.reports
-  FOR INSERT WITH CHECK (auth.uid() IS NOT NULL AND user_id = auth.uid());
+  FOR INSERT WITH CHECK (
+    auth.uid() IS NOT NULL
+    AND user_id = auth.uid()
+    AND status = 'nuevo'
+  );
 DROP POLICY IF EXISTS reports_gestionar ON public.reports;
 CREATE POLICY reports_gestionar ON public.reports
   FOR UPDATE USING (public.es_staff(auth.uid())) WITH CHECK (public.es_staff(auth.uid()));
@@ -186,9 +195,19 @@ ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS orders_leer ON public.orders;
 CREATE POLICY orders_leer ON public.orders
   FOR SELECT USING (auth.uid() = user_id OR public.es_staff(auth.uid()));
+-- El pedido entra siempre como 'pendiente' y con una cantidad razonable.
+-- El trigger preparar_pedido() (supabase/11-endurecer-pedidos.sql) fuerza
+-- el estado y recalcula el precio contra products; esta policy es la
+-- segunda barrera si alguien la reescribe sin querer.
 DROP POLICY IF EXISTS orders_crear ON public.orders;
 CREATE POLICY orders_crear ON public.orders
-  FOR INSERT WITH CHECK (auth.uid() IS NOT NULL AND user_id = auth.uid());
+  FOR INSERT WITH CHECK (
+    auth.uid() IS NOT NULL
+    AND user_id = auth.uid()
+    AND status = 'pendiente'
+    AND qty BETWEEN 1 AND 99
+    AND usd >= 0
+  );
 -- El pedido lo gestiona el staff: estado, precios, printable...
 DROP POLICY IF EXISTS orders_gestionar ON public.orders;
 CREATE POLICY orders_gestionar ON public.orders

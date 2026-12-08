@@ -754,6 +754,72 @@ function mantenimientoPlano(m) {
       return responder({ ok: true, user: publico });
     }
 
+    // ---- pedidos ----
+    /* El checkout de la tienda llama POST /api/orders con el carrito.
+       Esta ruta desapareció con el bot y el botón "REALIZAR PEDIDO" se
+       quedó respondiendo 404.
+
+       El precio y el estado NO se creen al navegador: se busca el producto
+       en la tabla products y se calcula el total aquí. El estado entra
+       siempre como 'pendiente'. Si la tabla products está vacía (instalación
+       nueva sin ejecutar 11-endurecer-pedidos.sql), se usan los datos del
+       carrito pero con los mismos límites. El trigger de la base vuelve a
+       comprobar todo, así que llamar a Supabase directamente tampoco salta
+       la validación. */
+    if (ruta === '/api/orders' && metodo === 'POST') {
+      if (!u) return responder({ ok: false, error: 'no_auth' }, 401);
+
+      const carrito = cuerpo && Array.isArray(cuerpo.items) ? cuerpo.items.slice(0, 20) : [];
+      if (!carrito.length) return responder({ ok: false, error: 'carrito_vacio' }, 400);
+
+      const [{ data: catalogo }, perfil] = await Promise.all([
+        sb.from('products').select('id,name,price'),
+        perfilDe(sb, u.id),
+      ]);
+      const productos = catalogo || [];
+      const filas = [];
+
+      for (let i = 0; i < carrito.length; i++) {
+        const item = carrito[i] || {};
+        const id = String(item.id || '').trim().slice(0, 80);
+        if (!id) return responder({ ok: false, error: 'producto_invalido' }, 400);
+
+        // Cantidad entera entre 1 y 99. Number('3abc') da NaN y se rechaza.
+        const qty = Math.trunc(Number(item.qty));
+        if (!Number.isFinite(qty) || qty < 1 || qty > 99) {
+          return responder({ ok: false, error: 'cantidad_invalida' }, 400);
+        }
+
+        const p = productos.find(function (x) {
+          return x.id === id || x.name === item.product;
+        });
+
+        if (!p && productos.length) {
+          return responder({ ok: false, error: 'producto_invalido' }, 400);
+        }
+
+        const precio = p ? Number(p.price) : Number(item.usd) / qty;
+        if (!Number.isFinite(precio) || precio < 0 || precio > 1000) {
+          return responder({ ok: false, error: 'precio_invalido' }, 400);
+        }
+
+        filas.push({
+          id: 'ord_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + i,
+          user_id: u.id,
+          product: p ? p.name : String(item.product || id).trim().slice(0, 120),
+          usd: Number((precio * qty).toFixed(2)),
+          qty: qty,
+          date: new Date().toISOString().slice(0, 10),
+          status: 'pendiente',
+          user_name: (perfil && perfil.username) || '',
+        });
+      }
+
+      const { data, error } = await sb.from('orders').insert(filas).select();
+      if (error) return responder({ ok: false, error: error.message }, 400);
+      return responder({ ok: true, orders: data || [] });
+    }
+
     // ---- valoraciones ----
     /* La RLS ya obliga a que user_id sea el de la sesion, asi que aqui no
        se toca: se manda user_id: u.id y si alguien manipulase el cuerpo,

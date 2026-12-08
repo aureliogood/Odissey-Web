@@ -27,6 +27,7 @@
     { i: 7,  ruta: '/eventos' },
     { i: 8,  ruta: '/galeria' },
     { i: 9,  ruta: '/baneos' },
+    { i: 21, ruta: '/estadisticas' },
     { i: 10, ruta: '/soporte' },
     { i: 11, ruta: '/reportes' },
     { i: 12, ruta: '/postulaciones' },

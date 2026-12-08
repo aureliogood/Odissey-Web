@@ -53,7 +53,7 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # Redirigir la tienda a la tienda externa oficial
-  RewriteRule ^tienda(\.html)?/?$ https://odissey.cyberdino.online [R=301,L]
+  RewriteRule ^tienda(\.html)?/?$ https://shop.odisseymc.lat [R=301,L]
 
 
   # 2.a Redirigir http -> https, excepto si ya viene cifrado de origen.

@@ -541,3 +541,37 @@ En el navegador:
    ```
 7. Avisa a quien haya afectado (obligatorio con datos personales,
    en el plazo de 72 h).
+
+
+## 9. Auditoría de los 12 puntos (30/11/2026)
+
+Revisión de los doce ataques habituales contra la web. Esto es lo que
+queda cerrado y lo que hay que ejecutar una vez en Supabase.
+
+| # | Punto | Estado | Dónde se cierra |
+|---|---|---|---|
+| 1 | Panel de admin abierto | Cerrado | `admin.html` valida sesión + rol; `/api/admin/*` comprueba `es_admin`; RLS en todas las tablas |
+| 2 | IDs sin protección (IDOR) | Cerrado | Cada ruta usa `auth.uid()`; pedidos, reportes, valoraciones y apelaciones solo del dueño; admin solo con rol |
+| 3 | API key expuesta | Correcto | La publishable key es pública por diseño; la `service_role` solo vive en `scripts/.env` (ignorado por git) |
+| 4 | Precio editable | Cerrado | `preparar_pedido()` recalcula el total contra `products`; el navegador no decide el precio |
+| 5 | Cantidad negativa | Cerrado | CHECK `qty BETWEEN 1 AND 99` + trigger + límites en la web |
+| 6 | Pago falso | Cerrado | El estado de un pedido nuevo se fuerza a `pendiente`; solo staff lo cambia |
+| 7 | Cupón infinito | No aplica | La web no tiene cupones ni descuentos |
+| 8 | Admin al registrarse | Cerrado | `crear_perfil()` crea con `rol='user'`; la policy de INSERT exige `rol='user'` |
+| 9 | Inyección de prompt | No aplica | No hay ningún LLM, chat ni agente en la web |
+| 10 | XSS | Cerrado | `escapeHtml`/`escapeArgJs`/`urlSegura` en las plantillas; revisados noticias, staff, galería, valoraciones, pedidos y panel |
+| 11 | Secretos en GitHub | Correcto | `.env` ignorado; barrido del historial sin claves reales |
+| 12 | Inyección SQL | Cerrado | Supabase/PostgREST parametriza; el panel usa listas blancas de tablas/campos; `bot-manager.cjs` usa consultas preparadas |
+
+### Qué hay que ejecutar
+
+1. En Supabase → SQL Editor, ejecutar **`supabase/11-endurecer-pedidos.sql`**.
+   Crea el catálogo de productos, el trigger de pedidos, los CHECK de
+   cantidad/precio/estado, y cierra el alta de perfiles y reportes.
+2. Si el índice de valoraciones falla por duplicados históricos, borrar
+   antes los duplicados que indica el propio archivo (sección 6).
+3. Comprobar que la tienda sigue mostrando los cinco productos con sus
+   precios y que un pedido nuevo entra como `pendiente`.
+
+Sin ese paso, la web sigue funcionando, pero la validación de precio y
+estado de los pedidos se queda solo en el navegador.

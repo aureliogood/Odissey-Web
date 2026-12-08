@@ -124,7 +124,7 @@
 
             <!-- Navigation Links (Exactamente los mismos botones que las subpáginas) -->
             <div class="nav-pill" id="primaryNavLinks" role="navigation" aria-label="Secciones">
-                <a href="https://odissey.cyberdino.online" target="_blank" rel="noopener noreferrer" class="nav-pill__link">
+                <a href="https://shop.odisseymc.lat" target="_blank" rel="noopener noreferrer" class="nav-pill__link">
                     <svg class="nav-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                     <span data-i18n="nav_tienda">Tienda</span>
                 </a>
@@ -356,80 +356,24 @@
             </section>
 
         <!-- ============================================================
-             SECTION 3: TOPS DEL SERVIDOR (datos de BK-Tops vía Supabase)
+             SECTION 3: ESTADISTICAS / RANKINGS
              ============================================================ -->
-        <section id="odTopsSection" style="max-width: 1150px; margin: 0 auto; padding: 24px 24px 64px 24px;">
+        <section id="odStatsCta" style="max-width: 1150px; margin: 0 auto; padding: 24px 24px 64px 24px;">
             <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;">
                 <div>
                     <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand-gold);">RANKINGS DEL SERVIDOR</span>
                     <h2 class="font-display" style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; color: var(--brand-text); margin: 8px 0 0 0;">
-                        Los mejores de <span class="od-text-gold">Odissey.</span>
+                        Las estadisticas viven en <span class="od-text-gold">su propia pagina.</span>
                     </h2>
                 </div>
-                <p id="odTopsUpdated" style="margin: 0; font-size: 12px; color: var(--brand-muted); font-family: var(--od-font-mono);"></p>
             </div>
-            <p style="font-size: 15px; color: var(--brand-secondary); max-width: 640px; line-height: 1.6; margin: 12px 0 28px 0;">
-                Clasificación de la comunidad, sincronizada desde el servidor. ¿Crees que puedes llegar al número uno?
+            <p style="font-size: 15px; color: var(--brand-secondary); max-width: 700px; line-height: 1.7; margin: 12px 0 24px 0;">
+                Movimos los tops a una pagina dedicada para que carguen mas rapido y puedas verlos con calma. Cuando conectes tu subdominio, esta misma pagina sera la que muestre los rankings en tiempo real.
             </p>
-
-            <div class="od-tops-grid">
-                <article class="od-top-card" data-top="kills" aria-labelledby="odTopKillsTitle">
-                    <header class="od-top-card__head">
-                        <span class="od-top-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>
-                        </span>
-                        <div>
-                            <h3 id="odTopKillsTitle">Top Kills</h3>
-                            <p>Jugadores con más eliminaciones</p>
-                        </div>
-                    </header>
-                    <ol class="od-top-list" id="odTopKills">
-                        <li class="od-top-empty">Cargando ranking…</li>
-                    </ol>
-                    <div class="od-top-grip" role="separator" tabindex="0" aria-orientation="horizontal"
-                         aria-label="Mostrar más o menos jugadores del top" aria-valuemin="5" aria-valuemax="10" aria-valuenow="5">
-                        <span class="od-top-grip__bar" aria-hidden="true"></span>
-                    </div>
-                </article>
-
-                <article class="od-top-card" data-top="money" aria-labelledby="odTopMoneyTitle">
-                    <header class="od-top-card__head">
-                        <span class="od-top-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
-                        </span>
-                        <div>
-                            <h3 id="odTopMoneyTitle">Top Dinero</h3>
-                            <p>Las mayores fortunas del servidor</p>
-                        </div>
-                    </header>
-                    <ol class="od-top-list" id="odTopMoney">
-                        <li class="od-top-empty">Cargando ranking…</li>
-                    </ol>
-                    <div class="od-top-grip" role="separator" tabindex="0" aria-orientation="horizontal"
-                         aria-label="Mostrar más o menos jugadores del top" aria-valuemin="5" aria-valuemax="10" aria-valuenow="5">
-                        <span class="od-top-grip__bar" aria-hidden="true"></span>
-                    </div>
-                </article>
-
-                <article class="od-top-card" data-top="hours" aria-labelledby="odTopHoursTitle">
-                    <header class="od-top-card__head">
-                        <span class="od-top-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        </span>
-                        <div>
-                            <h3 id="odTopHoursTitle">Top Horas</h3>
-                            <p>Los jugadores más constantes</p>
-                        </div>
-                    </header>
-                    <ol class="od-top-list" id="odTopHours">
-                        <li class="od-top-empty">Cargando ranking…</li>
-                    </ol>
-                    <div class="od-top-grip" role="separator" tabindex="0" aria-orientation="horizontal"
-                         aria-label="Mostrar más o menos jugadores del top" aria-valuemin="5" aria-valuemax="10" aria-valuenow="5">
-                        <span class="od-top-grip__bar" aria-hidden="true"></span>
-                    </div>
-                </article>
-            </div>
+            <a href="/estadisticas" class="od-btn-ghost" style="display:inline-flex; align-items:center; gap:10px; padding: 12px 20px; border: 1px solid var(--brand-border); border-radius: 10px; color: var(--brand-text); text-decoration:none; font-weight:600;">
+                <span>Ver estadisticas</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
         </section>
 
         <!-- ============================================================
@@ -705,7 +649,7 @@
                 <h3 style="font-weight: 700; color: #ffffff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 16px 0;">Navegación</h3>
                 <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
                     <li><a href="/" style="color: var(--brand-muted); text-decoration: none; transition: color 160ms;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--brand-muted)'">Inicio</a></li>
-                    <li><a href="https://odissey.cyberdino.online" target="_blank" rel="noopener noreferrer" style="color: var(--brand-muted); text-decoration: none; transition: color 160ms;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--brand-muted)'">Tienda Oficial</a></li>
+                    <li><a href="https://shop.odisseymc.lat" target="_blank" rel="noopener noreferrer" style="color: var(--brand-muted); text-decoration: none; transition: color 160ms;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--brand-muted)'">Tienda Oficial</a></li>
                     <li><a href="/wiki" style="color: var(--brand-muted); text-decoration: none; transition: color 160ms;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--brand-muted)'">Wiki & Comandos</a></li>
                     <li><a href="/reglas" style="color: var(--brand-muted); text-decoration: none; transition: color 160ms;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--brand-muted)'">Reglamento</a></li>
                     <li><a href="/noticias" style="color: var(--brand-muted); text-decoration: none; transition: color 160ms;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--brand-muted)'">Noticias</a></li>
@@ -970,7 +914,7 @@
          montada todavia, esa peticion sale a la red y el contenido se queda
          vacio sin reintentar. -->
     <script src="js/supabase.js?v=147" defer></script>
-    <script src="js/datos.js?v=147" defer></script>
+    <script src="js/datos.js?v=158" defer></script>
 <script src="site-data.js?v=147"></script>
     <script>
         function copyToClipboard(text, message) {
@@ -1583,9 +1527,9 @@ function openAccountOrLoginModal() {
                     '</div>' +
                     '<div class="sub">' + formatPrice(Number(p.price)) + ' ' + (getLang() === 'en' ? 'per unit' : 'por unidad') + '</div>' +
                     '<div class="cart-actions">' +
-                        '<button type="button" onclick="setQty(\'' + escapeHtml(item.id) + '\', -1)" class="cart-qty-btn" aria-label="Menos">-</button>' +
-                        '<button type="button" onclick="setQty(\'' + escapeHtml(item.id) + '\', 1)" class="cart-qty-btn" aria-label="Más">+</button>' +
-                        '<button type="button" onclick="removeCartItem(\'' + escapeHtml(item.id) + '\')" class="cart-qty-btn cart-remove" aria-label="Eliminar">🗑️</button>' +
+                        '<button type="button" onclick="setQty(\'' + escapeArgJs(item.id) + '\', -1)" class="cart-qty-btn" aria-label="Menos">-</button>' +
+                        '<button type="button" onclick="setQty(\'' + escapeArgJs(item.id) + '\', 1)" class="cart-qty-btn" aria-label="Más">+</button>' +
+                        '<button type="button" onclick="removeCartItem(\'' + escapeArgJs(item.id) + '\')" class="cart-qty-btn cart-remove" aria-label="Eliminar">🗑️</button>' +
                     '</div>' +
                 '</div>';
             }).join('');
@@ -1600,7 +1544,7 @@ function openAccountOrLoginModal() {
             const cart = getCart();
             const item = cart.find(it => it.id === productId);
             if (!item) return;
-            item.qty = Number(item.qty || 0) + delta;
+            item.qty = Math.min(99, Number(item.qty || 0) + delta);
             if (item.qty <= 0) cart.splice(cart.indexOf(item), 1);
             saveCart(cart);
             updateCartBadge();
@@ -1629,7 +1573,7 @@ function openAccountOrLoginModal() {
             const products = getProducts();
             const items = cart.map(item => {
                 const p = products.find(x => x.id === item.id);
-                const qty = Math.max(1, Number(item.qty || 1));
+                const qty = Math.min(99, Math.max(1, Number(item.qty || 1)));
                 return {
                     id: item.id,
                     product: p ? p.name : item.id,
@@ -2583,357 +2527,6 @@ function toggleLang() {
      no esta aqui, se atiende desde Supabase. -->
     <script src="js/turnstile.js?v=147" defer></script>
 <script src="auth.js?v=147"></script>
-<script>
-    /* ============================================================
-       TOPS DEL SERVIDOR (BK-Tops -> Supabase -> /api/tops)
-       Se pinta después de DOMContentLoaded para que js/datos.js ya
-       haya instalado el interceptor de /api/* (va con defer).
-       ============================================================ */
-    (function () {
-        function limpiarNombre(valor) {
-            var nombre = String(valor == null ? '' : valor).replace(/[§&][0-9a-fk-orx]/gi, '').trim();
-            return nombre || 'Desconocido';
-        }
 
-        function numero(valor) {
-            var n = Number(valor);
-            return isFinite(n) ? n : 0;
-        }
-
-        function formatearEntero(valor) {
-            return new Intl.NumberFormat('es-ES').format(Math.round(numero(valor)));
-        }
-
-        function formatearDinero(valor) {
-            var n = numero(valor);
-            var abs = Math.abs(n);
-            var sufijos = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
-            for (var i = 0; i < sufijos.length; i++) {
-                if (abs >= sufijos[i][0]) {
-                    var corto = (n / sufijos[i][0]).toLocaleString('es-ES', { maximumFractionDigits: 2 });
-                    return corto + sufijos[i][1];
-                }
-            }
-            return new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(n);
-        }
-
-        function formatearTiempo(valor) {
-            var total = Math.max(0, Math.round(numero(valor)));
-            var dias = Math.floor(total / 86400);
-            var horas = Math.floor((total % 86400) / 3600);
-            var minutos = Math.floor((total % 3600) / 60);
-            if (dias > 0) return dias + 'd ' + horas + 'h';
-            if (horas > 0) return horas + 'h ' + minutos + 'm';
-            return minutos + 'm';
-        }
-
-        function formatearValor(valor, tipo) {
-            if (tipo === 'money') return formatearDinero(valor);
-            if (tipo === 'time') return formatearTiempo(valor);
-            return formatearEntero(valor);
-        }
-
-        function avatarInicial(nombre) {
-            var seguro = String(nombre || '?');
-            var letra = seguro.charAt(0).toUpperCase();
-            var colores = ['#e0a52e', '#6ea8fe', '#7ee787', '#ff7a59', '#c792ea', '#f5c542'];
-            var suma = 0;
-            for (var i = 0; i < seguro.length; i++) suma = (suma + seguro.charCodeAt(i)) % 997;
-            var color = colores[suma % colores.length];
-            var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56">' +
-                '<rect width="56" height="56" fill="' + color + '"/>' +
-                '<text x="28" y="39" font-family="sans-serif" font-size="28" font-weight="700" ' +
-                'fill="#14121c" text-anchor="middle">' + letra + '</text></svg>';
-            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-        }
-
-        var TOP_SLOTS = 10;     // posiciones que se pintan siempre
-        var TOP_ROWS_MIN = 5;   // filas visibles por defecto
-        var TOP_ROWS_MAX = 10;  // filas visibles al agrandar
-
-        // Fila de un hueco vacio: mantiene el numero de posicion pero sin
-        // nombre ni valor, para que el top siempre muestre 10 sitios.
-        function filaVacia(posicion) {
-            var item = document.createElement('li');
-            item.className = 'od-top-row is-empty';
-            item.setAttribute('data-rank', String(posicion));
-
-            var rango = document.createElement('span');
-            rango.className = 'od-top-rank';
-            rango.textContent = posicion;
-
-            var avatar = document.createElement('span');
-            avatar.className = 'od-top-avatar od-top-avatar--empty';
-            avatar.setAttribute('aria-hidden', 'true');
-
-            var texto = document.createElement('span');
-            texto.className = 'od-top-name od-top-name--empty';
-            texto.textContent = '—';
-
-            var valor = document.createElement('span');
-            valor.className = 'od-top-value od-top-value--empty';
-            valor.textContent = '—';
-
-            item.appendChild(rango);
-            item.appendChild(avatar);
-            item.appendChild(texto);
-            item.appendChild(valor);
-            return item;
-        }
-
-        function filaJugador(fila, tipo) {
-            var nombre = limpiarNombre(fila.name);
-            var item = document.createElement('li');
-            item.className = 'od-top-row';
-            item.setAttribute('data-rank', String(fila.position));
-            // Entrada escalonada: cada fila aparece un poco despues.
-            item.style.animationDelay = Math.min(Math.max(fila.position - 1, 0), 9) * 45 + 'ms';
-
-            var rango = document.createElement('span');
-            rango.className = 'od-top-rank';
-            rango.textContent = fila.position;
-
-            var avatar = document.createElement('img');
-            avatar.className = 'od-top-avatar';
-            avatar.alt = '';
-            avatar.width = 28;
-            avatar.height = 28;
-            avatar.loading = 'lazy';
-            avatar.decoding = 'async';
-            // El servidor no es premium: los UUID no existen en Mojang,
-            // asi que mc-heads solo resuelve las cabezas por nombre.
-            avatar.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nombre) + '/56';
-            avatar.onerror = function () {
-                this.onerror = null;
-                this.src = avatarInicial(nombre);
-            };
-
-            var texto = document.createElement('span');
-            texto.className = 'od-top-name';
-            texto.textContent = nombre;
-            texto.title = nombre;
-
-            var valor = document.createElement('span');
-            valor.className = 'od-top-value';
-            valor.textContent = formatearValor(fila.value, tipo);
-
-            item.appendChild(rango);
-            item.appendChild(avatar);
-            item.appendChild(texto);
-            item.appendChild(valor);
-            return item;
-        }
-
-        function pintarTop(lista, filas, tipo) {
-            if (!lista) return;
-            while (lista.firstChild) lista.removeChild(lista.firstChild);
-
-            // Indexa los jugadores por posicion para respetar huecos.
-            var porPosicion = {};
-            (filas || []).forEach(function (fila) {
-                var p = Number(fila.position);
-                if (p >= 1 && p <= TOP_SLOTS) porPosicion[p] = fila;
-            });
-
-            for (var i = 1; i <= TOP_SLOTS; i++) {
-                lista.appendChild(porPosicion[i] ? filaJugador(porPosicion[i], tipo) : filaVacia(i));
-            }
-
-            var card = lista.closest('.od-top-card');
-            if (card) aplicarAltura(card, true);
-        }
-
-        /* ------------------------------------------------------------------
-           Redimensionado del top con la barra del pie.
-           La lista contiene siempre las 10 filas; su max-height decide
-           cuantas se ven. Por defecto 5; arrastrando la barra hacia arriba
-           se agranda hasta 10 y hacia abajo se reduce otra vez a 5.
-           ------------------------------------------------------------------ */
-        function altoParaFilas(lista, filas) {
-            var primera = lista.querySelector('.od-top-row');
-            if (!primera) return null;
-            var estilo = window.getComputedStyle(lista);
-            var padTop = parseFloat(estilo.paddingTop) || 0;
-            var altoFila = primera.offsetHeight || 42;
-            return padTop + filas * altoFila;
-        }
-
-        function estadoTarjeta(card) {
-            if (!card._odTopEstado) {
-                card._odTopEstado = { filas: TOP_ROWS_MIN, arrastrando: false, filasFlotante: null };
-            }
-            return card._odTopEstado;
-        }
-
-        function aplicarAltura(card, sinAnimacion) {
-            var lista = card.querySelector('.od-top-list');
-            var grip = card.querySelector('.od-top-grip');
-            if (!lista) return;
-            var estado = estadoTarjeta(card);
-            var alto = altoParaFilas(lista, estado.filas);
-            if (alto == null) return;
-
-            if (sinAnimacion) lista.style.transition = 'none';
-            lista.style.maxHeight = alto + 'px';
-            if (sinAnimacion) {
-                void lista.offsetHeight; // fuerza el reflow
-                lista.style.transition = '';
-            }
-
-            if (grip) {
-                grip.setAttribute('aria-valuenow', String(estado.filas));
-                grip.setAttribute('aria-valuetext', 'Mostrando ' + estado.filas + ' de ' + TOP_SLOTS + ' jugadores');
-            }
-            card.classList.toggle('is-clipped', estado.filas < TOP_SLOTS);
-        }
-
-        function fijarFilas(card, filas) {
-            var estado = estadoTarjeta(card);
-            estado.filas = Math.min(TOP_ROWS_MAX, Math.max(TOP_ROWS_MIN, Math.round(filas)));
-            aplicarAltura(card, false);
-        }
-
-        function inicializarGrip(card) {
-            var grip = card.querySelector('.od-top-grip');
-            var lista = card.querySelector('.od-top-list');
-            if (!grip || !lista || grip._odTopListo) return;
-            grip._odTopListo = true;
-
-            var estado = estadoTarjeta(card);
-            var inicioY = 0;
-            var inicioFilas = TOP_ROWS_MIN;
-            var altoFila = 42;
-            var movido = false;
-
-            grip.addEventListener('pointerdown', function (e) {
-                if (e.button != null && e.button !== 0) return;
-                var primera = lista.querySelector('.od-top-row');
-                if (!primera) return;
-                estado.arrastrando = true;
-                inicioY = e.clientY;
-                inicioFilas = estado.filas;
-                altoFila = primera.offsetHeight || 42;
-                movido = false;
-                lista.style.transition = 'none';
-                try { grip.setPointerCapture(e.pointerId); } catch (err) { }
-                e.preventDefault();
-            });
-
-            grip.addEventListener('pointermove', function (e) {
-                if (!estado.arrastrando) return;
-                // La barra sigue al dedo: arrastrar hacia abajo agranda el
-                // cuadro y hacia arriba lo reduce. Asi el borde inferior se
-                // mueve pegado al puntero y no al reves.
-                var delta = e.clientY - inicioY;
-                if (Math.abs(delta) > 3) movido = true;
-                var estilo = window.getComputedStyle(lista);
-                var padTop = parseFloat(estilo.paddingTop) || 0;
-                var filas = inicioFilas + delta / altoFila;
-                filas = Math.min(TOP_ROWS_MAX, Math.max(TOP_ROWS_MIN, filas));
-                lista.style.maxHeight = (padTop + filas * altoFila) + 'px';
-                estado.filasFlotante = filas;
-            });
-
-            function terminar(e) {
-                if (!estado.arrastrando) return;
-                estado.arrastrando = false;
-                lista.style.transition = '';
-                try { grip.releasePointerCapture(e.pointerId); } catch (err) { }
-                if (!movido) {
-                    // Un toque sin arrastrar alterna entre 5 y 10.
-                    fijarFilas(card, estado.filas >= TOP_ROWS_MAX ? TOP_ROWS_MIN : TOP_ROWS_MAX);
-                } else {
-                    fijarFilas(card, estado.filasFlotante != null ? estado.filasFlotante : estado.filas);
-                }
-                estado.filasFlotante = null;
-            }
-
-            grip.addEventListener('pointerup', terminar);
-            grip.addEventListener('pointercancel', terminar);
-
-            grip.addEventListener('keydown', function (e) {
-                if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-                    // Mismo sentido que arrastrar: arriba reduce.
-                    fijarFilas(card, estado.filas - 1);
-                    e.preventDefault();
-                } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-                    fijarFilas(card, estado.filas + 1);
-                    e.preventDefault();
-                } else if (e.key === 'Home') {
-                    fijarFilas(card, TOP_ROWS_MIN);
-                    e.preventDefault();
-                } else if (e.key === 'End') {
-                    fijarFilas(card, TOP_ROWS_MAX);
-                    e.preventDefault();
-                } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-                    fijarFilas(card, estado.filas >= TOP_ROWS_MAX ? TOP_ROWS_MIN : TOP_ROWS_MAX);
-                    e.preventDefault();
-                }
-            });
-        }
-
-        function inicializarTops() {
-            document.querySelectorAll('.od-top-card').forEach(function (card) {
-                inicializarGrip(card);
-                aplicarAltura(card, true);
-            });
-        }
-
-        var reajusteTimer = null;
-        window.addEventListener('resize', function () {
-            if (reajusteTimer) clearTimeout(reajusteTimer);
-            reajusteTimer = setTimeout(function () {
-                document.querySelectorAll('.od-top-card').forEach(function (card) {
-                    aplicarAltura(card, true);
-                });
-            }, 120);
-        });
-
-        function cargarTops() {
-            var config = window.SITE_CONFIG || {};
-            var ids = Object.assign({ kills: 'kills_perma', money: 'money', hours: 'play_time' }, config.tops || {});
-            var destinos = [
-                { el: 'odTopKills', key: ids.kills, tipo: 'int' },
-                { el: 'odTopMoney', key: ids.money, tipo: 'money' },
-                { el: 'odTopHours', key: ids.hours, tipo: 'time' }
-            ];
-
-            fetch('/api/tops', { cache: 'no-store' })
-                .then(function (res) { return res.json(); })
-                .then(function (json) {
-                    var tops = (json && json.tops) || {};
-                    destinos.forEach(function (destino) {
-                        pintarTop(document.getElementById(destino.el), tops[destino.key] || [], destino.tipo);
-                    });
-
-                    var actualizado = document.getElementById('odTopsUpdated');
-                    if (actualizado && json && json.updatedAt) {
-                        var fecha = new Date(json.updatedAt);
-                        if (!isNaN(fecha.getTime())) {
-                            actualizado.textContent = 'Actualizado ' +
-                                fecha.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) + ' · ' +
-                                fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-                        }
-                    }
-                })
-                .catch(function () {
-                    destinos.forEach(function (destino) {
-                        pintarTop(document.getElementById(destino.el), [], destino.tipo);
-                    });
-                });
-        }
-
-        function iniciarTops() {
-            inicializarTops();
-            cargarTops();
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', iniciarTops);
-        } else {
-            iniciarTops();
-        }
-    })();
-</script>
 </body>
 </html>
