@@ -1,3 +1,29 @@
+/* Tamano base de iconos del nav (evita SVGs gigantes si falla/orden CSS). */
+.nav-pill__icon {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex: 0 0 16px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.nav-pill__link svg,
+.nav-pill__sublink svg {
+  width: 16px;
+  height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex: 0 0 16px;
+}
+.od-brand-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 /* Menú Staff: soporte aparece como subbotón cuadrado al hover o al enfocar. */
 .nav-pill__group {
     position: relative;
