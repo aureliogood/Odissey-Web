@@ -34,8 +34,8 @@
     <link rel="stylesheet" href="css/tailwind.css?v=158">
     <link rel="stylesheet" href="css/index.css?v=170">
     <link rel="stylesheet" href="css/dala.css?v=158">
-    <link rel="stylesheet" href="css/nav-shared.css?v=158">
-    <link rel="stylesheet" href="css/dala-polish.css?v=164">
+    <link rel="stylesheet" href="css/nav-shared.css?v=160">
+    <link rel="stylesheet" href="css/dala-polish.css?v=165">
     <link rel="stylesheet" href="css/search.css?v=158">
     <link rel="stylesheet" href="css/comet-dial.css?v=1">
     <link rel="stylesheet" href="css/accordion-gallery.css?v=1">
@@ -909,10 +909,7 @@
     <script src="site-config.js?v=147"></script>
     <script src="shop-config.js?v=147"></script>
     <script src="staff-config.js?v=147"></script>
-        <!-- Supabase y la capa de datos van PRIMERO, antes de site-data.js:
-         site-data.js pide el contenido nada mas entrar y, si la capa no esta
-         montada todavia, esa peticion sale a la red y el contenido se queda
-         vacio sin reintentar. -->
+        <!-- La capa de datos va PRIMERO, antes de site-data.js: carga el contenido al entrar y lo reintenta cuando la API real queda lista. -->
     <script src="js/supabase.js?v=147" defer></script>
     <script src="js/datos.js?v=158" defer></script>
 <script src="site-data.js?v=147"></script>

@@ -1,22 +1,18 @@
 /* Tamano base de iconos del nav (evita SVGs gigantes si falla/orden CSS). */
-.nav-pill__icon {
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  min-height: 16px;
-  max-width: 16px;
-  max-height: 16px;
-  flex: 0 0 16px;
-  display: inline-block;
+.nav-pill__icon,
+.nav-pill__link svg.nav-pill__icon,
+.nav-pill__sublink svg.nav-pill__icon,
+.od-header .nav-pill__icon,
+nav.nav-bar .nav-pill__icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  flex: 0 0 16px !important;
+  display: inline-block !important;
   vertical-align: middle;
-}
-.nav-pill__link svg,
-.nav-pill__sublink svg {
-  width: 16px;
-  height: 16px;
-  max-width: 16px;
-  max-height: 16px;
-  flex: 0 0 16px;
 }
 .od-brand-logo {
   display: block;
