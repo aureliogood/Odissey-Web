@@ -141,9 +141,10 @@
                     <div>
                         <h2 id="odLeaderboardTitle" class="od-leaderboard__title">Leaderboard global</h2>
                         <p class="od-leaderboard__subtitle">Jugadores ordenados por rendimiento en el servidor.</p>
+                        <p id="odLeaderboardEmptyNote" class="od-leaderboard__empty-note" style="display:none;">A?n no hay stats. Los puestos se llenan autom?ticamente cuando los jugadores entren y consigan kills, dinero o tiempo de juego.</p>
                     </div>
                     <div class="od-leaderboard__meta">
-                        <span class="od-leaderboard__pill"><span class="od-leaderboard__pill-dot"></span>En vivo</span>
+                        <span id="odTopsUpdated" class="od-leaderboard__updated"></span>
                     </div>
                 </div>
 
@@ -319,13 +320,19 @@
                     var merged = combinarTops(tops, ids);
                     var rows = merged.map(function(p, idx){ return filaJugador(idx+1, p.name, p.kills, p.money, p.hours); });
                     renderLeaderboard(rows);
+                    var note = document.getElementById('odLeaderboardEmptyNote');
+                    if (note) note.style.display = merged.length ? 'none' : 'block';
                     var actualizado=document.getElementById('odTopsUpdated');
                     if(actualizado && json && json.updatedAt){
                         var fecha=new Date(json.updatedAt);
                         if(!isNaN(fecha.getTime())) actualizado.textContent='Actualizado ' + fecha.toLocaleDateString('es-ES',{day:'2-digit',month:'short'}) + ' ? ' + fecha.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
                     }
                 })
-                .catch(function(){ renderLeaderboard([]); });
+                .catch(function(){ 
+                    renderLeaderboard([]); 
+                    var note = document.getElementById('odLeaderboardEmptyNote');
+                    if (note) note.style.display = 'block';
+                });
         }
         if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', cargarTops); else cargarTops();
     })();

@@ -207,3 +207,18 @@ html.theme-light .od-lb-row:hover td { background: rgba(15,23,42,0.03); }
 html.theme-light .od-lb-rank { color:#64748b; background: rgba(15,23,42,0.04); border-color: rgba(15,23,42,0.08); }
 html.theme-light .od-lb-name { color:#0f172a; }
 html.theme-light .od-lb-name.is-empty, html.theme-light .col-stat.is-empty { color:#94a3b8; }
+
+.od-leaderboard__updated {
+  font-size: 12px;
+  color: #9aa1b2;
+  white-space: nowrap;
+}
+.od-leaderboard__empty-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #b8beca;
+  line-height: 1.55;
+  max-width: 760px;
+}
+html.theme-light .od-leaderboard__updated { color:#64748b; }
+html.theme-light .od-leaderboard__empty-note { color:#64748b; }
