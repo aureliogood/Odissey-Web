@@ -1,0 +1,25 @@
+# ============================================================
+#  OdisseyTopsBridge
+#  Lee los tops de BK-Tops y los envia a Supabase.
+#  No usa MySQL ni abre ningun puerto.
+# ============================================================
+
+supabase:
+  # URL del proyecto (la raiz, sin /rest/v1).
+  url: "https://cffpnxmtwfaublkvrobt.supabase.co"
+  # Service role key: Supabase > Project Settings > API keys.
+  # Vale tanto la nueva (sb_secret_...) como la antigua (empieza por eyJ).
+  # Es SECRETA. Solo vive aqui, en el servidor de Minecraft.
+  service-key: "PEGA_AQUI_LA_SERVICE_ROLE_KEY"
+
+sync:
+  # Cada cuantos minutos se envia el ranking.
+  minutes: 5
+  # Cuantas posiciones se envian por top (1-100).
+  limit: 10
+
+# IDs de los tops tal como estan en plugins/BK-Tops/configuration/tops.yml
+tops:
+  - kills_perma
+  - money
+  - play_time

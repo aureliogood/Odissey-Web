@@ -72,6 +72,7 @@
     <link rel="stylesheet" href="css/odiseo.css?v=147">
     <!-- Rediseño del perfil: cabecera, tipografía y dos columnas. Va el ultimo para ganar. -->
     <link rel="stylesheet" href="css/perfil-v2.css?v=151">
+    <link rel="stylesheet" href="css/mc-profile.css?v=1">
     <link rel="stylesheet" href="css/responsive.css?v=2">
     <script src="/js/rutas.js?v=1"></script>
     <script src="js/seguro.js?v=155"></script>
@@ -209,17 +210,22 @@
       </section>
 
       <div id="mcProfileCard" style="display:none;">
-        <section style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:28px;border:1px solid rgba(255,255,255,.09);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));box-shadow:0 20px 60px rgba(0,0,0,.28);">
-          <div style="width:140px;min-width:140px;display:flex;justify-content:center;">
-            <img id="mcProfileBody" src="" alt="" width="120" height="270" style="width:120px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));">
+        <section class="mc-profile-hero" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:28px;border:1px solid rgba(255,255,255,.09);border-radius:24px;background:linear-gradient(110deg,#151820 0%,#1a1d29 72%,#29212a 100%);box-shadow:0 20px 60px rgba(0,0,0,.28);">
+          <div class="mc-profile-skin">
+            <img id="mcProfileBody" src="" alt="" width="160" height="290" class="mc-profile-body">
           </div>
-          <div style="flex:1;min-width:260px;">
-            <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9aa1b2;">Perfil del jugador</p>
+          <div class="mc-profile-content" style="flex:1;min-width:260px;">
+            <span id="mcProfileAccountType" class="mc-profile-account-type">Cuenta sin verificar</span>
+            <p style="margin:16px 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9aa1b2;">Perfil del jugador</p>
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
               <img id="mcProfileAvatar" src="" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:10px;image-rendering:pixelated;background:#2a2e38;">
-              <h1 id="mcProfileName" class="font-display" style="margin:0;font-size:clamp(2rem,5vw,3.6rem);line-height:1;color:#fff;">-</h1>
+              <h1 class="font-display mc-profile-heading"><span id="mcProfileName" class="mc-profile-name">-</span><span id="mcProfileMe" class="mc-profile-me" hidden>· tú</span></h1>
             </div>
             <p id="mcProfileSub" style="margin:14px 0 0;color:#a7adba;line-height:1.7;">Estadísticas de OdisseyMC.</p>
+            <div class="mc-profile-dates">
+              <div><span>Se unió</span><strong id="mcProfileJoined">—</strong></div>
+              <div><span>Última conexión</span><strong id="mcProfileLastLogin">—</strong></div>
+            </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
               <a href="/estadisticas" class="od-btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;">Ver rankings</a>
               <a id="mcProfileUseMine" href="/perfil" class="od-btn-secondary" style="display:none;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;padding:10px 16px;border-radius:12px;cursor:pointer;font:inherit;text-decoration:none;">Ver mi perfil</a>
@@ -417,7 +423,7 @@
 <script src="site-config.js?v=148"></script>
         <!-- La capa de datos va PRIMERO, antes de site-data.js: carga el contenido al entrar y lo reintenta cuando la API real queda lista. -->
     <script src="js/supabase.js?v=147" defer></script>
-    <script src="js/datos.js?v=160" defer></script>
+    <script src="js/datos.js?v=161" defer></script>
 <script src="site-data.js?v=147"></script>
     <script>
         function copyToClipboard(text, message) {
@@ -1756,7 +1762,7 @@ cb_accept: 'Accept',
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=218').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=219').catch(() => { });
         }
     </script>
 
@@ -1783,6 +1789,11 @@ cb_accept: 'Accept',
     if(d>0) return d+'d '+h+'h';
     if(h>0) return h+'h '+m+'m';
     return m+'m';
+  }
+  function fmtProfileDate(value){
+    var timestamp=Number(value);
+    if(!isFinite(timestamp)||timestamp<=0) return '—';
+    return new Date(timestamp).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'});
   }
   function showEmpty(){ document.getElementById('mcProfileEmpty').style.display='block'; document.getElementById('mcProfileCard').style.display='none'; }
   function showCard(){ document.getElementById('mcProfileEmpty').style.display='none'; document.getElementById('mcProfileCard').style.display='block'; }
@@ -1831,6 +1842,8 @@ cb_accept: 'Accept',
     var mine = (function(){ try { return (localStorage.getItem('odissey_mc_name')||'').trim(); } catch(e){ return ''; } })();
     var viewingName = q('name').trim();
     var isOtherProfile = !!viewingName && viewingName.toLowerCase() !== mine.toLowerCase();
+    var meLabel=document.getElementById('mcProfileMe');
+    if(meLabel) meLabel.hidden=!(mine && mine.toLowerCase()===name.toLowerCase());
     var change=document.getElementById('mcProfileChange');
     if(change){
       change.hidden = isOtherProfile;
@@ -1849,11 +1862,27 @@ cb_accept: 'Accept',
         var list = tops[topId] || [];
         for(var i=0;i<list.length;i++){
           var n = String(list[i].name||'').toLowerCase();
-          if(n === name.toLowerCase()) return {pos:list[i].position, value:list[i].value};
+          if(n === name.toLowerCase()) return {
+            pos:list[i].position,
+            value:list[i].value,
+            uuid:list[i].uuid,
+            firstJoinedAt:list[i].firstJoinedAt,
+            lastLoginAt:list[i].lastLoginAt,
+            isPremium:list[i].isPremium
+          };
         }
         return null;
       }
       var k=findStat(ids.kills), mo=findStat(ids.money), h=findStat(ids.hours);
+      var playerMeta=k||mo||h;
+      var accountType=document.getElementById('mcProfileAccountType');
+      if(accountType){
+        accountType.textContent=!playerMeta||typeof playerMeta.isPremium!=='boolean'
+          ? 'Cuenta sin verificar'
+          : (playerMeta.isPremium ? 'Usuario Premium' : 'Usuario No premium');
+      }
+      setText('mcProfileJoined',fmtProfileDate(playerMeta&&playerMeta.firstJoinedAt));
+      setText('mcProfileLastLogin',fmtProfileDate(playerMeta&&playerMeta.lastLoginAt));
       var ranking=Object.create(null);
       function acumular(topId,campo){
         (tops[topId]||[]).forEach(function(row){

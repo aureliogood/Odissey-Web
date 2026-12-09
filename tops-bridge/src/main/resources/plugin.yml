@@ -1,0 +1,16 @@
+name: OdisseyTopsBridge
+version: 1.2.0
+main: site.odissey.topsbridge.TopsBridge
+api-version: '1.21'
+depend: [BK-Tops, LuckPerms]
+author: Odissey
+description: Sincroniza tops, prefijos y datos de perfil de jugadores con Supabase.
+commands:
+  odtops:
+    description: Fuerza una sincronizacion de los tops con Supabase.
+    usage: /odtops
+    permission: odtops.admin
+permissions:
+  odtops.admin:
+    description: Permite usar /odtops
+    default: op

@@ -3,6 +3,22 @@
 La portada muestra **Top Kills**, **Top Dinero** y **Top Horas**. Los datos no
 se escriben a mano: salen del plugin **BK-Tops** que ya tienes en el servidor.
 
+## Método recomendado: plugin OdisseyTopsBridge
+
+La versión 1.2.0 de `tops-bridge/` envía BK-Tops, LuckPerms y metadatos del
+jugador directamente a Supabase. No necesita cambiar BK-Tops de H2 a MySQL,
+instalar `OdisseyRankPrefixBridge.jar`, configurar tokens del puente ni dejar
+un sincronizador externo ejecutándose. Consulta las instrucciones de
+`tops-bridge/README.md`.
+
+Antes de instalar esa versión, ejecuta las migraciones 12 y 13 desde el SQL
+Editor de Supabase. Conserva `plugins/OdisseyTopsBridge/config.yml` y su service
+key actual. Quita de `plugins/` el antiguo `OdisseyRankPrefixBridge.jar`.
+
+El resto de esta guía describe el sincronizador alternativo de Node.js. No lo
+programes al mismo tiempo que OdisseyTopsBridge, porque ambos escribirían los
+mismos tops.
+
 ## Cómo funciona
 
 ```
@@ -69,6 +85,9 @@ Crea `server_tops` con lectura pública y escritura reservada al servidor.
 Para mostrar los prefijos de LuckPerms, ejecuta también
 `supabase/12-top-rank-prefix.sql`.
 
+Para mostrar en el perfil la fecha de ingreso, la última conexión y el tipo de
+cuenta, ejecuta `supabase/13-player-profile-metadata.sql`.
+
 ---
 
 ## Paso 3 · Copiar la service role key
@@ -112,20 +131,8 @@ El grupo interno no se usa para la etiqueta: se consulta el prefijo ya
 resuelto por LuckPerms para el UUID del jugador. Por ejemplo, un miembro del
 grupo `default` con prefijo `Náufrago` aparecerá como **Náufrago**.
 
-1. Copia `rank-prefix-bridge/release/OdisseyRankPrefixBridge.jar` a `plugins/`
-   del servidor Paper. El código fuente y el wrapper para compilarlo también
-   están en `rank-prefix-bridge/`.
-2. Inicia Paper. Si `config.yml` no existe, el plugin la crea desde la plantilla.
-   Si ya existe, añade solamente las opciones que falten y conserva los valores
-   configurados anteriormente. Si borras el JAR, el plugin no puede crear ni
-   actualizar su configuración porque Paper ya no lo carga.
-3. Cambia `api-token` por una cadena aleatoria de al menos 32 caracteres.
-   Pon ese mismo valor en `RANKS_API_TOKEN` dentro de `scripts/.env`.
-4. Inicia Paper y ejecuta la sincronización normal.
-
-El bridge consulta LuckPerms por UUID, escucha solamente en `127.0.0.1` y
-requiere el token. Si LuckPerms no responde, el sincronizador conserva los
-datos actuales y no borra los rangos. No hay que cambiar `storage-method: h2`.
+Para el método recomendado no instales un bridge separado. Usa el único
+`OdisseyTopsBridge.jar` de `tops-bridge/`; ya consulta LuckPerms por UUID.
 
 ---
 

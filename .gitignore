@@ -45,6 +45,8 @@ ver-supabase.ps1
 OdisseyPesca/
 rank-prefix-bridge/.gradle/
 rank-prefix-bridge/build/
+tops-bridge/.gradle/
+tops-bridge/build/
 
 # Archivos de modelo y staging de recursos
 *.bbmodel

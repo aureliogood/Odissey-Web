@@ -23,6 +23,11 @@ CREATE TABLE IF NOT EXISTS public.server_tops (
   player_uuid   text,
   -- Prefixo real de LuckPerms, resolvido pelo plugin Paper para este UUID.
   rank_prefix   text,
+  -- Datas que devuelve Paper para el jugador, en milisegundos Unix.
+  first_joined_at bigint,
+  last_login_at bigint,
+  -- Detección por UUID online/offline del servidor.
+  is_premium boolean,
   -- Valor numérico tal cual lo guarda BK-Tops (dinero, kills o segundos).
   value         double precision NOT NULL,
   -- Formato ya resuelto por el script, por si algún día se quiere usar.

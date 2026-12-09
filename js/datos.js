@@ -442,11 +442,18 @@ function mantenimientoPlano(m) {
     if (ruta === '/api/tops') {
       let resultado = await sb
         .from('server_tops')
-        .select('top_id,position,player_name,player_uuid,rank_prefix,value,display_value,updated_at')
+        .select('top_id,position,player_name,player_uuid,rank_prefix,first_joined_at,last_login_at,is_premium,value,display_value,updated_at')
         .order('top_id', { ascending: true })
         .order('position', { ascending: true });
-      /* Mantiene el ranking operativo si todavía no se ha ejecutado la
-         migración opcional que añade rank_prefix a una tabla ya existente. */
+      /* Si faltan los metadatos del perfil, conserva el prefijo. En una tabla
+         anterior a la migración 12, cae finalmente al esquema clásico. */
+      if (resultado.error && (resultado.error.code === '42703' || /rank_prefix|first_joined_at|last_login_at|is_premium/i.test(resultado.error.message || ''))) {
+        resultado = await sb
+          .from('server_tops')
+          .select('top_id,position,player_name,player_uuid,rank_prefix,value,display_value,updated_at')
+          .order('top_id', { ascending: true })
+          .order('position', { ascending: true });
+      }
       if (resultado.error && (resultado.error.code === '42703' || /rank_prefix/i.test(resultado.error.message || ''))) {
         resultado = await sb
           .from('server_tops')
@@ -467,6 +474,9 @@ function mantenimientoPlano(m) {
           name: fila.player_name,
           uuid: fila.player_uuid,
           rankPrefix: fila.rank_prefix,
+          firstJoinedAt: fila.first_joined_at,
+          lastLoginAt: fila.last_login_at,
+          isPremium: fila.is_premium,
           value: fila.value,
           display: fila.display_value,
         });

@@ -23,7 +23,7 @@
 // es lo unico que invalida la cache vieja al activar la nueva version.
 // (El ?v=... de los <link> es otra cosa: solo rompe la cache del
 //  navegador, no la de aqui.)
-var CACHE_NAME = 'odissey-v234';
+var CACHE_NAME = 'odissey-v235';
 
 var PRECACHE_URLS = [
   './',
@@ -40,6 +40,7 @@ var PRECACHE_URLS = [
   './css/search.css',
   './css/odissey-brand.css',
   './css/tops.css',
+  './css/mc-profile.css',
   './css/footer-links.css',
   './css/responsive.css',
   './site-config.js',
