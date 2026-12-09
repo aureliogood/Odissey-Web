@@ -1,7 +1,7 @@
 .mc-profile-hero {
   position: relative;
-  min-height: 260px;
-  padding-right: 205px !important;
+  min-height: 226px;
+  padding: 22px 210px 22px 28px !important;
   overflow: visible !important;
 }
 
@@ -9,6 +9,19 @@
   position: relative;
   z-index: 1;
   min-width: 0 !important;
+  flex: 1 1 0% !important;
+}
+
+.mc-profile-name-row {
+  margin-top: 8px;
+}
+
+.mc-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .mc-profile-skin {
@@ -86,13 +99,13 @@
 
 .mc-profile-dates {
   display: grid;
-  max-width: 470px;
-  margin-top: 10px;
+  max-width: 520px;
+  margin-top: 4px;
 }
 
 .mc-profile-dates > div {
   display: flex;
-  min-height: 42px;
+  min-height: 36px;
   align-items: center;
   gap: 14px;
   border-bottom: 1px solid rgba(148, 163, 184, .12);
@@ -110,12 +123,12 @@
 
 @media (max-width: 640px) {
   .mc-profile-hero {
-    min-height: 235px;
-    padding: 22px 98px 22px 18px !important;
+    min-height: 205px;
+    padding: 18px 104px 18px 18px !important;
   }
 
   .mc-profile-skin {
-    top: -22px;
+    top: -20px;
     right: -4px;
     width: 126px;
     height: 238px;
@@ -134,6 +147,14 @@
   .mc-profile-heading {
     gap: 6px;
     font-size: clamp(1.65rem, 7vw, 2.45rem);
+  }
+
+  .mc-profile-name-row {
+    gap: 8px !important;
+  }
+
+  .mc-profile-actions {
+    gap: 8px;
   }
 
   .mc-profile-dates > div {
