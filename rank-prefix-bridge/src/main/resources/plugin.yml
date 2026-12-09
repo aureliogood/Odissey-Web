@@ -1,0 +1,7 @@
+name: OdisseyRankPrefixBridge
+version: 1.0.0
+main: site.odissey.rankprefix.RankPrefixBridge
+api-version: '1.16'
+depend: [LuckPerms]
+author: OdisseyMC
+description: Exposes LuckPerms prefixes to the local tops synchronizer.

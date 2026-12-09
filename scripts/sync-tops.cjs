@@ -62,6 +62,8 @@ const config = {
   },
   supabaseUrl: String(process.env.SUPABASE_URL || '').replace(/\/+$/, ''),
   serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  ranksApiUrl: String(process.env.RANKS_API_URL || '').replace(/\/+$/, ''),
+  ranksApiToken: process.env.RANKS_API_TOKEN || '',
   limite: Math.max(1, Math.min(100, Number(process.env.TOPS_LIMIT || 10))),
   tops: String(process.env.TOPS || 'kills_perma,money,play_time')
     .split(',')
@@ -100,6 +102,32 @@ function tablaDe(topId) {
     .replace(/[^a-z0-9_]/g, '');
 }
 
+/* El puente Paper consulta LuckPerms por UUID y devuelve el prefijo ya
+   resuelto para cada jugador. Si el puente falla, se aborta antes de borrar
+   los datos actuales para no perder los rangos sincronizados. */
+async function prefijosLuckPerms(filas, topId) {
+  if (!config.ranksApiUrl) return new Map();
+  if (!config.ranksApiToken) throw new Error('RANKS_API_TOKEN está vacío; revisa scripts/.env');
+  const uuids = Array.from(new Set((filas || [])
+    .map(function (fila) { return String(fila.identifier || '').trim().toLowerCase(); })
+    .filter(function (uuid) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(uuid); })));
+  if (!uuids.length) return new Map();
+  const respuesta = await fetch(config.ranksApiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + config.ranksApiToken },
+    body: JSON.stringify({ uuids: uuids }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!respuesta.ok) throw new Error('Puente LuckPerms respondió ' + respuesta.status + ' para ' + topId);
+  const json = await respuesta.json();
+  if (!json || !json.ranks || typeof json.ranks !== 'object') {
+    throw new Error('Respuesta inválida del puente LuckPerms para ' + topId);
+  }
+  return new Map(Object.keys(json.ranks).map(function (uuid) {
+    return [uuid.toLowerCase(), String(json.ranks[uuid] || '')];
+  }));
+}
+
 async function peticionSupabase(ruta, opciones) {
   const opcionesFinales = Object.assign({}, opciones);
   const cabeceras = {
@@ -119,6 +147,7 @@ async function peticionSupabase(ruta, opciones) {
     const cuerpo = await res.text().catch(function () { return ''; });
     throw new Error('Supabase respondió ' + res.status + ': ' + cuerpo.slice(0, 300));
   }
+  return res;
 }
 
 /* ------------------------------------------------------------------ */
@@ -129,6 +158,10 @@ async function main() {
   const conexion = await mysql.createConnection(config.db);
 
   try {
+    if (config.ranksApiUrl) {
+      /* Comprueba la migración antes de que el modo reemplazo borre filas. */
+      await peticionSupabase('server_tops?select=rank_prefix&limit=0', { method: 'GET' });
+    }
     for (const topId of config.tops) {
       const tabla = tablaDe(topId);
 
@@ -145,9 +178,11 @@ async function main() {
         continue;
       }
 
+      const prefijos = await prefijosLuckPerms(filas, topId);
+
       const ahora = new Date().toISOString();
       const registros = filas.map(function (fila, indice) {
-        return {
+        const registro = {
           top_id: topId,
           position: indice + 1,
           player_name: String(fila.display_name || 'Desconocido'),
@@ -155,6 +190,10 @@ async function main() {
           value: Number(fila.top_value) || 0,
           updated_at: ahora,
         };
+        if (config.ranksApiUrl) {
+          registro.rank_prefix = fila.identifier ? (prefijos.get(String(fila.identifier).toLowerCase()) || null) : null;
+        }
+        return registro;
       });
 
       if (config.dryRun) {

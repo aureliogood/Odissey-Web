@@ -440,11 +440,21 @@ function mantenimientoPlano(m) {
        tabla server_tops. Esa tabla la rellena scripts/sync-tops.cjs desde
        MySQL; la web solo lee y la RLS deja la lectura publica. */
     if (ruta === '/api/tops') {
-      const { data, error } = await sb
+      let resultado = await sb
         .from('server_tops')
-        .select('top_id,position,player_name,player_uuid,value,display_value,updated_at')
+        .select('top_id,position,player_name,player_uuid,rank_prefix,value,display_value,updated_at')
         .order('top_id', { ascending: true })
         .order('position', { ascending: true });
+      /* Mantiene el ranking operativo si todavía no se ha ejecutado la
+         migración opcional que añade rank_prefix a una tabla ya existente. */
+      if (resultado.error && (resultado.error.code === '42703' || /rank_prefix/i.test(resultado.error.message || ''))) {
+        resultado = await sb
+          .from('server_tops')
+          .select('top_id,position,player_name,player_uuid,value,display_value,updated_at')
+          .order('top_id', { ascending: true })
+          .order('position', { ascending: true });
+      }
+      const { data, error } = resultado;
       if (error) {
         return responder({ ok: false, error: error.message, tops: {} });
       }
@@ -456,6 +466,7 @@ function mantenimientoPlano(m) {
           position: fila.position,
           name: fila.player_name,
           uuid: fila.player_uuid,
+          rankPrefix: fila.rank_prefix,
           value: fila.value,
           display: fila.display_value,
         });

@@ -66,6 +66,9 @@ supabase/10-tops.sql
 
 Crea `server_tops` con lectura pública y escritura reservada al servidor.
 
+Para mostrar los prefijos de LuckPerms, ejecuta también
+`supabase/12-top-rank-prefix.sql`.
+
 ---
 
 ## Paso 3 · Copiar la service role key
@@ -97,9 +100,30 @@ SUPABASE_SERVICE_ROLE_KEY=la_service_role_key
 
 TOPS=kills_perma,money,play_time
 TOPS_LIMIT=10
+RANKS_API_URL=http://127.0.0.1:8765/ranks
+RANKS_API_TOKEN=el_mismo_token_configurado_en_el_plugin
 ```
 
 > `scripts/.env` está en `.gitignore`: no se sube a GitHub.
+
+### Conectar los prefijos de LuckPerms (Paper)
+
+El grupo interno no se usa para la etiqueta: se consulta el prefijo ya
+resuelto por LuckPerms para el UUID del jugador. Por ejemplo, un miembro del
+grupo `default` con prefijo `Náufrago` aparecerá como **Náufrago**.
+
+1. Copia `rank-prefix-bridge/release/OdisseyRankPrefixBridge.jar` a `plugins/`
+   del servidor Paper. El código fuente y el wrapper para compilarlo también
+   están en `rank-prefix-bridge/`.
+2. Inicia y apaga Paper una vez para crear
+   `plugins/OdisseyRankPrefixBridge/config.yml`.
+3. Cambia `api-token` por una cadena aleatoria de al menos 32 caracteres.
+   Pon ese mismo valor en `RANKS_API_TOKEN` dentro de `scripts/.env`.
+4. Inicia Paper y ejecuta la sincronización normal.
+
+El bridge consulta LuckPerms por UUID, escucha solamente en `127.0.0.1` y
+requiere el token. Si LuckPerms no responde, el sincronizador conserva los
+datos actuales y no borra los rangos. No hay que cambiar `storage-method: h2`.
 
 ---
 
@@ -121,7 +145,7 @@ Deberías ver algo así:
 [tops] play_time: 10 entradas sincronizadas
 ```
 
-Abre la web y recarga la portada. Si aún no hay datos, verás
+Abre la página de estadísticas y recarga. Si aún no hay datos, verás
 «Sin datos todavía»; en cuanto el script termine, aparecen las listas.
 
 Para probar sin escribir nada en Supabase:

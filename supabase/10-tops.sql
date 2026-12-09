@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS public.server_tops (
   player_name   text        NOT NULL,
   -- UUID del jugador o identificador del equipo. Se usa para la cabeza.
   player_uuid   text,
+  -- Prefixo real de LuckPerms, resolvido pelo plugin Paper para este UUID.
+  rank_prefix   text,
   -- Valor numérico tal cual lo guarda BK-Tops (dinero, kills o segundos).
   value         double precision NOT NULL,
   -- Formato ya resuelto por el script, por si algún día se quiere usar.

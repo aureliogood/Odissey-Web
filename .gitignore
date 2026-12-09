@@ -43,6 +43,8 @@ ver-supabase.ps1
 
 # Plugins externos
 OdisseyPesca/
+rank-prefix-bridge/.gradle/
+rank-prefix-bridge/build/
 
 # Archivos de modelo y staging de recursos
 *.bbmodel

@@ -1,0 +1,4 @@
+# Bind address is intentionally fixed to localhost in the plugin.
+port: 8765
+# Set the same long random token in scripts/.env as RANKS_API_TOKEN.
+api-token: "CHANGE-ME-TO-A-LONG-RANDOM-TOKEN"
