@@ -38,7 +38,7 @@ strong, b {
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid var(--od-accent, var(--brand-gold));
+  outline: 2px solid rgba(203, 213, 225, .82);
   outline-offset: 2px;
 }
 
@@ -370,8 +370,8 @@ input:focus, textarea:focus, select:focus,
 .rating-comment:focus,
 .search-input:focus {
   background: rgba(255, 255, 255, 0.08) !important;
-  border-color: var(--od-primary, var(--brand-gold-dark)) !important;
-  box-shadow: 0 0 0 2px rgba(var(--brand-gold-rgb), 0.25) !important;
+  border-color: rgba(148, 163, 184, .72) !important;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, .17) !important;
   outline: none !important;
 }
 

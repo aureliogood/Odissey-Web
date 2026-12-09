@@ -955,7 +955,7 @@ nav .lang-btn:hover {
 .btn-ghost:focus-visible,
 .cart-qty-btn:focus-visible,
 .close-btn:focus-visible {
-  outline: 2px solid var(--od-accent, var(--brand-gold-light)) !important;
+  outline: 2px solid rgba(203, 213, 225, .82) !important;
   outline-offset: 2px !important;
 }
 .btn3d:disabled,
@@ -1685,9 +1685,9 @@ footer a:hover {
   background: var(--dala-gold);
 }
 
-/* Foco dorado consistente. */
+/* Indicador de foco neutro y visible para toda la navegación con teclado. */
 :focus-visible {
-  outline: 2px solid var(--dala-gold) !important;
+  outline: 2px solid rgba(203, 213, 225, .82) !important;
   outline-offset: 3px !important;
 }
 
@@ -1885,7 +1885,7 @@ footer a:hover {
   color: #facc15 !important;             /* relleno: dorado */
 }
 .star-rating button:focus-visible {
-  outline: 2px solid var(--brand-gold);
+  outline: 2px solid rgba(203, 213, 225, .82);
   outline-offset: 2px;
   border-radius: 4px;
 }

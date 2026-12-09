@@ -169,7 +169,8 @@
 .perfil-card input:focus,
 .perfil-card textarea:focus,
 .perfil-card select:focus {
-  border-color: var(--od-dorado) !important;
+  border-color: rgba(148, 163, 184, .72) !important;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, .17) !important;
   outline: none !important;
 }
 

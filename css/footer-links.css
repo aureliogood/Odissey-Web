@@ -23,7 +23,7 @@ footer .tiktok-btn svg { display: block !important; width: 17px !important; heig
 footer .discord-btn:hover { background: #4752c4 !important; border-color: #4752c4 !important; }
 footer .tiktok-btn:hover { background: #292930 !important; border-color: rgba(255,255,255,.35) !important; }
 footer .discord-btn:focus-visible,
-footer .tiktok-btn:focus-visible { outline: 2px solid #ffda78 !important; outline-offset: 3px; }
+footer .tiktok-btn:focus-visible { outline: 2px solid rgba(203, 213, 225, .82) !important; outline-offset: 3px; }
 
 footer .footer-server-ip {
   color: var(--brand-gold-light, #ffda78) !important;

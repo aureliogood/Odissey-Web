@@ -161,7 +161,7 @@ body {
 
 ::selection {
   color: #1a1307;
-  background: var(--brand-gold-light);
+  background: #94a3b8;
 }
 
 a:focus-visible,
@@ -170,7 +170,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid var(--brand-gold-light) !important;
+  outline: 2px solid rgba(203, 213, 225, .82) !important;
   outline-offset: 3px !important;
 }
 
@@ -385,8 +385,8 @@ button.primary:disabled,
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
 select:focus,
 textarea:focus {
-  border-color: var(--brand-gold) !important;
-  box-shadow: 0 0 0 3px rgba(var(--brand-gold-rgb), .16) !important;
+  border-color: rgba(148, 163, 184, .72) !important;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, .17) !important;
 }
 
 input[type="checkbox"],

@@ -26,7 +26,7 @@
 
 .od-comet-dial:active { cursor: grabbing; }
 .od-comet-dial:focus-visible {
-  outline: 2px solid #ffda78;
+  outline: 2px solid rgba(203, 213, 225, .82);
   outline-offset: 5px;
   border-radius: 50%;
 }

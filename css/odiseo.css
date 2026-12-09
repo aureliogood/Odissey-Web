@@ -345,7 +345,7 @@
 .od-select:focus,
 .od-textarea:focus {
   outline: none;
-  border-color: var(--od-dorado);
+  border-color: rgba(148, 163, 184, .72);
   background: var(--od-panel-alto);
 }
 

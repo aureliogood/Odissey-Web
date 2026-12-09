@@ -101,10 +101,10 @@
    de foco que se ve justo en las circustancias donde mas se necesita
    no esta cumpliendo su funcion. */
 .auth-input:focus {
-  border-color: var(--dala-gold, var(--brand-gold)) !important;
+  border-color: rgba(148, 163, 184, .72) !important;
   box-shadow:
-    0 0 0 3px rgba(234, 179, 8, 0.70),
-    0 0 0 1px rgba(234, 179, 8, 0.9) inset !important;
+    0 0 0 2px rgba(148, 163, 184, .17),
+    0 0 0 1px rgba(203, 213, 225, .28) inset !important;
 }
 
 /* Los controles que antes no tenian ningun indicador: la pestana y el
@@ -112,7 +112,7 @@
 .auth-tab:focus-visible,
 .auth-ver:focus-visible,
 .auth-boton:focus-visible {
-  outline: 2px solid var(--dala-gold, var(--brand-gold)) !important;
+  outline: 2px solid rgba(203, 213, 225, .82) !important;
   outline-offset: 2px !important;
   border-radius: 8px;
 }
@@ -474,7 +474,7 @@
 /* Los botones también necesitan estado de foco propio para que se
    vea el recorrido con teclado. btn3d puede traer el suyo. */
 .auth-boton:focus-visible {
-  outline: 3px solid var(--dala-gold, var(--brand-gold)) !important;
+  outline: 3px solid rgba(203, 213, 225, .82) !important;
   outline-offset: 3px !important;
 }
 
@@ -630,10 +630,10 @@ html.theme-light .auth-input::placeholder {
 }
 
 html.theme-light .auth-input:focus {
-  border-color: var(--brand-gold-dark) !important;
+  border-color: rgba(71, 85, 105, .72) !important;
   box-shadow:
-    0 0 0 3px rgba(202, 138, 4, 0.4),
-    0 0 0 1px rgba(202, 138, 4, 0.8) inset !important;
+    0 0 0 2px rgba(100, 116, 139, .16),
+    0 0 0 1px rgba(71, 85, 105, .22) inset !important;
 }
 
 html.theme-light .auth-label {
@@ -709,7 +709,7 @@ html.theme-light .auth-input[aria-invalid='true'] {
   /* Solo un retoque de nitidez en el borde del foco, que es una linea
      de 1px y a veces se ve difuminada en pantallas HiDPI. */
   .auth-input:focus {
-    outline: 0.5px solid rgba(234, 179, 8, 0.9);
+    outline: 0.5px solid rgba(100, 116, 139, .8);
     outline-offset: 1px;
   }
 }

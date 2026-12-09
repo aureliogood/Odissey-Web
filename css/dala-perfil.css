@@ -238,7 +238,7 @@
 }
 .perfil-input:focus {
   outline: none !important;
-  border-color: var(--perfil-accent, var(--dala-gold)) !important;
+  border-color: rgba(148, 163, 184, .72) !important;
   background-color: #0f0f0f !important;
 }
 .perfil-textarea {

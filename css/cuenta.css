@@ -21,7 +21,7 @@
   flex:1; min-width:0; height:42px; padding:0 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.12);
   background:rgba(255,255,255,0.05); color:#fff; font-size:14px; outline:none;
 }
-.od-account-menu__input:focus{border-color:rgba(224,165,46,0.7); box-shadow:0 0 0 3px rgba(224,165,46,0.12);}
+.od-account-menu__input:focus{border-color:rgba(148,163,184,.72); box-shadow:0 0 0 2px rgba(148,163,184,.17);}
 .od-account-menu__save{
   height:42px; padding:0 14px; border-radius:10px; border:1px solid rgba(224,165,46,0.45);
   background:linear-gradient(180deg,#e7c86a,#d39a24); color:#1a1405; font-size:13px; font-weight:800; cursor:pointer;
@@ -71,8 +71,8 @@ html.theme-light .mc-stat-value{color:#0f172a;}
 .od-name-dialog__panel h2{margin:0;color:#e9edf5;font-size:clamp(20px,4vw,25px);font-weight:750;letter-spacing:-.025em;}
 .od-name-dialog__panel>p{margin:8px 0 18px;color:#a6afbf;font-size:14px;line-height:1.5;}
 .od-name-dialog__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-.od-name-dialog__panel input{display:block;width:100%;height:52px;padding:0 16px;border:1px solid #f18a37;border-radius:13px;outline:none;background:#202433;color:#f4f6fb;font:600 15px var(--od-font-body, sans-serif);transition:border-color .18s,box-shadow .18s;}
-.od-name-dialog__panel input:focus{border-color:#f29a4b;box-shadow:0 0 0 3px rgba(241,138,55,.13);}
+.od-name-dialog__panel input{display:block;width:100%;height:52px;padding:0 16px;border:1px solid rgba(148,163,184,.2);border-radius:13px;outline:none;background:#202433;color:#f4f6fb;font:600 15px var(--od-font-body, sans-serif);transition:border-color .18s,box-shadow .18s;}
+.od-name-dialog__panel input:focus{border-color:rgba(148,163,184,.72);box-shadow:0 0 0 2px rgba(148,163,184,.17);}
 .od-name-dialog__panel input::placeholder{color:#7d8595;}
 .od-name-dialog__error{min-height:18px;margin:7px 0 0;color:#ff9a8a;font-size:12px;}
 .od-name-dialog__actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:4px;}
