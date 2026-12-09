@@ -426,3 +426,21 @@ input[type="range"] {
 [hidden] {
   display: none !important;
 }
+
+/* Search and account controls share a fixed height on every header. */
+.nav-player-search__input,
+#enterNavBtn {
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .nav-player-search__input,
+  #enterNavBtn {
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
+}
