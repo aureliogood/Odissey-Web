@@ -72,7 +72,7 @@
     <link rel="stylesheet" href="css/odiseo.css?v=147">
     <!-- Rediseño del perfil: cabecera, tipografía y dos columnas. Va el ultimo para ganar. -->
     <link rel="stylesheet" href="css/perfil-v2.css?v=151">
-    <link rel="stylesheet" href="css/mc-profile.css?v=3">
+    <link rel="stylesheet" href="css/mc-profile.css?v=4">
     <link rel="stylesheet" href="css/responsive.css?v=2">
     <script src="/js/rutas.js?v=1"></script>
     <script src="js/seguro.js?v=155"></script>
@@ -227,7 +227,7 @@
             </div>
           </div>
         </section>
-        <section style="margin-top:22px;">
+        <section class="mc-profile-stats" style="margin-top:22px;">
           <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;" id="mcStatsGrid">
             <div class="mc-stat-card"><div class="mc-stat-label">Rango</div><div class="mc-stat-value" id="mcStatRank">#-</div><div class="mc-stat-note">Posición global</div></div>
             <div class="mc-stat-card"><div class="mc-stat-label">Kills</div><div class="mc-stat-value" id="mcStatKills">---</div><div class="mc-stat-note">Eliminaciones</div></div>
@@ -1755,7 +1755,7 @@ cb_accept: 'Accept',
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=222').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=223').catch(() => { });
         }
     </script>
 

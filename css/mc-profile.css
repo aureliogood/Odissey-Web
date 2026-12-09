@@ -9,6 +9,10 @@
   overflow: visible !important;
 }
 
+.mc-profile-stats {
+  margin-top: 66px !important;
+}
+
 .mc-profile-content {
   position: relative;
   z-index: 1;
@@ -121,6 +125,10 @@
   .mc-profile-hero {
     min-height: 205px;
     padding: 18px 104px 18px 18px !important;
+  }
+
+  .mc-profile-stats {
+    margin-top: 50px !important;
   }
 
   .mc-profile-skin {
