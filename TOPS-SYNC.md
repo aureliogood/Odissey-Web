@@ -115,8 +115,10 @@ grupo `default` con prefijo `Náufrago` aparecerá como **Náufrago**.
 1. Copia `rank-prefix-bridge/release/OdisseyRankPrefixBridge.jar` a `plugins/`
    del servidor Paper. El código fuente y el wrapper para compilarlo también
    están en `rank-prefix-bridge/`.
-2. Inicia y apaga Paper una vez para crear
-   `plugins/OdisseyRankPrefixBridge/config.yml`.
+2. Inicia Paper. Si `config.yml` no existe, el plugin la crea desde la plantilla.
+   Si ya existe, añade solamente las opciones que falten y conserva los valores
+   configurados anteriormente. Si borras el JAR, el plugin no puede crear ni
+   actualizar su configuración porque Paper ya no lo carga.
 3. Cambia `api-token` por una cadena aleatoria de al menos 32 caracteres.
    Pon ese mismo valor en `RANKS_API_TOKEN` dentro de `scripts/.env`.
 4. Inicia Paper y ejecuta la sincronización normal.

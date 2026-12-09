@@ -3,13 +3,17 @@ package site.odissey.rankprefix;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import net.luckperms.api.LuckPerms;
-import net.luckperms.api.model.user.User;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -18,6 +22,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
@@ -42,6 +47,11 @@ public final class RankPrefixBridge extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        if (!mergeMissingConfigDefaults()) {
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
         String token = getConfig().getString("api-token", "").trim();
         if (token.length() < 32 || token.toLowerCase().contains("change-me")) {
             getLogger().severe("Set api-token in plugins/OdisseyRankPrefixBridge/config.yml (32+ characters). Bridge disabled.");
@@ -74,6 +84,44 @@ public final class RankPrefixBridge extends JavaPlugin {
             getLogger().severe("Could not start local prefix bridge: " + exception.getMessage());
             getServer().getPluginManager().disablePlugin(this);
         }
+    }
+
+    /** Adds new settings from the jar without replacing values in an existing config.yml. */
+    private boolean mergeMissingConfigDefaults() {
+        File configFile = new File(getDataFolder(), "config.yml");
+        try (InputStream defaultsStream = Objects.requireNonNull(getResource("config.yml"));
+             InputStreamReader defaultsReader = new InputStreamReader(defaultsStream, StandardCharsets.UTF_8)) {
+            FileConfiguration existing = YamlConfiguration.loadConfiguration(configFile);
+            FileConfiguration defaults = YamlConfiguration.loadConfiguration(defaultsReader);
+            if (mergeMissingValues(existing, defaults)) {
+                existing.save(configFile);
+                reloadConfig();
+                getLogger().info("Added new default settings to config.yml; existing values were kept.");
+            }
+            return true;
+        } catch (IOException | RuntimeException exception) {
+            getLogger().severe("Could not update config.yml while preserving existing values: " + exception.getMessage());
+            return false;
+        }
+    }
+
+    private static boolean mergeMissingValues(ConfigurationSection existing, ConfigurationSection defaults) {
+        boolean changed = false;
+        for (String key : defaults.getKeys(false)) {
+            ConfigurationSection defaultSection = defaults.getConfigurationSection(key);
+            if (defaultSection != null) {
+                ConfigurationSection currentSection = existing.getConfigurationSection(key);
+                if (currentSection == null && !existing.contains(key)) {
+                    currentSection = existing.createSection(key);
+                    changed = true;
+                }
+                if (currentSection != null) changed |= mergeMissingValues(currentSection, defaultSection);
+            } else if (!existing.contains(key)) {
+                existing.set(key, defaults.get(key));
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     private void handleRanks(HttpExchange exchange) throws IOException {
