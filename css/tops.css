@@ -291,4 +291,5 @@ body.od-stats-page .nav-pill {
 }
 .od-leaderboard__table{min-width:890px;}
 .od-lb-row .col-rank-prefix,.od-leaderboard__table thead .col-rank-prefix{text-align:left;white-space:nowrap;}
-.od-rank-prefix{display:inline-block;max-width:150px;overflow:hidden;color:inherit;font-size:12px;font-weight:700;text-overflow:ellipsis;vertical-align:middle;}
+.od-rank-prefix{display:inline-block;max-width:150px;overflow:hidden;color:#a1a1aa;font-size:12px;font-weight:700;text-overflow:ellipsis;vertical-align:middle;}
+html.theme-light .od-rank-prefix{color:#6b7280;}
