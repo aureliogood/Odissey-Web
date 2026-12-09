@@ -17,6 +17,40 @@
     var b = document.getElementById('enterNavBtn');
     if (b) b.setAttribute('aria-expanded', 'false');
   }
+  function closeNameDialog() {
+    var dialog=document.getElementById('odNameDialog');
+    if(dialog) dialog.hidden=true;
+    document.body.classList.remove('od-name-dialog-open');
+  }
+  function ensureNameDialog() {
+    var dialog=document.getElementById('odNameDialog');
+    if(dialog) return dialog;
+    dialog=document.createElement('div');
+    dialog.id='odNameDialog'; dialog.className='od-name-dialog'; dialog.hidden=true;
+    dialog.innerHTML='<section class="od-name-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="odNameDialogTitle" aria-describedby="odNameDialogDescription">'+
+      '<h2 id="odNameDialogTitle">¿Cuál es tu nombre de jugador?</h2>'+
+      '<p id="odNameDialogDescription">Establece tu nombre para ver tus estadísticas y personalizar tu experiencia.</p>'+
+      '<form id="odNameDialogForm" novalidate><label class="od-name-dialog__sr" for="odNameDialogInput">Nombre de Minecraft</label>'+
+      '<input id="odNameDialogInput" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Tu nombre en el servidor">'+
+      '<p id="odNameDialogError" class="od-name-dialog__error" aria-live="polite"></p>'+
+      '<div class="od-name-dialog__actions"><button type="button" class="od-name-dialog__later" id="odNameDialogLater">Más tarde</button>'+
+      '<button type="submit" class="od-name-dialog__save">Guardar</button></div></form></section>';
+    document.body.appendChild(dialog);
+    dialog.addEventListener('click',function(e){if(e.target===dialog) closeNameDialog();});
+    dialog.querySelector('#odNameDialogLater').addEventListener('click',closeNameDialog);
+    dialog.querySelector('#odNameDialogForm').addEventListener('submit',function(e){
+      e.preventDefault(); var input=dialog.querySelector('#odNameDialogInput'); var error=dialog.querySelector('#odNameDialogError'); var value=(input.value||'').trim();
+      if(!/^[A-Za-z0-9_]{3,16}$/.test(value)){error.textContent='Usa de 3 a 16 caracteres: letras, números o _.';input.focus();return;}
+      error.textContent='';setName(value);closeNameDialog();window.location.href=profileUrl(value);
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dialog.hidden)closeNameDialog();});
+    return dialog;
+  }
+  function openNameDialog(value){
+    closeMenu(); var dialog=ensureNameDialog(); var input=dialog.querySelector('#odNameDialogInput');
+    input.value=value||'';dialog.querySelector('#odNameDialogError').textContent='';dialog.hidden=false;
+    document.body.classList.add('od-name-dialog-open');setTimeout(function(){input.focus();input.select();},30);
+  }
   function ensureMenu() {
     var menu = document.getElementById('odAccountMenu');
     if (menu) return menu;
@@ -45,32 +79,8 @@
     if (!menu) return;
     var name = getName();
     if (!name) {
-      menu.innerHTML =
-        '<div class="od-account-menu__head">' +
-          '<div class="od-account-menu__title">Tu perfil de Minecraft</div>' +
-          '<div class="od-account-menu__sub">Pon tu nombre de Minecraft para ver tus stats.</div>' +
-        '</div>' +
-        '<form class="od-account-menu__form" id="odAccountNameForm">' +
-          '<label class="od-account-menu__label" for="odAccountNameInput">Nombre de Minecraft</label>' +
-          '<div class="od-account-menu__row">' +
-            '<input id="odAccountNameInput" class="od-account-menu__input" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Ej: Steve" />' +
-            '<button type="submit" class="od-account-menu__save">Guardar</button>' +
-          '</div>' +
-          '<div class="od-account-menu__error" id="odAccountNameError" aria-live="polite"></div>' +
-        '</form>';
-      var form = menu.querySelector('#odAccountNameForm');
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var inp = menu.querySelector('#odAccountNameInput');
-        var err = menu.querySelector('#odAccountNameError');
-        var val = (inp.value || '').trim();
-        if (!/^[A-Za-z0-9_]{3,16}$/.test(val)) { err.textContent = 'Usa 3-16 caracteres: letras, números o _.'; inp.focus(); return; }
-        err.textContent = '';
-        setName(val);
-        closeMenu();
-        window.location.href = profileUrl(val);
-      });
-      setTimeout(function(){ var inp = menu.querySelector('#odAccountNameInput'); if(inp) inp.focus(); }, 40);
+      menu.innerHTML = '<div class="od-account-menu__head"><div class="od-account-menu__title">Tu perfil de Minecraft</div><div class="od-account-menu__sub">Añade tu nombre para ver tus estadísticas.</div></div><button type="button" class="od-account-menu__item" id="odAccountAddName">Añadir nombre</button>';
+      menu.querySelector('#odAccountAddName').addEventListener('click',function(){openNameDialog('');});
     } else {
       menu.innerHTML =
         '<div class="od-account-menu__head od-account-menu__head--user">' +
@@ -88,11 +98,11 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +
             '<span>Olvidar nombre</span></button>' +
         '</div>';
-      menu.querySelector('#odAccountChange').addEventListener('click', function () { var current = getName(); setName(''); renderMenu(); var inp = menu.querySelector('#odAccountNameInput'); if (inp) { inp.value = current; inp.focus(); inp.select(); } });
+      menu.querySelector('#odAccountChange').addEventListener('click', function () { openNameDialog(getName()); });
       menu.querySelector('#odAccountForget').addEventListener('click', function () { setName(''); closeMenu(); });
     }
   }
-  function openMenu() { var menu = ensureMenu(); if (!menu) return; renderMenu(); menu.classList.add('is-open'); var b = document.getElementById('enterNavBtn'); if (b) b.setAttribute('aria-expanded', 'true'); }
+  function openMenu() { if(!getName()){openNameDialog('');return;} var menu = ensureMenu(); if (!menu) return; renderMenu(); menu.classList.add('is-open'); var b = document.getElementById('enterNavBtn'); if (b) b.setAttribute('aria-expanded', 'true'); }
   function toggleMenu(e) { if (e) e.preventDefault(); var menu = document.getElementById('odAccountMenu'); if (menu && menu.classList.contains('is-open')) { closeMenu(); return; } openMenu(); }
   function render() {
     var btn = document.getElementById('enterNavBtn'); if (!btn) return;

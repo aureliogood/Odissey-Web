@@ -40,7 +40,7 @@
 /* hide old login modal (replaced) */
 #loginModal{display:none !important;}
 /* make button icon-only nice when no name */
-#enterNavBtn.od-account-btn:not(.is-logged){min-width:42px;justify-content:center;}
+#enterNavBtn.od-account-btn{min-width:42px;justify-content:center;}
 /* Light theme */
 html.theme-light .od-account-menu{background:rgba(255,255,255,0.97);border-color:rgba(15,23,42,0.10);box-shadow:0 20px 45px rgba(15,23,42,.16);}
 html.theme-light .od-account-menu__title{color:#0f172a;}
@@ -61,3 +61,25 @@ html.theme-light .od-account-menu__head--user{border-bottom-color:rgba(15,23,42,
 html.theme-light .mc-stat-card{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.08);}
 html.theme-light .mc-stat-label,.html.theme-light .mc-stat-note{color:#64748b;}
 html.theme-light .mc-stat-value{color:#0f172a;}
+
+/* Name entry dialog */
+#enterNavBtn.od-account-btn{min-width:42px;justify-content:center;color:#b8c0ce !important;background:#171a21 !important;border:1px solid rgba(255,255,255,.10) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035) !important;}
+#enterNavBtn.od-account-btn:hover{background:#20242d !important;border-color:rgba(255,255,255,.18) !important;color:#eef2f8 !important;}
+.od-name-dialog[hidden]{display:none !important;}
+.od-name-dialog{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(5,7,11,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.od-name-dialog__panel{width:min(100%,560px);padding:26px 24px 22px;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:#171a22;box-shadow:0 28px 90px rgba(0,0,0,.48);}
+.od-name-dialog__panel h2{margin:0;color:#e9edf5;font-size:clamp(20px,4vw,25px);font-weight:750;letter-spacing:-.025em;}
+.od-name-dialog__panel>p{margin:8px 0 18px;color:#a6afbf;font-size:14px;line-height:1.5;}
+.od-name-dialog__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.od-name-dialog__panel input{display:block;width:100%;height:52px;padding:0 16px;border:1px solid #f18a37;border-radius:13px;outline:none;background:#202433;color:#f4f6fb;font:600 15px var(--od-font-body, sans-serif);transition:border-color .18s,box-shadow .18s;}
+.od-name-dialog__panel input:focus{border-color:#f29a4b;box-shadow:0 0 0 3px rgba(241,138,55,.13);}
+.od-name-dialog__panel input::placeholder{color:#7d8595;}
+.od-name-dialog__error{min-height:18px;margin:7px 0 0;color:#ff9a8a;font-size:12px;}
+.od-name-dialog__actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:4px;}
+.od-name-dialog__later,.od-name-dialog__save{height:42px;padding:0 18px;border:0;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;}
+.od-name-dialog__later{color:#d4d9e3;background:transparent;}
+.od-name-dialog__later:hover{background:rgba(255,255,255,.06);}
+.od-name-dialog__save{color:#21170e;background:#97552e;}
+.od-name-dialog__save:hover{background:#ad663b;}
+.od-name-dialog-open{overflow:hidden;}
+@media(max-width:480px){.od-name-dialog{padding:14px;}.od-name-dialog__panel{padding:22px 18px 18px;border-radius:17px;}}

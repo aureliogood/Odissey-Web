@@ -229,3 +229,40 @@ html.theme-light .od-leaderboard__empty-note { color:#64748b; }
 .od-lb-name-link{color:inherit;text-decoration:none;}
 .od-lb-name-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
 html.theme-light .od-lb-name-link:hover{color:#0f172a;}
+
+/* Ranking as separated player cards, inspired by the supplied reference. */
+.od-leaderboard{border-radius:20px;border-color:rgba(148,163,184,.14);background:#11141d;box-shadow:0 24px 70px rgba(0,0,0,.36);backdrop-filter:none;-webkit-backdrop-filter:none;}
+.od-leaderboard__topbar{background:#151923;border-bottom-color:rgba(148,163,184,.13);}
+.od-leaderboard__title{font-size:1.2rem;letter-spacing:-.015em;}
+.od-leaderboard__table-wrap{padding:0 12px 10px;background:#11141d;}
+.od-leaderboard__table{border-collapse:separate;border-spacing:0 8px;min-width:760px;}
+.od-leaderboard__table thead th{padding:16px 18px 10px;background:transparent;border:0;color:#aebbd0;font-size:11px;letter-spacing:.055em;}
+.od-lb-row td{padding:16px 18px;background:#1b1f2d;border-top:1px solid rgba(148,163,184,.10);border-bottom:1px solid rgba(148,163,184,.10);color:#edf1f8;transition:background .16s ease;}
+.od-lb-row td:first-child{border-left:4px solid rgba(148,163,184,.20);border-radius:14px 0 0 14px;}
+.od-lb-row td:last-child{border-right:1px solid rgba(148,163,184,.10);border-radius:0 14px 14px 0;}
+.od-lb-row.is-top1 td:first-child{border-left-color:#f0c84a;box-shadow:none;}
+.od-lb-row.is-top2 td:first-child{border-left-color:#c4cbd8;box-shadow:none;}
+.od-lb-row.is-top3 td:first-child{border-left-color:#d88a3d;box-shadow:none;}
+.od-lb-row.is-top1 td,.od-lb-row.is-top2 td,.od-lb-row.is-top3 td{background:#1b1f2d;}
+.od-lb-row:hover td,.od-lb-row.is-top1:hover td,.od-lb-row.is-top2:hover td,.od-lb-row.is-top3:hover td{background:#222838;}
+.od-lb-rank{min-width:28px;height:30px;padding:0 5px;border:0;background:transparent;color:#aebbd0;font-size:14px;}
+.od-lb-row.is-top1 .od-lb-rank,.od-lb-row.is-top2 .od-lb-rank,.od-lb-row.is-top3 .od-lb-rank{color:#e5eaf2;background:transparent;border:0;box-shadow:none;}
+.od-lb-player{gap:14px;min-width:220px;}
+.od-lb-skin{width:46px;height:58px;flex-basis:46px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.32));}
+.od-lb-name{font-size:14px;font-weight:750;}
+.stat-money{color:#e7ebf3;}
+.stat-kills{color:#e7ebf3;}
+.stat-hours{color:#e7ebf3;}
+.od-leaderboard__loading td{border-radius:14px;background:#1b1f2d;}
+html.theme-light .od-leaderboard{background:#f5f7fb;border-color:rgba(15,23,42,.10);}
+html.theme-light .od-leaderboard__topbar{background:#f0f2f7;}
+html.theme-light .od-leaderboard__table-wrap{background:#f5f7fb;}
+html.theme-light .od-lb-row td,html.theme-light .od-lb-row.is-top1 td,html.theme-light .od-lb-row.is-top2 td,html.theme-light .od-lb-row.is-top3 td{background:#fff;border-color:rgba(15,23,42,.09);}
+html.theme-light .od-lb-row:hover td{background:#f1f4f9;}
+html.theme-light .od-lb-row td:first-child{border-left-color:rgba(15,23,42,.16);}
+html.theme-light .od-lb-row.is-top1 td:first-child{border-left-color:#d6aa27;}
+html.theme-light .od-lb-row.is-top2 td:first-child{border-left-color:#9aa4b3;}
+html.theme-light .od-lb-row.is-top3 td:first-child{border-left-color:#c77a30;}
+html.theme-light .od-lb-row.is-top1 .od-lb-rank,html.theme-light .od-lb-row.is-top2 .od-lb-rank,html.theme-light .od-lb-row.is-top3 .od-lb-rank{color:#475569;}
+html.theme-light .stat-money,html.theme-light .stat-kills,html.theme-light .stat-hours{color:#334155;}
+@media(max-width:720px){.od-leaderboard__table-wrap{padding:0 7px 8px;}.od-lb-row td{padding:13px 12px;}.od-lb-player{min-width:185px;gap:10px;}}
