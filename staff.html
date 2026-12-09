@@ -2032,7 +2032,7 @@ function toggleLang() {
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=224').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=225').catch(() => { });
         }
     </script>
 <!-- Aviso de cookies -->
@@ -2127,7 +2127,7 @@ function toggleLang() {
     setTimeout(aplicar, 1200);
 })();
 </script>
-    <script src="js/search.js?v=148"></script>
+    <script src="js/search.js?v=149"></script>
     <!-- Cloudflare Turnstile: aporta OdisseyTurnstile. Va antes de auth.js porque
      auth.js lo necesita en cuanto monta el formulario. La clave SECRETA
      no esta aqui, se atiende desde Supabase. -->

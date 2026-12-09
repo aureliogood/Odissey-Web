@@ -162,6 +162,7 @@
   }
 
   function pintar(lista) {
+    estado.hidden = true;
     const fragmento = document.createDocumentFragment();
     lista.slice(0, MAX).forEach(jugador => {
       const nombre = String(jugador && jugador.name || '').trim();
