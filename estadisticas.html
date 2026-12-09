@@ -47,19 +47,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/turnstile.css?v=147">
-    <link rel="stylesheet" href="css/auth.css?v=147">
-    <link rel="stylesheet" href="css/tops.css?v=162">
+    <link rel="stylesheet" href="css/tops.css?v=163">
     <link rel="stylesheet" href="css/footer-links.css?v=147">
     <link rel="stylesheet" href="css/responsive.css?v=147">
     <script src="js/seguro.js?v=157"></script>
     <script src="js/rutas.js?v=155"></script>
-    <script>window.SITE_CONFIG = window.SITE_CONFIG || { serverIp: "mc.odisseymc.lat", serverPort: "25565", gamemode: "Survival Custom" };</script>
-    <script src="site-config.js?v=147"></script>
-    <script src="site-data.js?v=147"></script>
-    <script src="js/turnstile.js?v=147" defer></script>
     <script src="js/supabase.js?v=147" defer></script>
     <script src="js/datos.js?v=159" defer></script>
+    <script>window.SITE_CONFIG = window.SITE_CONFIG || { serverIp: "mc.odisseymc.lat", serverPort: "25565", gamemode: "Survival Custom" };</script>
+    <script src="js/mobile-nav.js?v=2" defer></script>
 </head>
 <body class="min-h-full od-page-bg text-text-body overflow-x-hidden selection:bg-amber-500/30 selection:text-amber-100 od-shell">
     <div class="noise-overlay"></div>
@@ -70,7 +66,7 @@
         <div class="od-header-inner">
             <!-- Logo oficial de OdisseyMC -->
             <a class="od-brand" href="/" aria-label="Inicio de OdisseyMC">
-                <img class="od-brand-logo" src="img/odisseymc-logo.png" alt="Logo de OdisseyMC" width="2148" height="732" decoding="async">
+                <img class="od-brand-logo" src="img/logo-web.webp" alt="Logo de OdisseyMC" width="900" height="382" decoding="async">
             </a>
 
             <!-- Navigation Links (Exactamente los mismos botones que las subpáginas) -->
@@ -121,11 +117,7 @@
                     <span id="ticketNotifBadge" class="ticket-notif-badge hidden"></span>
                 </button>
 
-                <!-- Cart Button -->
-                <button type="button" id="cartBtn" onclick="openCartModal()" class="hidden relative p-2.5 rounded-full bg-white/[0.05] border border-white/10 hover:bg-white/10 text-white" title="Carrito de compras" aria-label="Carrito de compras">
-                    <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    <span id="cartBadge" class="cart-count">0</span>
-                </button>
+
             </div>
         </div>
 
@@ -239,7 +231,6 @@
     </footer>
 
     <script src="js/search.js?v=147"></script>
-    <script src="auth.js?v=149"></script>
     <script>
     (function () {
         var TOP_LIMIT = 10;
@@ -337,6 +328,23 @@
                 });
         }
         if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', cargarTops); else cargarTops();
+    })();
+    </script>
+    <div id="odToast" class="od-copy-toast" role="status" aria-live="polite"></div>
+    <script>
+    (function(){
+      var timer;
+      function toast(message){var el=document.getElementById('odToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){el.classList.remove('show');},2600);}
+      function fallbackCopy(value){
+        var input=document.createElement('textarea');input.value=value;input.setAttribute('readonly','');input.style.position='fixed';input.style.opacity='0';input.style.pointerEvents='none';document.body.appendChild(input);input.select();input.setSelectionRange(0,input.value.length);
+        var copied=false;try{copied=document.execCommand('copy');}catch(e){}input.remove();
+        if(copied)toast('IP copiada: '+value);else toast('No se pudo copiar. IP: '+value);
+      }
+      window.copyIpAddress=function(){
+        var ip='mc.odisseymc.lat';
+        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(ip).then(function(){toast('IP copiada: '+ip);}).catch(function(){fallbackCopy(ip);});}
+        else fallbackCopy(ip);
+      };
     })();
     </script>
     <script src="js/cuenta.js?v=3"></script>

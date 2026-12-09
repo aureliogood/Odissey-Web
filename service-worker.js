@@ -23,110 +23,39 @@
 // es lo unico que invalida la cache vieja al activar la nueva version.
 // (El ?v=... de los <link> es otra cosa: solo rompe la cache del
 //  navegador, no la de aqui.)
-var CACHE_NAME = 'odissey-v232';
+var CACHE_NAME = 'odissey-v234';
 
 var PRECACHE_URLS = [
   './',
   './index.html',
-
-  // Solo se precargan las páginas HTML que se sirven desde este dominio.
-  // La tienda redirige al comercio externo y no debe guardarse aquí. El
-  // gestor de navegacion de mas abajo ya sabe pasar de una a otra cuando
-  // no hay red.
-  './reglas.html',
-  './staff.html',
-  './noticias.html',
-  './eventos.html',
-  './galeria.html',
-  './soporte.html',
-  './baneos.html',
-  './wiki.html',
-  './perfil.html',
-  './reportes.html',
-  './postulaciones.html',
   './estadisticas.html',
   './404.html',
-  './privacidad.html',
-  './terminos.html',
-
-  // CSS. css/tailwind.css faltaba y lo cargan todas las paginas: sin el,
-  // la app instalada se abria sin estilos.
-  './css/tailwind.css',
-  './css/odiseo.css',
   './theme.css',
+  './css/tailwind.css',
   './css/index.css',
-  './css/comet-dial.css',
-  './css/accordion-gallery.css',
-  './css/rule-icons.css',
-  './css/footer-links.css',
   './css/dala.css',
-  './css/dala-liquid.css',
-  './css/dala-perfil.css',
-  './css/dala-steve.css',
-  './css/search.css',
-  './css/perfil.css',
-  './css/perfil-v2.css',
-  './css/staff-flip.css',
-  './css/wiki.css',
   './css/nav-shared.css',
-  './css/responsive.css',
-  './css/tienda.css',
-  './css/texto-legal.css',
-  './css/auth.css',
-  './css/turnstile.css',
-  './css/odissey-brand.css',
+  './css/cuenta.css',
   './css/dala-polish.css',
-
-  // JS.
-  './auth.js',
+  './css/search.css',
+  './css/odissey-brand.css',
+  './css/tops.css',
+  './css/footer-links.css',
+  './css/responsive.css',
+  './site-config.js',
+  './site-data.js',
+  './js/seguro.js',
+  './js/rutas.js',
   './js/turnstile.js',
   './js/supabase.js',
   './js/datos.js',
-  './js/baneos.js',
-  './site-config.js',
-  './site-data.js',
-  './shop-config.js',
-  './staff-config.js',
-  './js/seguro.js',
-  './js/rutas.js',
-  './css/cuenta.css',
-  './js/cuenta.js',
-  './js/animacion.js',
-  './js/formulario.js',
-  './js/analitica.js',
-  './js/dala-art.js',
-  './js/dala-bg.js',
-  './js/dala-liquid.js',
-  './js/dala-nav.js',
   './js/mobile-nav.js',
-  './js/comet-dial.js',
-  './js/accordion-gallery.js',
-  './js/perfil.js',
   './js/search.js',
-  './js/verificacion.js',
-
-  // Iconos e imagenes de la app.
-  // Nota: admin.css ya no se precarga. Va con admin.html, que es una
-  // pagina privada que NUNCA entra en la cache (ver NUNCA_EN_CACHE).
+  './js/cuenta.js',
+  './auth.js',
   './manifest.json',
   './img/logo-web.webp',
-  './img/odisseymc-logo.png',
   './img/favicon-48.png',
-  './img/apple-touch-icon.png',
-  './img/icon-192.png',
-  './img/icon-512.png',
-  './img/og-image.jpg',
-  './img/gallery/features/pets.jpg',
-  './img/gallery/features/meteoritos.jpg',
-  './img/gallery/features/codigos.jpg',
-  './img/gallery/features/protecciones.jpg',
-  './img/gallery/features/crates.jpg',
-  './img/gallery/features/racha.jpg',
-  './img/backgrounds/background1.jpg',
-  './img/odissey-scenes/about-wallpaper.jpg',
-  './img/odissey-scenes/axolotl-biome.png',
-  './img/staff/aureliogood.jpg',
-  './img/staff/logan-beckett.jpg',
 ];
 
 // Paginas que nunca se precargan ni se sirven desde la cache: son privadas.
@@ -212,7 +141,7 @@ self.addEventListener('fetch', function (event) {
 
   // Solo nuestro propio dominio. Las peticiones a otros sitios (Google Fonts,
   // mc-heads.net, flagcdn) las cachea el navegador con su propia cache HTTP,
-  // que ademas tiene una cabecera Cache-Control mejor puta.
+  // que ademas tiene una cabecera Cache-Control mejor configurada.
   if (origenDe(req) !== self.location.origin) return;
 
   var url = new URL(req.url);
@@ -267,7 +196,7 @@ self.addEventListener('fetch', function (event) {
           if (html) {
             return caches.match(html).then(function (pagina) {
               // Si tampoco esta la pagina concreta, la portada: es mejor
-              // teach la home que una pantalla en blanco.
+              // mostrar la portada que una pantalla en blanco.
               return pagina || caches.match('./index.html');
             });
           }

@@ -121,7 +121,7 @@
         <div class="od-header-inner">
             <!-- Logo oficial de OdisseyMC -->
             <a class="od-brand" href="/" aria-label="Inicio de OdisseyMC">
-                <img class="od-brand-logo" src="img/odisseymc-logo.png" alt="Logo de OdisseyMC" width="2148" height="732" decoding="async">
+                <img class="od-brand-logo" src="img/logo-web.webp" alt="Logo de OdisseyMC" width="900" height="382" decoding="async">
             </a>
 
             <!-- Navigation Links (Exactamente los mismos botones que las subpáginas) -->
@@ -615,23 +615,19 @@
     <script>
         function copyIpAddress() {
             const ip = "mc.odisseymc.lat";
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(ip).then(() => showOdToast("¡IP mc.odisseymc.lat copiada! ✓"));
-            } else {
+            const fallback = () => {
                 const ta = document.createElement("textarea");
-                ta.value = ip;
-                ta.style.position = "fixed";
-                ta.style.opacity = "0";
-                document.body.appendChild(ta);
-                ta.select();
-                try {
-                    document.execCommand("copy");
-                    showOdToast("¡IP mc.odisseymc.lat copiada! ✓");
-                } catch(e) {
-                    showOdToast("Copia manualmente: mc.odisseymc.lat");
-                }
-                document.body.removeChild(ta);
-            }
+                ta.value = ip; ta.setAttribute("readonly", "");
+                ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.pointerEvents = "none";
+                document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+                let copied = false;
+                try { copied = document.execCommand("copy"); } catch (e) {}
+                ta.remove();
+                showOdToast(copied ? "¡IP mc.odisseymc.lat copiada! ✓" : "Copia manualmente: mc.odisseymc.lat");
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(ip).then(() => showOdToast("¡IP mc.odisseymc.lat copiada! ✓")).catch(fallback);
+            } else fallback();
         }
 
         function showOdToast(msg) {
@@ -820,7 +816,7 @@
     <script>
 
     </script>
-    <script src="site-config.js?v=147"></script>
+    <script src="site-config.js?v=148"></script>
     <script src="shop-config.js?v=147"></script>
     <script src="staff-config.js?v=147"></script>
         <!-- La capa de datos va PRIMERO, antes de site-data.js: carga el contenido al entrar y lo reintenta cuando la API real queda lista. -->
@@ -2270,7 +2266,7 @@ function toggleLang() {
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=215').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=218').catch(() => { });
         }
     </script>
 <!-- Aviso de cookies -->

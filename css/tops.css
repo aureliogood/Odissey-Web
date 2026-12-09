@@ -266,3 +266,6 @@ html.theme-light .od-lb-row.is-top3 td:first-child{border-left-color:#c77a30;}
 html.theme-light .od-lb-row.is-top1 .od-lb-rank,html.theme-light .od-lb-row.is-top2 .od-lb-rank,html.theme-light .od-lb-row.is-top3 .od-lb-rank{color:#475569;}
 html.theme-light .stat-money,html.theme-light .stat-kills,html.theme-light .stat-hours{color:#334155;}
 @media(max-width:720px){.od-leaderboard__table-wrap{padding:0 7px 8px;}.od-lb-row td{padding:13px 12px;}.od-lb-player{min-width:185px;gap:10px;}}
+
+.od-copy-toast{position:fixed;z-index:2000;right:20px;bottom:20px;max-width:calc(100vw - 32px);padding:12px 16px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:#1b1f2d;color:#edf1f8;font-size:13px;font-weight:650;box-shadow:0 12px 35px rgba(0,0,0,.38);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s ease,transform .18s ease;}
+.od-copy-toast.show{opacity:1;transform:translateY(0);}
