@@ -67,20 +67,7 @@
 "height":  382
 }
 }
-},
-{
-"@type":  "FAQPage",
-"@id":  "https://odisseymc.site/wiki#pagina",
-"url":  "https://odisseymc.site/wiki",
-"name":  "Wiki de Odissey",
-"inLanguage":  "es",
-"isPartOf":  {
-"@id":  "https://odisseymc.site/#website"
-},
-"publisher":  {
-"@id":  "https://odisseymc.site/#org"
 }
-},
 {
 "@type":  "BreadcrumbList",
 "@id":  "https://odisseymc.site/wiki#miga",
@@ -272,10 +259,6 @@
                         <svg class="wiki-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
                         Staff
                     </a>
-                    <a href="#faq" class="wiki-link" data-wiki-target="faq">
-                        <svg class="wiki-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-                        Preguntas frecuentes
-                    </a>
                 </div>
                 </div>
             </details>
@@ -284,7 +267,7 @@
             <div class="wiki-content">
 
                 <div class="wiki-hero">
-                    <span class="wiki-hero__eyebrow">Documentación</span>
+
                     <h1>Wiki de Odissey</h1>
                     <p>Todo lo que necesitas saber para entrar y quedarte: qué es el servidor, cómo se juega, qué comandos hay y cómo funcionan los sistemas. Si algo no está aquí, pregúntalo en el Discord.</p>
                 </div>
@@ -574,35 +557,7 @@
                     </div>
                 </section>
 
-                <!-- ---- FAQ ---- -->
-                <section id="faq" class="wiki-section">
-                    <div class="wiki-section__head">
-                        <span class="wiki-section__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
-                        <div>
-                            <h2>Preguntas frecuentes</h2>
-                            <p>Lo que más se pregunta</p>
-                        </div>
-                    </div>
-                    <div class="wiki-prose">
-                        <h3 style="color: var(--od-text-light); font-size: 1.02rem; margin: 1.1rem 0 0.4rem;">¿Puedo jugar desde Bedrock?</h3>
-                        <p>No. Odissey es solo <strong>Java Edition</strong>. Necesitas tener Minecraft Java.</p>
 
-                        <h3 style="color: var(--od-text-light); font-size: 1.02rem; margin: 1.1rem 0 0.4rem;">¿Puedo entrar con la cuenta de mi amigo?</h3>
-                        <p>Cada persona entra con su cuenta. No se comparte.</p>
-
-                        <h3 style="color: var(--od-text-light); font-size: 1.02rem; margin: 1.1rem 0 0.4rem;">¿Hay whitelist?</h3>
-                        <p>No, se entra libremente. Solo se necesita una cuenta de Java y la versión correcta.</p>
-
-                        <h3 style="color: var(--od-text-light); font-size: 1.02rem; margin: 1.1rem 0 0.4rem;">Me han baneado, ¿puedo apelar?</h3>
-                        <p>Abre un ticket de soporte y se revisa el caso. Las expulsiones suelen ser temporales si el motivo es leve.</p>
-
-                        <h3 style="color: var(--od-text-light); font-size: 1.02rem; margin: 1.1rem 0 0.4rem;">El servidor dice que está lleno</h3>
-                        <p>Es el límite de <strong>20 jugadores</strong>. Espera en la cola, se entra solo cuando queda sitio.</p>
-
-                        <h3 style="color: var(--od-text-light); font-size: 1.02rem; margin: 1.1rem 0 0.4rem;">¿Cómo denuncio a alguien?</h3>
-                        <p>Usa la <a href="/reportes">página de reportes</a> y explica qué pasó. Con captura si la tienes.</p>
-                    </div>
-                </section>
 
                 <p class="wiki-footer">
                     Odissey MC &bull; ¿Falta algo aquí? Dilo en el Discord y lo añadimos a la wiki.
@@ -1714,9 +1669,6 @@ try {
         }
         renderStaff();
         // ================= Nuevas secciones de contenido =================
-        function toggleFaq(button) {
-            button.closest('.faq-item').classList.toggle('open');
-        }
         function renderMaintenance() {
             const banner = document.getElementById('maintenanceBanner');
             const msg = document.getElementById('maintenanceMsg');
