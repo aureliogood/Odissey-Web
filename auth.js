@@ -1164,6 +1164,7 @@ async function salir() {
     // que no hay una sesión activa: puede dejar una foto de otra cuenta en
     // el botón «Entrar» después de cerrar sesión o con una sesión vencida.
     const u = supabaseDisponible ? (sesionActiva ? usuarioGuardado() : null) : usuarioGuardado();
+    if (window.OdisseyAccount && typeof window.OdisseyAccount.getName === 'function') { try { window.OdisseyAccount.render(); } catch(e){} return; }
     const txt = document.getElementById('enterNavText');
     const img = document.getElementById('enterNavAvatar');
     const btn = document.getElementById('enterNavBtn');

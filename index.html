@@ -101,7 +101,7 @@
     }
     </script>
 <script src="js/mobile-nav.js?v=1" defer></script>
-    <script src="js/cuenta.js?v=1"></script>
+    <script src="js/cuenta.js?v=2"></script>
 <script src="js/comet-dial.js?v=2" defer></script>
 <script src="js/accordion-gallery.js?v=1" defer></script>
 <link rel="stylesheet" href="css/odissey-brand.css?v=3">
@@ -825,7 +825,7 @@
     <script src="staff-config.js?v=147"></script>
         <!-- La capa de datos va PRIMERO, antes de site-data.js: carga el contenido al entrar y lo reintenta cuando la API real queda lista. -->
     <script src="js/supabase.js?v=147" defer></script>
-    <script src="js/datos.js?v=158" defer></script>
+    <script src="js/datos.js?v=159" defer></script>
 <script src="site-data.js?v=147"></script>
     <script>
         function copyToClipboard(text, message) {
@@ -1262,7 +1262,8 @@ function openAccountOrLoginModal() { if (window.OdisseyAccount && window.Odissey
                 fetchSessionUser().then(renderAccountView);
             }
         }
-        function openLoginModal() {
+        function openLoginModal() { if (window.OdisseyAccount && window.OdisseyAccount.open) { window.OdisseyAccount.open(); return; }
+            const loginModal = document.getElementById('loginModal'); if(!loginModal) return;
             loginModal.classList.remove('hidden');
             loginModal.classList.add('flex');
             openAccountOrLoginModal();
@@ -2269,7 +2270,7 @@ function toggleLang() {
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=213').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=214').catch(() => { });
         }
     </script>
 <!-- Aviso de cookies -->
@@ -2437,7 +2438,7 @@ function toggleLang() {
      auth.js lo necesita en cuanto monta el formulario. La clave SECRETA
      no esta aqui, se atiende desde Supabase. -->
     <script src="js/turnstile.js?v=147" defer></script>
-<script src="auth.js?v=147"></script>
+<script src="auth.js?v=149"></script>
 
 </body>
 </html>

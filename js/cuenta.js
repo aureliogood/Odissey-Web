@@ -1,4 +1,4 @@
-// Cuenta MC simple (sin correo/contrase?a) - Odissey
+// Cuenta MC simple (sin correo/contraseña) - Odissey
 (function () {
   'use strict';
   var KEY = 'odissey_mc_name';
@@ -64,7 +64,7 @@
         var inp = menu.querySelector('#odAccountNameInput');
         var err = menu.querySelector('#odAccountNameError');
         var val = (inp.value || '').trim();
-        if (!/^[A-Za-z0-9_]{3,16}$/.test(val)) { err.textContent = 'Usa 3-16 caracteres: letras, n?meros o _.'; inp.focus(); return; }
+        if (!/^[A-Za-z0-9_]{3,16}$/.test(val)) { err.textContent = 'Usa 3-16 caracteres: letras, números o _.'; inp.focus(); return; }
         err.textContent = '';
         setName(val);
         closeMenu();

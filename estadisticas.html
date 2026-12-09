@@ -49,10 +49,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/turnstile.css?v=147">
     <link rel="stylesheet" href="css/auth.css?v=147">
-    <link rel="stylesheet" href="css/tops.css?v=160">
+    <link rel="stylesheet" href="css/tops.css?v=161">
     <link rel="stylesheet" href="css/footer-links.css?v=147">
     <link rel="stylesheet" href="css/responsive.css?v=147">
-    <link rel="stylesheet" href="css/scroll-animations.css?v=147">
     <script src="js/seguro.js?v=157"></script>
     <script src="js/rutas.js?v=155"></script>
     <script>window.SITE_CONFIG = window.SITE_CONFIG || { serverIp: "mc.odisseymc.lat", serverPort: "25565", gamemode: "Survival Custom" };</script>
@@ -60,7 +59,7 @@
     <script src="site-data.js?v=147"></script>
     <script src="js/turnstile.js?v=147" defer></script>
     <script src="js/supabase.js?v=147" defer></script>
-    <script src="js/datos.js?v=158" defer></script>
+    <script src="js/datos.js?v=159" defer></script>
 </head>
 <body class="min-h-full od-page-bg text-text-body overflow-x-hidden selection:bg-amber-500/30 selection:text-amber-100 od-shell">
     <div class="noise-overlay"></div>
@@ -144,7 +143,7 @@
                     <div>
                         <h2 id="odLeaderboardTitle" class="od-leaderboard__title">Leaderboard global</h2>
                         <p class="od-leaderboard__subtitle">Jugadores ordenados por rendimiento en el servidor.</p>
-                        <p id="odLeaderboardEmptyNote" class="od-leaderboard__empty-note" style="display:none;">A?n no hay stats. Los puestos se llenan autom?ticamente cuando los jugadores entren y consigan kills, dinero o tiempo de juego.</p>
+                        <p id="odLeaderboardEmptyNote" class="od-leaderboard__empty-note" style="display:none;">Aún no hay estadísticas. Los puestos se llenan automáticamente cuando los jugadores entren y consigan kills, dinero o tiempo de juego.</p>
                     </div>
                     <div class="od-leaderboard__meta">
                         <span id="odTopsUpdated" class="od-leaderboard__updated"></span>
@@ -167,7 +166,7 @@
                                 <td colspan="5">
                                     <div class="od-leaderboard__loading-inner">
                                         <span class="od-leaderboard__spinner"></span>
-                                        <span>Cargando leaderboard...</span>
+                                        <span>Cargando ranking...</span>
                                     </div>
                                 </td>
                             </tr>
@@ -240,7 +239,7 @@
     </footer>
 
     <script src="js/search.js?v=147"></script>
-    <script src="auth.js?v=147"></script>
+    <script src="auth.js?v=149"></script>
     <script>
     (function () {
         var TOP_LIMIT = 10;
@@ -328,7 +327,7 @@
                     var actualizado=document.getElementById('odTopsUpdated');
                     if(actualizado && json && json.updatedAt){
                         var fecha=new Date(json.updatedAt);
-                        if(!isNaN(fecha.getTime())) actualizado.textContent='Actualizado ' + fecha.toLocaleDateString('es-ES',{day:'2-digit',month:'short'}) + ' ? ' + fecha.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+                        if(!isNaN(fecha.getTime())) actualizado.textContent='Actualizado ' + fecha.toLocaleDateString('es-ES',{day:'2-digit',month:'short'}) + ' · ' + fecha.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
                     }
                 })
                 .catch(function(){ 
@@ -340,6 +339,6 @@
         if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', cargarTops); else cargarTops();
     })();
     </script>
-    <script src="js/cuenta.js?v=1"></script>
+    <script src="js/cuenta.js?v=2"></script>
 </body>
 </html>

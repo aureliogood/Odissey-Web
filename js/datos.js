@@ -733,10 +733,17 @@ function mantenimientoPlano(m) {
 
     if (ruta === '/api/users/search') {
       const q = (query.q || (cuerpo && cuerpo.q) || '').toLowerCase();
-      if (!q) return responder({ ok: true, users: [] });
-      const { data } = await sb.from('profiles').select('*')
-        .ilike('username_lower', '%' + q + '%').limit(20);
-      return responder({ ok: true, users: data || [] });
+      if (q.length < 2) return responder({ ok: true, users: [] });
+      const patron = '%' + q.replace(/[\\%_]/g, '\\$&') + '%';
+      const [usuarios, minecraft] = await Promise.all([
+        sb.from('profiles').select('*').ilike('username_lower', patron).limit(20),
+        sb.from('profiles').select('*').ilike('mc_name', patron).limit(20),
+      ]);
+      const unicos = new Map();
+      (usuarios.data || []).concat(minecraft.data || []).forEach(function (perfil) {
+        if (perfil && perfil.id && !unicos.has(perfil.id)) unicos.set(perfil.id, perfil);
+      });
+      return responder({ ok: true, users: Array.from(unicos.values()).slice(0, 20) });
     }
 
     /* Perfil publico: perfil.html?u=nombre. Solo se devuelven los campos
