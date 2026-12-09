@@ -452,12 +452,12 @@ footer a:hover {
   color: #ffffff !important;
 }
 
-/* Circular Avatar para perfil */
+/* Cabeza cuadrada con la textura de la skin para el perfil de Minecraft. */
 #enterNavAvatar,
 .nav-avatar,
 .nav-button--avatar .nav-avatar {
-  border-radius: 50% !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   width: 22px !important;
   height: 22px !important;
   min-width: 22px !important;

@@ -33,16 +33,16 @@
     <link rel="stylesheet" href="theme.css?v=158">
     <link rel="stylesheet" href="css/tailwind.css?v=158">
     <link rel="stylesheet" href="css/index.css?v=170">
-    <link rel="stylesheet" href="css/dala.css?v=159">
+    <link rel="stylesheet" href="css/dala.css?v=160">
     <link rel="stylesheet" href="css/nav-shared.css?v=160">
-    <link rel="stylesheet" href="css/cuenta.css?v=3">
-    <link rel="stylesheet" href="css/dala-polish.css?v=166">
-    <link rel="stylesheet" href="css/search.css?v=148">
+    <link rel="stylesheet" href="css/cuenta.css?v=4">
+    <link rel="stylesheet" href="css/dala-polish.css?v=167">
+    <link rel="stylesheet" href="css/search.css?v=149">
     <link rel="stylesheet" href="css/comet-dial.css?v=2">
     <link rel="stylesheet" href="css/accordion-gallery.css?v=1">
     
-    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/odissey-icon-48.png?v=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/odissey-icon-180.png?v=1">
     
     <script src="/js/rutas.js?v=1"></script>
     <script src="js/seguro.js?v=157"></script>
@@ -101,7 +101,7 @@
     }
     </script>
 <script src="js/mobile-nav.js?v=1" defer></script>
-    <script src="js/cuenta.js?v=3"></script>
+    <script src="js/cuenta.js?v=4"></script>
 <script src="js/comet-dial.js?v=2" defer></script>
 <script src="js/accordion-gallery.js?v=1" defer></script>
 <link rel="stylesheet" href="css/odissey-brand.css?v=4">
@@ -156,12 +156,6 @@
             <!-- Navbar Actions -->
             <div class="flex items-center gap-3">
                 <!-- IP Copy Button Pill -->
-                <button type="button" onclick="copyIpAddress()" class="od-ip-pill hidden md:inline-flex" title="Clic para copiar IP" aria-label="Clic para copiar IP">
-                    <span id="serverStatusDot" class="od-dot-pulse"></span>
-                    <span id="serverStatusText">Online</span>
-                    <span style="opacity: 0.35;">|</span>
-                    <span style="color: var(--brand-gold-light); font-weight: 600;">mc.odisseymc.lat</span>
-                </button>
 
                 <!-- Login / Account Button with Circular Avatar -->
                 <button type="button" id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Abrir menú" aria-controls="primaryNavLinks" aria-expanded="false"><svg class="mobile-nav-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -2266,7 +2260,7 @@ function toggleLang() {
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=226').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=227').catch(() => { });
         }
     </script>
 <!-- Aviso de cookies -->
@@ -2429,7 +2423,7 @@ function toggleLang() {
     setTimeout(aplicar, 1200);
 })();
 </script>
-    <script src="js/search.js?v=150"></script>
+    <script src="js/search.js?v=151"></script>
     <!-- Cloudflare Turnstile: aporta OdisseyTurnstile. Va antes de auth.js porque
      auth.js lo necesita en cuanto monta el formulario. La clave SECRETA
      no esta aqui, se atiende desde Supabase. -->

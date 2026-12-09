@@ -74,8 +74,14 @@
       if (!control.contains(event.target)) ocultarResultados();
     });
 
-    const actions = nav.querySelector(':scope > .nav-actions');
-    nav.insertBefore(control, actions || null);
+    const accountButton = nav.querySelector('#enterNavBtn');
+    if (accountButton && accountButton.parentElement) {
+      accountButton.parentElement.insertBefore(control, accountButton);
+    } else {
+      const actions = nav.querySelector(':scope > .nav-actions, :scope > .flex.items-center.gap-3');
+      if (actions) actions.appendChild(control);
+      else nav.appendChild(control);
+    }
     return true;
   }
 

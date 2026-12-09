@@ -9,7 +9,7 @@
     try { document.dispatchEvent(new CustomEvent('odissey:mcname', { detail: { name: getName() } })); } catch (e) {}
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
-  function avatar(name) { return 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/40'; }
+  function avatar(name) { return 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/64'; }
   function profileUrl(name) { return '/perfil?name=' + encodeURIComponent(name); }
   function closeMenu() {
     var m = document.getElementById('odAccountMenu');
@@ -114,7 +114,7 @@
     var badge = document.getElementById('ticketNotifBadge');
     var old = btn.querySelector('.od-account-btn__icon'); if (old) old.remove();
     if (name) {
-      if (avatarEl) { avatarEl.src = avatar(name); avatarEl.alt = ''; avatarEl.classList.remove('hidden'); avatarEl.style.width='24px'; avatarEl.style.height='24px'; avatarEl.style.borderRadius='6px'; avatarEl.style.objectFit='cover'; avatarEl.style.imageRendering='pixelated'; }
+      if (avatarEl) { avatarEl.src = avatar(name); avatarEl.alt = ''; avatarEl.classList.remove('hidden'); avatarEl.style.width='24px'; avatarEl.style.height='24px'; avatarEl.style.minWidth='24px'; avatarEl.style.borderRadius='4px'; avatarEl.style.objectFit='cover'; avatarEl.style.imageRendering='pixelated'; }
       if (textEl) { textEl.textContent = name; textEl.classList.remove('hidden'); }
       btn.setAttribute('aria-label', 'Cuenta de ' + name); btn.title = name;
     } else {

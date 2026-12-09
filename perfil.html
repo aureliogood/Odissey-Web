@@ -15,7 +15,16 @@
             });
         });
     </script>
-<title>Mi perfil - Odissey</title>
+<title>Perfil - OdisseyMC</title>
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(location.search);
+      var player = (params.get('name') || params.get('u') || localStorage.getItem('odissey_mc_name') || '').trim().slice(0, 16);
+      if (player) document.title = player + ' - OdisseyMC';
+    } catch (error) { /* Si el almacenamiento está bloqueado, el título genérico sigue disponible. */ }
+  })();
+</script>
     <!--
       ANTES: canonical, og:url, og:title y la descripcion eran copia
       literal de wiki.html. Eso es un problema serio de SEO: le dice a
@@ -49,19 +58,19 @@
     <meta name="twitter:image" content="https://odisseymc.site/img/og-image.jpg">
     <link rel="stylesheet" href="css/tailwind.css?v=147">
     <link rel="stylesheet" href="/theme.css?v=147">
-    <link rel="stylesheet" href="css/search.css?v=148">
+    <link rel="stylesheet" href="css/search.css?v=149">
     <link rel="stylesheet" href="css/perfil.css?v=151">
-    <link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/img/odissey-icon-48.png?v=1">
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/odissey-icon-180.png?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/dala.css?v=148">
+    <link rel="stylesheet" href="css/dala.css?v=149">
     <link rel="stylesheet" href="css/nav-shared.css?v=160">
-    <link rel="stylesheet" href="css/cuenta.css?v=3">
-    <link rel="stylesheet" href="css/dala-polish.css?v=166">
+    <link rel="stylesheet" href="css/cuenta.css?v=4">
+    <link rel="stylesheet" href="css/dala-polish.css?v=167">
     <link rel="stylesheet" href="css/dala-perfil.css?v=148">
     <link rel="stylesheet" href="css/dala-steve.css?v=147">
     <link rel="stylesheet" href="css/dala-liquid.css?v=147">
@@ -78,7 +87,7 @@
     <script src="js/seguro.js?v=155"></script>
     <script src="js/animacion.js?v=157"></script>
 <script src="js/mobile-nav.js?v=1" defer></script>
-    <script src="js/cuenta.js?v=3"></script>
+    <script src="js/cuenta.js?v=4"></script>
     <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js" defer></script>
 <link rel="stylesheet" href="css/odissey-brand.css?v=4">
     <link rel="stylesheet" href="css/footer-links.css?v=2">
@@ -1755,7 +1764,7 @@ cb_accept: 'Accept',
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=226').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=227').catch(() => { });
         }
     </script>
 
@@ -1809,25 +1818,26 @@ cb_accept: 'Accept',
       var avatar=document.getElementById('accountPublicAvatar');
       var avatarUrl=String(user.avatar || '').trim();
       if(avatarUrl && !/^https?:\/\//i.test(avatarUrl) && avatarUrl.charAt(0)!=='/') avatarUrl='/'+avatarUrl;
-      avatar.src=avatarUrl || '/img/favicon-48.png';
+      avatar.src=avatarUrl || '/img/odissey-icon-48.png?v=1';
       avatar.alt='Avatar de '+(user.username || username);
-      avatar.onerror=function(){ this.onerror=null; this.src='/img/favicon-48.png'; };
+      avatar.onerror=function(){ this.onerror=null; this.src='/img/odissey-icon-48.png?v=1'; };
       var joined=Number(user.joinedAt || user.createdAt || 0);
       setText('accountPublicJoined',joined>0 ? 'Miembro desde '+new Date(joined).toLocaleDateString('es-ES',{year:'numeric',month:'long'}) : '');
       var statsLink=document.getElementById('accountPublicStatsLink');
       if(user.mcName){ statsLink.href='/perfil?name='+encodeURIComponent(user.mcName); statsLink.style.display='inline-flex'; }
       else statsLink.style.display='none';
-      document.title=(user.username || username)+' - Odissey';
+      document.title=(user.username || username)+' - OdisseyMC';
     }catch(e){ card.hidden=true; missing.hidden=false; }
   }
 
   async function load(){
     var publicUsername=q('u').trim();
-    if(publicUsername){ await loadPublicAccount(publicUsername); return; }
+    if(publicUsername){ document.title=publicUsername+' - OdisseyMC'; await loadPublicAccount(publicUsername); return; }
     document.getElementById('accountPublicCard').hidden=true;
     document.getElementById('accountPublicMissing').hidden=true;
     var name = getName();
-    if(!name){ showEmpty(); return; }
+    if(!name){ document.title='Perfil - OdisseyMC'; showEmpty(); return; }
+    document.title=name+' - OdisseyMC';
     showCard();
     setText('mcProfileName', name);
     var body=document.getElementById('mcProfileBody');
@@ -1936,7 +1946,7 @@ cb_accept: 'Accept',
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 </script>
-    <script src="js/search.js?v=150"></script>
+    <script src="js/search.js?v=151"></script>
     <!-- Cloudflare Turnstile: aporta OdisseyTurnstile. Va antes de auth.js porque
      auth.js lo necesita en cuanto monta el formulario. La clave SECRETA
      no esta aqui, se atiende desde Supabase. -->

@@ -23,7 +23,7 @@
 // es lo unico que invalida la cache vieja al activar la nueva version.
 // (El ?v=... de los <link> es otra cosa: solo rompe la cache del
 //  navegador, no la de aqui.)
-var CACHE_NAME = 'odissey-v242';
+var CACHE_NAME = 'odissey-v243';
 
 var PRECACHE_URLS = [
   './',
@@ -56,7 +56,11 @@ var PRECACHE_URLS = [
   './auth.js',
   './manifest.json',
   './img/logo-web.webp',
-  './img/favicon-48.png',
+  './img/odissey-icon-48.png',
+  './img/odissey-icon-180.png',
+  './img/odissey-icon-192.png',
+  './img/odissey-icon-512.png',
+  './img/odissey-icon-maskable-512.png',
 ];
 
 // Paginas que nunca se precargan ni se sirven desde la cache: son privadas.

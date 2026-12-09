@@ -574,7 +574,7 @@ nav .lang-btn:hover {
   min-width: 38px !important;
   max-width: none !important;
   flex: 0 0 auto !important;
-  border-radius: 999px !important;
+  border-radius: 4px !important;
   object-fit: cover !important;
   background: #0a0a0a !important;
   border: 0 !important;
@@ -2022,8 +2022,8 @@ nav #langBtn:active,
   width: 24px !important;
   height: 24px !important;
   min-width: 24px !important;
-  border-radius: 50% !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   object-fit: cover !important;
 }
 

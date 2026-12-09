@@ -12,7 +12,7 @@
 .od-account-menu.is-open{display:block;}
 .od-account-menu__head{padding:4px 4px 10px 4px;}
 .od-account-menu__head--user{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:8px;}
-.od-account-menu__avatar{width:32px;height:32px;border-radius:8px;image-rendering:pixelated;background:#2a2e38;flex:0 0 32px;}
+.od-account-menu__avatar{width:32px;height:32px;border-radius:4px;image-rendering:pixelated;background:#2a2e38;flex:0 0 32px;}
 .od-account-menu__title{font-size:14px;font-weight:800;color:#f3f5f9;line-height:1.2;}
 .od-account-menu__sub{font-size:12px;color:#9aa1b2;margin-top:4px;line-height:1.4;}
 .od-account-menu__label{display:block;font-size:12px;font-weight:700;color:#d7dbe6;margin:8px 0 8px 2px;}

@@ -580,7 +580,7 @@
       aviso.hidden = false;
     }
     const titulo = document.querySelector('title');
-    if (titulo) titulo.textContent = usuario.username + ' - Odissey';
+    if (titulo) titulo.textContent = usuario.username + ' - OdisseyMC';
   }
 
   async function cargar() {
