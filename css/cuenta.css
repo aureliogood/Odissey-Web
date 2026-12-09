@@ -1,0 +1,63 @@
+/* Cuenta MC (nombre de Minecraft) */
+.od-account-btn{display:inline-flex !important;align-items:center;gap:8px;cursor:pointer;}
+.od-account-btn .od-account-btn__icon{display:inline-flex;align-items:center;justify-content:center;color:inherit;}
+.od-account-btn.is-logged #enterNavAvatar{display:inline-block !important;}
+.od-account-menu{
+  position:absolute; right:0; top:calc(100% + 10px); width:min(320px, calc(100vw - 24px));
+  background:rgba(20,22,28,0.96); border:1px solid rgba(255,255,255,0.10);
+  border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: blur(16px) saturate(130%); -webkit-backdrop-filter: blur(16px) saturate(130%);
+  padding:14px; z-index:1200; display:none;
+}
+.od-account-menu.is-open{display:block;}
+.od-account-menu__head{padding:4px 4px 10px 4px;}
+.od-account-menu__head--user{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:8px;}
+.od-account-menu__avatar{width:32px;height:32px;border-radius:8px;image-rendering:pixelated;background:#2a2e38;flex:0 0 32px;}
+.od-account-menu__title{font-size:14px;font-weight:800;color:#f3f5f9;line-height:1.2;}
+.od-account-menu__sub{font-size:12px;color:#9aa1b2;margin-top:4px;line-height:1.4;}
+.od-account-menu__label{display:block;font-size:12px;font-weight:700;color:#d7dbe6;margin:8px 0 8px 2px;}
+.od-account-menu__row{display:flex;gap:8px;}
+.od-account-menu__input{
+  flex:1; min-width:0; height:42px; padding:0 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.05); color:#fff; font-size:14px; outline:none;
+}
+.od-account-menu__input:focus{border-color:rgba(224,165,46,0.7); box-shadow:0 0 0 3px rgba(224,165,46,0.12);}
+.od-account-menu__save{
+  height:42px; padding:0 14px; border-radius:10px; border:1px solid rgba(224,165,46,0.45);
+  background:linear-gradient(180deg,#e7c86a,#d39a24); color:#1a1405; font-size:13px; font-weight:800; cursor:pointer;
+}
+.od-account-menu__save:hover{filter:brightness(1.03);}
+.od-account-menu__error{min-height:1.2em;margin-top:8px;font-size:12px;color:#ff9a8a;}
+.od-account-menu__actions{display:flex;flex-direction:column;gap:2px;}
+.od-account-menu__item{
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border-radius:10px;border:none;background:transparent;
+  color:#e7e9ef;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;text-align:left;
+}
+.od-account-menu__item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.od-account-menu__item svg{width:17px;height:17px;flex:0 0 17px;opacity:.9;}
+.od-account-menu__item.is-danger{color:#ff8f8f;}
+.od-account-menu__item.is-danger:hover{background:rgba(255,100,100,0.08);color:#ffb0b0;}
+/* hide old login modal (replaced) */
+#loginModal{display:none !important;}
+/* make button icon-only nice when no name */
+#enterNavBtn.od-account-btn:not(.is-logged){min-width:42px;justify-content:center;}
+/* Light theme */
+html.theme-light .od-account-menu{background:rgba(255,255,255,0.97);border-color:rgba(15,23,42,0.10);box-shadow:0 20px 45px rgba(15,23,42,.16);}
+html.theme-light .od-account-menu__title{color:#0f172a;}
+html.theme-light .od-account-menu__sub,.html.theme-light .od-account-menu__label{color:#64748b;}
+html.theme-light .od-account-menu__label{color:#334155;}
+html.theme-light .od-account-menu__input{background:#f8fafc;color:#0f172a;border-color:rgba(15,23,42,0.14);}
+html.theme-light .od-account-menu__item{color:#334155;}
+html.theme-light .od-account-menu__item:hover{background:rgba(15,23,42,0.05);color:#0f172a;}
+html.theme-light .od-account-menu__head--user{border-bottom-color:rgba(15,23,42,0.08);}
+
+/* Perfil MC stats */
+.mc-stat-card{padding:20px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);min-width:0;}
+.mc-stat-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9aa1b2;}
+.mc-stat-value{margin-top:10px;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:#fff;line-height:1.1;word-break:break-word;}
+.mc-stat-note{margin-top:8px;font-size:12px;color:#7f8796;}
+@media (max-width: 900px){ #mcStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} }
+@media (max-width: 520px){ #mcStatsGrid{grid-template-columns:1fr !important;} #mcProfileBody{width:96px !important;} }
+html.theme-light .mc-stat-card{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.08);}
+html.theme-light .mc-stat-label,.html.theme-light .mc-stat-note{color:#64748b;}
+html.theme-light .mc-stat-value{color:#0f172a;}
