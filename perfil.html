@@ -416,7 +416,7 @@
 <script src="site-config.js?v=148"></script>
         <!-- La capa de datos va PRIMERO, antes de site-data.js: carga el contenido al entrar y lo reintenta cuando la API real queda lista. -->
     <script src="js/supabase.js?v=147" defer></script>
-    <script src="js/datos.js?v=161" defer></script>
+    <script src="js/datos.js?v=162" defer></script>
 <script src="site-data.js?v=147"></script>
     <script>
         function copyToClipboard(text, message) {
@@ -1755,7 +1755,7 @@ cb_accept: 'Accept',
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=223').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=224').catch(() => { });
         }
     </script>
 
@@ -1936,7 +1936,7 @@ cb_accept: 'Accept',
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 </script>
-    <script src="js/search.js?v=147"></script>
+    <script src="js/search.js?v=148"></script>
     <!-- Cloudflare Turnstile: aporta OdisseyTurnstile. Va antes de auth.js porque
      auth.js lo necesita en cuanto monta el formulario. La clave SECRETA
      no esta aqui, se atiende desde Supabase. -->

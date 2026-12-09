@@ -4,7 +4,7 @@
 // Se carga en todas las paginas y hace tres cosas:
 //   1. anade el boton "Buscar" al menu (si la pagina tiene menu)
 //   2. monta la ventana de busqueda
-//   3. busca cuentas contra /api/users/search y abre el perfil publico
+//   3. busca nombres Minecraft contra /api/minecraft/search y abre su ficha
 //
 // Va en un archivo aparte y no repetido en 13 HTML para que el menu, el
 // estilo y el atajo de teclado se cambien en un solo sitio.
@@ -19,27 +19,27 @@
   const T = {
     es: {
       title: 'Buscar jugadores',
-      placeholder: 'Escribe un usuario o nombre de Minecraft...',
-      hint: 'Busca por nombre de usuario o por nombre de Minecraft.',
-      empty: 'Escribe al menos 2 letras.',
-      none: 'No hay ninguna cuenta con ese nombre.',
+      placeholder: 'Nombre del jugador de Minecraft...',
+      hint: 'Busca jugadores del servidor por su nombre de Minecraft.',
+      none: 'No se encontró ningún jugador con ese nombre de Minecraft.',
+      direct: 'No aparece en los tops, pero puedes abrir su perfil de Minecraft.',
+      directLabel: 'Abrir perfil de Minecraft',
       error: 'No se pudo buscar. Intentalo de nuevo.',
+      loading: 'Buscando jugadores...',
       short: 'demasiadas busquedas, espera un momento',
       close: 'Cerrar',
-      results: 'Resultados',
-      yo: 'Tu perfil'
     },
     en: {
       title: 'Find players',
-      placeholder: 'Type a username or Minecraft name...',
-      hint: 'Search by username or by Minecraft name.',
-      empty: 'Type at least 2 letters.',
-      none: 'No account matches that name.',
+      placeholder: 'Minecraft player name...',
+      hint: 'Search server players by their Minecraft name.',
+      none: 'No Minecraft player was found with that name.',
+      direct: 'This player is not in the rankings, but you can still open the Minecraft profile.',
+      directLabel: 'Open Minecraft profile',
       error: 'Search failed. Please try again.',
+      loading: 'Searching for players...',
       short: 'too many searches, wait a moment',
       close: 'Close',
-      results: 'Results',
-      yo: 'Your profile'
     }
   };
 
@@ -47,12 +47,6 @@
     try { return localStorage.getItem('odissey_lang') === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; }
   }
   function t(k) { return (T[idioma()] || T.es)[k] || ''; }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
-      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-    ));
-  }
-
   let modal = null;
   let input = null;
   let resultados = null;
@@ -122,6 +116,7 @@
   // ---------- Busqueda ----------
   function alEscribir() {
     clearTimeout(cronometro);
+    peticion++;
     const q = input.value.trim();
     if (q.length < 2) {
       resultados.innerHTML = '';
@@ -136,7 +131,7 @@
     if (e.key === 'Escape') { cerrar(); return; }
     if (e.key !== 'Enter') return;
     const primero = resultados.querySelector('.buscador-item');
-    if (primero) { e.preventDefault(); abrirPerfil(primero.dataset.user); }
+    if (primero) { e.preventDefault(); abrirPerfil(primero.dataset.player); }
   }
 
   function mensaje(texto) {
@@ -146,78 +141,106 @@
   }
 
   async function buscar(q) {
-    const mine = ++peticion;
-    estado.hidden = true;
+    const mine = peticion;
+    estado.textContent = t('loading');
+    estado.hidden = false;
     try {
-      const r = await fetch(API + '/api/users/search?q=' + encodeURIComponent(q));
+      const r = await fetch(API + '/api/minecraft/search?q=' + encodeURIComponent(q), { cache: 'no-store' });
       const j = await r.json().catch(() => ({}));
       if (mine !== peticion) return;          // hay una busqueda mas nueva
       if (r.status === 429) return mensaje(t('short'));
       if (!j || !j.ok) return mensaje(t('error'));
-      const lista = Array.isArray(j.users) ? j.users : [];
-      if (!lista.length) return mensaje(t('none'));
+      const lista = Array.isArray(j.players) ? j.players : [];
+      if (!lista.length) {
+        if (/^[a-zA-Z0-9_]{3,16}$/.test(q)) return perfilDirecto(q);
+        return mensaje(t('none'));
+      }
       pintar(lista);
     } catch (err) {
       if (mine === peticion) mensaje(t('error'));
     }
   }
 
-  // Las fotos las sirve el servidor en /uploads/... de la raiz del dominio, no
-  // debajo de /bot. Sin esto el avatar salia con el icono de imagen rota.
-  const RAIZ_API = API.replace(/\/bot\/?$/, '');
-
-  // Los avatares que quedaron guardados de cuando las cuentas se vinculaban
-  // con Discord son imagenes de cdn.discordapp.com. Como el login con Discord
-  // ya no existe, no se muestran: se usa el avatar con la inicial.
-  function esAvatarDeDiscord(valor) {
-    return /(^|\/\/)(cdn\.)?(discordapp|discord)\.com/i.test(String(valor || ''))
-      || /mc-heads\.net/i.test(String(valor || ''));
-  }
-
-  function rutaAvatar(valor) {
-    if (!valor) return '';
-    const v = String(valor);
-    if (esAvatarDeDiscord(v)) return '';
-    if (/^https?:\/\//i.test(v)) {
-      const ruta = v.replace(/^https?:\/\/[^/]+/i, '');
-      if (ruta.indexOf('/uploads/') !== -1) return RAIZ_API + ruta.replace(/^\/bot/, '');
-      return v;
-    }
-    return RAIZ_API + (v.charAt(0) === '/' ? v : '/' + v);
-  }
-
   function pintar(lista) {
-    resultados.innerHTML = lista.slice(0, MAX).map(u => {
-      const letra = (u.username || '?').charAt(0).toUpperCase();
-      const color = u.accent || 'var(--brand-gold)';
-      const src = rutaAvatar(u.avatar);
-      const foto = src
-        ? '<img class="buscador-avatar" src="' + esc(src) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;buscador-inicial&quot; style=&quot;background:' + esc(color) + '&quot;>' + esc(letra) + '</span>\'">'
-        : '<span class="buscador-inicial" style="background:' + esc(color) + '">' + esc(letra) + '</span>';
-      const mc = u.mcName
-        ? '<span class="buscador-mc">Minecraft: ' + esc(u.mcName) + '</span>'
-        : '';
-      const bio = u.bio
-        ? '<span class="buscador-bio">' + esc(String(u.bio).slice(0, 70)) + '</span>'
-        : '';
-      return '<button type="button" class="buscador-item" role="option" data-user="' + esc(u.username) + '">' +
-        '<span class="buscador-foto">' + foto + '</span>' +
-        '<span class="buscador-datos"><span class="buscador-nombre">' + esc(u.username) + '</span>' + mc + bio + '</span>' +
-        '<span class="buscador-ver">Ver perfil</span>' +
-      '</button>';
-    }).join('');
+    const fragmento = document.createDocumentFragment();
+    lista.slice(0, MAX).forEach(jugador => {
+      const nombre = String(jugador && jugador.name || '').trim();
+      if (!nombre) return;
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'buscador-item';
+      item.setAttribute('role', 'option');
+      item.dataset.player = nombre;
+
+      const foto = document.createElement('span');
+      foto.className = 'buscador-foto';
+      const avatar = document.createElement('img');
+      avatar.className = 'buscador-avatar';
+      avatar.alt = '';
+      avatar.loading = 'lazy';
+      avatar.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nombre) + '/64';
+      avatar.addEventListener('error', function () {
+        const inicial = document.createElement('span');
+        inicial.className = 'buscador-inicial';
+        inicial.style.backgroundColor = 'var(--brand-gold)';
+        inicial.textContent = nombre.charAt(0).toUpperCase();
+        foto.replaceChildren(inicial);
+      }, { once: true });
+      foto.appendChild(avatar);
+
+      const datos = document.createElement('span');
+      datos.className = 'buscador-datos';
+      const titulo = document.createElement('span');
+      titulo.className = 'buscador-nombre';
+      titulo.textContent = nombre;
+      const subtitulo = document.createElement('span');
+      subtitulo.className = 'buscador-mc';
+      subtitulo.textContent = 'Jugador de Minecraft';
+      datos.append(titulo, subtitulo);
+
+      const ver = document.createElement('span');
+      ver.className = 'buscador-ver';
+      ver.textContent = 'Ver perfil';
+      item.append(foto, datos, ver);
+      fragmento.appendChild(item);
+    });
+    resultados.replaceChildren(fragmento);
   }
 
-  function abrirPerfil(username) {
-    if (!username) return;
-    location.href = 'perfil.html?u=' + encodeURIComponent(username);
+  function perfilDirecto(nombre) {
+    estado.textContent = t('direct');
+    estado.hidden = false;
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'buscador-item';
+    item.setAttribute('role', 'option');
+    item.dataset.player = nombre;
+    const datos = document.createElement('span');
+    datos.className = 'buscador-datos';
+    const titulo = document.createElement('span');
+    titulo.className = 'buscador-nombre';
+    titulo.textContent = nombre;
+    const subtitulo = document.createElement('span');
+    subtitulo.className = 'buscador-mc';
+    subtitulo.textContent = t('directLabel');
+    const ver = document.createElement('span');
+    ver.className = 'buscador-ver';
+    ver.textContent = '↗';
+    datos.append(titulo, subtitulo);
+    item.append(datos, ver);
+    resultados.replaceChildren(item);
+  }
+
+  function abrirPerfil(nombre) {
+    if (!nombre) return;
+    location.href = '/perfil?name=' + encodeURIComponent(nombre);
   }
 
   // Un solo listener en la lista en vez de uno por resultado: los resultados
   // se repintan en cada busqueda y asi no hay que volver a engancharlos.
   function alPulsarItem(e) {
     const item = e.target.closest ? e.target.closest('.buscador-item') : null;
-    if (item) abrirPerfil(item.dataset.user);
+    if (item) abrirPerfil(item.dataset.player);
   }
 
   // ---------- Boton del menu ----------

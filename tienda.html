@@ -432,7 +432,7 @@
     <script src="shop-config.js?v=147"></script>
         <!-- La capa de datos va PRIMERO, antes de site-data.js: carga el contenido al entrar y lo reintenta cuando la API real queda lista. -->
     <script src="js/supabase.js?v=147" defer></script>
-    <script src="js/datos.js?v=159" defer></script>
+    <script src="js/datos.js?v=162" defer></script>
 <script src="site-data.js?v=147"></script>
     <script>
         //
@@ -1394,7 +1394,7 @@ account_cart_of: 'Cart of',
             if (token) SiteData.loadMy(token);
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=218').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=224').catch(() => { });
         }
 </script>
     <!-- ===== Progreso de scroll + botón volver arriba ===== -->
@@ -1515,7 +1515,7 @@ account_cart_of: 'Cart of',
     setTimeout(aplicar, 1200);
 })();
 </script>
-    <script src="js/search.js?v=147"></script>
+    <script src="js/search.js?v=148"></script>
     <!-- Cloudflare Turnstile: aporta OdisseyTurnstile. Va antes de auth.js porque
      auth.js lo necesita en cuanto monta el formulario. La clave SECRETA
      no esta aqui, se atiende desde Supabase. -->

@@ -487,6 +487,45 @@ function mantenimientoPlano(m) {
       return responder({ ok: true, tops: tops, updatedAt: updatedAt });
     }
 
+    // Busqueda publica de jugadores de Minecraft. La fuente son los nombres
+    // sincronizados desde BK-Tops, no los usuarios de las cuentas antiguas.
+    if (ruta === '/api/minecraft/search') {
+      const termino = String(query.q || (cuerpo && cuerpo.q) || '').trim().slice(0, 16);
+      if (termino.length < 2 || !/^[a-zA-Z0-9_]+$/.test(termino)) {
+        return responder({ ok: true, players: [] });
+      }
+      const patron = '%' + termino + '%';
+      const { data, error } = await sb.from('server_tops')
+        .select('player_name,player_uuid,top_id,position')
+        .ilike('player_name', patron)
+        .order('position', { ascending: true })
+        .limit(100);
+      if (error) return responder({ ok: false, players: [] }, 500);
+      const jugadores = new Map();
+      (data || []).forEach(function (fila) {
+        const nombre = String(fila && fila.player_name || '').trim();
+        if (!nombre) return;
+        const uuid = String(fila.player_uuid || '').trim().toLowerCase();
+        const clave = nombre.toLowerCase();
+        const anterior = jugadores.get(clave);
+        if (!anterior || Number(fila.position) < anterior.position) {
+          jugadores.set(clave, {
+            name: nombre,
+            uuid: uuid,
+            position: Number(fila.position) || Number.MAX_SAFE_INTEGER,
+            topId: String(fila.top_id || ''),
+          });
+        }
+      });
+      const qLower = termino.toLowerCase();
+      const players = Array.from(jugadores.values()).sort(function (a, b) {
+        const aStarts = a.name.toLowerCase().startsWith(qLower) ? 0 : 1;
+        const bStarts = b.name.toLowerCase().startsWith(qLower) ? 0 : 1;
+        return aStarts - bStarts || a.position - b.position || a.name.localeCompare(b.name);
+      }).slice(0, 20);
+      return responder({ ok: true, players: players });
+    }
+
     /* Lo del usuario que ha entrado: sus reportes y sus pedidos. La RLS
        ya limita a que vea solo los suyos, asi que aqui no se filtra nada
        a mano. */
