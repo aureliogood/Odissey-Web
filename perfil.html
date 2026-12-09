@@ -72,13 +72,14 @@
     <link rel="stylesheet" href="css/odiseo.css?v=147">
     <!-- Rediseño del perfil: cabecera, tipografía y dos columnas. Va el ultimo para ganar. -->
     <link rel="stylesheet" href="css/perfil-v2.css?v=151">
-    <link rel="stylesheet" href="css/mc-profile.css?v=1">
+    <link rel="stylesheet" href="css/mc-profile.css?v=2">
     <link rel="stylesheet" href="css/responsive.css?v=2">
     <script src="/js/rutas.js?v=1"></script>
     <script src="js/seguro.js?v=155"></script>
     <script src="js/animacion.js?v=157"></script>
 <script src="js/mobile-nav.js?v=1" defer></script>
     <script src="js/cuenta.js?v=3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js" defer></script>
 <link rel="stylesheet" href="css/odissey-brand.css?v=3">
     <link rel="stylesheet" href="css/footer-links.css?v=1">
     <link rel="stylesheet" href="css/auth.css?v=151">
@@ -212,7 +213,8 @@
       <div id="mcProfileCard" style="display:none;">
         <section class="mc-profile-hero" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:28px;border:1px solid rgba(255,255,255,.09);border-radius:24px;background:linear-gradient(110deg,#151820 0%,#1a1d29 72%,#29212a 100%);box-shadow:0 20px 60px rgba(0,0,0,.28);">
           <div class="mc-profile-skin">
-            <img id="mcProfileBody" src="" alt="" width="160" height="290" class="mc-profile-body">
+            <img id="mcProfileBody" src="" alt="" width="160" height="290" class="mc-profile-body" aria-hidden="true">
+            <canvas id="mcProfileSkin3d" class="mc-profile-model" width="190" height="330" role="img" aria-label="Skin 3D del jugador"></canvas>
           </div>
           <div class="mc-profile-content" style="flex:1;min-width:260px;">
             <span id="mcProfileAccountType" class="mc-profile-account-type">Cuenta sin verificar</span>
@@ -1762,7 +1764,7 @@ cb_accept: 'Accept',
             }
         });
         if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-            navigator.serviceWorker.register('service-worker.js?v=219').catch(() => { });
+            navigator.serviceWorker.register('service-worker.js?v=220').catch(() => { });
         }
     </script>
 
@@ -1838,7 +1840,34 @@ cb_accept: 'Accept',
     showCard();
     setText('mcProfileName', name);
     var av=document.getElementById('mcProfileAvatar'); if(av) av.src='https://mc-heads.net/avatar/'+encodeURIComponent(name)+'/96';
-    var body=document.getElementById('mcProfileBody'); if(body){ body.src='https://mc-heads.net/body/'+encodeURIComponent(name)+'/220'; body.alt='Skin de '+name; }
+    var body=document.getElementById('mcProfileBody');
+    var skinCanvas=document.getElementById('mcProfileSkin3d');
+    if(body){ body.alt='Skin de '+name; body.style.display='block'; }
+    function showSkinFallback(){
+      if(body){ body.src='https://mc-heads.net/body/'+encodeURIComponent(name)+'/220'; body.style.display='block'; }
+      if(skinCanvas) skinCanvas.style.display='none';
+    }
+    if(skinCanvas){
+      skinCanvas.setAttribute('aria-label','Skin 3D de '+name);
+      try {
+        if(window.skinview3d){
+          if(!window.mcProfileSkinViewer){
+            var viewer=new skinview3d.SkinViewer({canvas:skinCanvas,width:190,height:330});
+            viewer.background=null;
+            viewer.fov=38;
+            viewer.zoom=0.86;
+            viewer.autoRotate=true;
+            viewer.controls.enableZoom=false;
+            viewer.controls.enablePan=false;
+            window.mcProfileSkinViewer=viewer;
+          }
+          Promise.resolve(window.mcProfileSkinViewer.loadSkin('https://mc-heads.net/skin/'+encodeURIComponent(name))).then(function(){
+            skinCanvas.style.display='block';
+            if(body) body.style.display='none';
+          }).catch(showSkinFallback);
+        } else { showSkinFallback(); }
+      } catch(e){ showSkinFallback(); }
+    }
     var mine = (function(){ try { return (localStorage.getItem('odissey_mc_name')||'').trim(); } catch(e){ return ''; } })();
     var viewingName = q('name').trim();
     var isOtherProfile = !!viewingName && viewingName.toLowerCase() !== mine.toLowerCase();

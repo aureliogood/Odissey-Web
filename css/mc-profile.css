@@ -15,21 +15,31 @@
   position: absolute;
   z-index: 2;
   top: -48px;
-  right: 28px;
+  right: 20px;
   display: flex;
-  width: 160px;
-  height: 322px;
+  width: 194px;
+  height: 340px;
   align-items: center;
   justify-content: center;
   pointer-events: none;
 }
 
 .mc-profile-body {
+  position: absolute;
   display: block;
   width: 160px !important;
   height: 310px !important;
   object-fit: contain;
   image-rendering: pixelated;
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .48));
+}
+
+.mc-profile-model {
+  position: absolute;
+  display: none;
+  width: 194px;
+  height: 340px;
+  max-width: none;
   filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .48));
 }
 
@@ -107,13 +117,18 @@
   .mc-profile-skin {
     top: -22px;
     right: -4px;
-    width: 102px;
-    height: 230px;
+    width: 126px;
+    height: 238px;
   }
 
   .mc-profile-body {
-    width: 112px !important;
-    height: 220px !important;
+    width: 120px !important;
+    height: 228px !important;
+  }
+
+  .mc-profile-model {
+    width: 126px;
+    height: 238px;
   }
 
   .mc-profile-heading {
