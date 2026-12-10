@@ -307,7 +307,9 @@ html.theme-light .buscador-item:focus-visible {
     position: absolute;
     top: calc(100% + 8px);
     left: 0;
-    width: min(360px, calc(100vw - 32px));
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     overflow: hidden;
     border: 1px solid rgba(148, 163, 184, .16);
     border-radius: 14px;
@@ -341,7 +343,8 @@ html.theme-light .buscador-item:focus-visible {
     }
 
     .nav-player-search__popup {
-        width: min(320px, calc(100vw - 120px));
+        width: 100%;
+        max-width: 100%;
     }
 }
 
