@@ -171,17 +171,8 @@ server {
     # Sin IP fija, deja la 1 como esta y usa la 2.
     # Para crear el usuario de la capa 2:
     #   sudo htpasswd -c /etc/nginx/.odissey-htpasswd odissey
-    location ~* ^/(admin|staffverificar) {
-        # allow 1.2.3.4;        # <- tu IP de aqui
-        # deny all;             # <- descomenta cuando tengas la de arriba
-        auth_basic "Odissey - Panel privado";
-        auth_basic_user_file /etc/nginx/.odissey-htpasswd;
-        # El panel nunca se cachea ni se indexa. Ojo: hay que volver
-        # a incluir las cabeceras, o este location se queda sin CSP.
-        include /etc/nginx/snippets/odissey-security-headers.conf;
-        add_header Cache-Control "no-store, no-cache, must-revalidate, private" always;
-        add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
-        try_files $uri $uri.html =404;
+    location ~* ^/(?:admin|staffverificar)(?:\.html)?/?$ {
+        return 302 /;
     }
 
     # ---------------------------------------------------------------
@@ -206,11 +197,8 @@ server {
     # ---------------------------------------------------------------
     # PANEL LOCAL DE BOTS (la página necesita hablar con el loopback)
     # ---------------------------------------------------------------
-    location = /bots.html {
-        include /etc/nginx/snippets/odissey-bot-panel-security-headers.conf;
-        add_header Cache-Control "no-store, no-cache, must-revalidate, private" always;
-        add_header X-Robots-Tag "noindex, nofollow, noarchive" always;
-        try_files $uri =404;
+    location ~* ^/bots(?:\.html)?/?$ {
+        return 302 /;
     }
 
     # ---------------------------------------------------------------

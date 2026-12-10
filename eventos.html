@@ -264,10 +264,6 @@
                     <span class="font-bold text-sm text-text-light tracking-wide" data-i18n="footer_ip">IP del servidor</span>
                     <span class="font-sans footer-server-ip">mc.odisseymc.lat</span>
                 </div>
-                <div id="adminBtn" class="hidden flex-col items-end gap-2 text-right">
-                    <span class="font-bold text-sm text-text-light tracking-wide" data-i18n="footer_admin">Panel de admin</span>
-                    <a href="/admin" class="font-sans text-marine-accent font-semibold hover:text-gold-light transition-colors duration-200">Admin</a>
-                </div>
             </div>
             <p class="text-center text-xs text-text-dark/80 mt-6">&copy; 2026 Odissey. <span data-i18n="footer_res">Todos los derechos reservados.</span></p>
             <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-3 text-xs">
@@ -623,20 +619,6 @@ try {
                 return !!getDiscordUser();
             }
         }
-        async function updateAdminButton() {
-            const btn = document.getElementById('adminBtn');
-            if (!btn) return;
-            const token = getSessionToken();
-            if (!token) { btn.classList.add('hidden'); return; }
-            try {
-                const res = await fetch(API_BASE + '/api/admin/check?token=' + encodeURIComponent(token));
-                const data = await res.json();
-                if (data && data.ok && data.isAdmin) btn.classList.remove('hidden');
-                else btn.classList.add('hidden');
-            } catch (err) {
-                btn.classList.add('hidden');
-            }
-        }
         function apiErrorText(code) {
             const es = {
                 unauthorized: 'Sesión expirada. Conecta con Discord de nuevo.',
@@ -932,7 +914,6 @@ try {
                 localStorage.setItem('odissey_discord_session', token);
                 fetchSessionUser().then(() => {
                     updateNavButton();
-                    updateAdminButton();
                     openAccountOrLoginModal();
                     SiteData.loadMy(token).then(() => renderMyReportsAndTickets());
                     showNotification(getLang() === 'en' ? 'Connected with Discord!' : '¡Conectado con Discord!');
@@ -946,7 +927,6 @@ try {
         updateNavButton();
         handleDiscordCallback();
         fetchSessionUser();
-        updateAdminButton();
         // Aviso de respuesta en tickets: escucha cada 30 s
         setTimeout(refreshTickets, 2000);
         setInterval(refreshTickets, 30000);
@@ -1578,7 +1558,7 @@ cb_accept: 'Aceptar',
                 nav_soporte: 'Soporte', nav_tienda: 'Tienda', nav_back: 'Volver al inicio', nav_entrar: 'Entrar',
                 guide_title: 'Cómo entrar al servidor',
                 hero_click_copy: 'haz click para copiar',
-                footer_res: 'Todos los derechos reservados.', footer_admin: 'Panel de admin', footer_follow: 'Síguenos', footer_ip: 'IP del servidor',
+                footer_res: 'Todos los derechos reservados.', footer_follow: 'Síguenos', footer_ip: 'IP del servidor',
                 footer_terms: 'Términos y condiciones', footer_privacy: 'Política de privacidad',
                 discord_box_title: 'Comunidad activa en Discord',
                 discord_box_sub: 'Únete a cientos de jugadores en tiempo real para enterarte de eventos, sorteos y recibir ayuda del staff.',
@@ -1626,7 +1606,7 @@ cb_accept: 'Accept',
                 nav_soporte: 'Support', nav_tienda: 'Shop', nav_back: 'Back to home', nav_entrar: 'Log in',
                 guide_title: 'How to join the server',
                 hero_click_copy: 'click to copy IP',
-                footer_res: 'All rights reserved.', footer_admin: 'Admin panel', footer_follow: 'Follow us', footer_ip: 'Server IP',
+                footer_res: 'All rights reserved.', footer_follow: 'Follow us', footer_ip: 'Server IP',
                 footer_terms: 'Terms & Conditions', footer_privacy: 'Privacy Policy',
                 discord_box_title: 'Active Discord Community',
                 discord_box_sub: 'Join hundreds of players in real-time for events, giveaways, and staff support.',

@@ -7,16 +7,10 @@
 User-agent: *
 Allow: /
 
-# El panel de administracion no debe indexarse. Ojo: hay que poner
-# las DOS formas. Con "Disallow: /admin" solo, un buscador que pide
-# /admin.html (que es como existe el fichero en el disco) se lo
-# come. Las dos lineas juntas tapan las dos URLs.
 Disallow: /admin
 Disallow: /admin.html
-
-# La pagina de verificacion de staff tambien es privada: muestra
-# datos del panel si alguien entra con sesion.
-Disallow: /staffverificar
+Disallow: /bots
+Disallow: /bots.html
 
 # rutas del bot (API de Discord, tickets y contenido)
 Disallow: /bot

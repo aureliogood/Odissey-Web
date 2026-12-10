@@ -34,10 +34,7 @@
     { i: 13, ruta: '/perfil' },
     { i: 14, ruta: '/privacidad' },
     { i: 15, ruta: '/terminos' },
-    { i: 16, ruta: '/bots' },
     { i: 17, ruta: '/launcher' },
-    { i: 18, ruta: '/staffverificar' },
-    { i: 19, ruta: '/admin' },
     { i: 20, ruta: '/gracias' }
   ];
 
