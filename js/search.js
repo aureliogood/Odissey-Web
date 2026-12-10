@@ -161,7 +161,7 @@
     return foto;
   }
 
-  function crearItem(nombre, subtitulo, accion) {
+  function crearItem(nombre) {
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'buscador-item';
@@ -174,16 +174,8 @@
     const titulo = document.createElement('span');
     titulo.className = 'buscador-nombre';
     titulo.textContent = nombre;
-    const detalle = document.createElement('span');
-    detalle.className = 'buscador-mc';
-    detalle.textContent = subtitulo;
-    datos.append(titulo, detalle);
+    datos.appendChild(titulo);
     item.appendChild(datos);
-
-    const ver = document.createElement('span');
-    ver.className = 'buscador-ver';
-    ver.textContent = accion || 'Ver perfil';
-    item.appendChild(ver);
     return item;
   }
 
@@ -192,7 +184,7 @@
     const fragment = document.createDocumentFragment();
     players.slice(0, MAX).forEach(function (player) {
       const name = String(player && player.name || '').trim();
-      if (name) fragment.appendChild(crearItem(name, 'Jugador de Minecraft'));
+      if (name) fragment.appendChild(crearItem(name));
     });
     results.replaceChildren(fragment);
     mostrarPopup();
@@ -201,7 +193,7 @@
   function perfilDirecto(nombre) {
     status.textContent = t('direct');
     status.hidden = false;
-    results.replaceChildren(crearItem(nombre, t('directLabel'), '↗'));
+    results.replaceChildren(crearItem(nombre));
     mostrarPopup();
   }
 

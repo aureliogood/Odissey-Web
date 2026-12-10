@@ -332,6 +332,25 @@ html.theme-light .buscador-item:focus-visible {
     max-height: min(52vh, 24rem);
     background: transparent;
 }
+/* Resultados compactos: cabeza y nombre, sin segunda línea ni acción lateral. */
+.nav-player-search .buscador-item {
+    min-height: 0;
+    gap: 0.55rem;
+    padding: 0.4rem 0.65rem;
+}
+.nav-player-search .buscador-foto {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+}
+.nav-player-search .buscador-nombre {
+    font-size: 13px;
+    line-height: 1.2;
+}
+.nav-player-search .buscador-mc,
+.nav-player-search .buscador-ver {
+    display: none !important;
+}
 
 @media (max-width: 1000px) {
     .nav-player-search {
