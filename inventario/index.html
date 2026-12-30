@@ -269,6 +269,7 @@
       content: "";
       position: absolute;
       inset: 2px;
+      z-index: 2;
       pointer-events: none;
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.0) 0%, rgba(192, 132, 252, 0.34) 48%, rgba(168, 85, 247, 0.0) 100%);
       mix-blend-mode: screen;
@@ -313,6 +314,7 @@
       position: absolute;
       right: 2px;
       bottom: 0;
+      z-index: 3;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.84rem;
       font-weight: 800;
@@ -326,6 +328,7 @@
       left: 5px;
       right: 5px;
       bottom: 3px;
+      z-index: 3;
       height: 3px;
       background: #000000;
       pointer-events: none;
@@ -458,10 +461,13 @@
       'c': '#ff5555', 'd': '#ff55ff', 'e': '#ffff55', 'f': '#ffffff'
     };
 
-    var ASSET_BASE = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/';
+    var ASSET_ROOT = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/';
+    var ASSET_BASE = ASSET_ROOT + 'textures/';
     var NEXO_BASE = '/nexo-assets/';
     var nexoManifestPromise = null;
     var nexoModelCache = {};
+    var vanillaModelCache = {};
+    var vanillaBlockModelCache = {};
     var imageCache = {};
 
     function loadNexoManifest() {
@@ -480,6 +486,150 @@
           .catch(function () { return null; });
       }
       return nexoModelCache[relPath];
+    }
+
+    function loadVanillaJson(modelRef) {
+      var clean = String(modelRef || '').replace(/^minecraft:/, '');
+      if (!clean) return Promise.resolve(null);
+      if (!vanillaModelCache[clean]) {
+        vanillaModelCache[clean] = fetch(ASSET_ROOT + 'models/' + clean + '.json')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+      return vanillaModelCache[clean];
+    }
+
+    function resolveVanillaModelChain(modelRef, depth) {
+      if (!modelRef || depth > 10) return Promise.resolve(null);
+      return loadVanillaJson(modelRef).then(function (raw) {
+        if (!raw) return null;
+        if (!raw.parent) {
+          return {
+            textures: Object.assign({}, raw.textures || {}),
+            elements: raw.elements || null,
+            gui: (raw.display && raw.display.gui) ? raw.display.gui : null,
+            light: raw.gui_light || null
+          };
+        }
+        return resolveVanillaModelChain(raw.parent, depth + 1).then(function (parent) {
+          var base = parent || { textures: {}, elements: null, gui: null, light: null };
+          return {
+            textures: Object.assign({}, base.textures, raw.textures || {}),
+            elements: raw.elements || base.elements,
+            gui: (raw.display && raw.display.gui) ? raw.display.gui : base.gui,
+            light: raw.gui_light || base.light
+          };
+        });
+      });
+    }
+
+    function buildSyntheticCubeModel(texPath) {
+      return {
+        tex: { all: texPath },
+        el: [{
+          from: [0, 0, 0],
+          to: [16, 16, 16],
+          faces: {
+            down: { tex: 'all' },
+            up: { tex: 'all' },
+            north: { tex: 'all' },
+            south: { tex: 'all' },
+            west: { tex: 'all' },
+            east: { tex: 'all' }
+          }
+        }],
+        gui: { rotation: [30, 225, 0], translation: [0, 0, 0], scale: [0.625, 0.625, 0.625] },
+        light: 'side'
+      };
+    }
+
+    function getVanillaBlockCandidates(mat) {
+      var list = [];
+      if (/_wall$/.test(mat) || /_fence$/.test(mat) || /_button$/.test(mat)) {
+        list.push('block/' + mat + '_inventory');
+      }
+      if (/_trapdoor$/.test(mat)) {
+        list.push('block/' + mat + '_bottom');
+      }
+      if (mat === 'snow') {
+        list.push('block/snow_height2');
+      }
+      list.push('block/' + mat);
+      return list;
+    }
+
+    function loadVanillaBlockModel(mat) {
+      if (vanillaBlockModelCache[mat]) return vanillaBlockModelCache[mat];
+      var promise;
+      if (mat === 'shulker_box' || /_shulker_box$/.test(mat)) {
+        promise = Promise.resolve(buildSyntheticCubeModel('block/' + mat));
+      } else {
+        var candidates = getVanillaBlockCandidates(mat);
+        promise = (function tryNext(idx) {
+          if (idx >= candidates.length) return Promise.resolve(null);
+          return resolveVanillaModelChain(candidates[idx], 0).then(function (merged) {
+            if (!merged || !merged.elements || !merged.elements.length) {
+              return tryNext(idx + 1);
+            }
+            var rawTex = merged.textures || {};
+            var resolvedTex = {};
+            Object.keys(rawTex).forEach(function (k) {
+              var cur = rawTex[k];
+              if (typeof cur !== 'string') return;
+              var seen = {};
+              while (cur.charAt(0) === '#' && rawTex[cur.slice(1)] && !seen[cur]) {
+                seen[cur] = true;
+                cur = rawTex[cur.slice(1)];
+              }
+              if (cur.charAt(0) !== '#') {
+                resolvedTex[k] = cur.replace(/^minecraft:/, '');
+              }
+            });
+            var miniEls = [];
+            merged.elements.forEach(function (el) {
+              var faces = {};
+              Object.keys(el.faces || {}).forEach(function (fn) {
+                var fd = el.faces[fn];
+                if (!fd || typeof fd !== 'object') return;
+                var tref = String(fd.texture || '');
+                if (tref.charAt(0) === '#') tref = tref.slice(1);
+                if (!resolvedTex[tref]) return;
+                var fmini = { tex: tref };
+                if (fd.uv) fmini.uv = fd.uv;
+                if (fd.rotation) fmini.rot = fd.rotation;
+                faces[fn] = fmini;
+              });
+              if (!Object.keys(faces).length) return;
+              var emini = { from: el.from || [0, 0, 0], to: el.to || [16, 16, 16], faces: faces };
+              if (el.rotation) {
+                emini.rot = {
+                  o: el.rotation.origin || [8, 8, 8],
+                  a: el.rotation.axis || 'y',
+                  d: el.rotation.angle || 0,
+                  s: el.rotation.rescale ? 1 : 0
+                };
+              }
+              miniEls.push(emini);
+            });
+            if (!miniEls.length) return tryNext(idx + 1);
+            var usedTex = {};
+            miniEls.forEach(function (el) {
+              Object.keys(el.faces).forEach(function (fn) {
+                var tk = el.faces[fn].tex;
+                if (resolvedTex[tk]) usedTex[tk] = resolvedTex[tk];
+              });
+            });
+            return {
+              tex: usedTex,
+              el: miniEls,
+              gui: merged.gui || { rotation: [30, 225, 0], translation: [0, 0, 0], scale: [0.625, 0.625, 0.625] },
+              light: merged.light || 'side'
+            };
+          });
+        })(0);
+      }
+      vanillaBlockModelCache[mat] = promise;
+      return promise;
     }
 
     function loadImage(src, cors) {
@@ -847,6 +997,125 @@
       return c;
     }
 
+    function renderHead3DCanvas(skinImg) {
+      var c = document.createElement('canvas');
+      c.width = 72; c.height = 72;
+      c.className = 'mc-item-img';
+      var ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.imageSmoothingEnabled = false;
+
+      function cubeFaces(tx, ty, w, h, d) {
+        function uv(x, y, rw, rh) { return [x, y, x + rw, y + rh]; }
+        return {
+          up:    uv(tx + d, ty, w, d),
+          down:  uv(tx + d + w, ty, w, d),
+          west:  uv(tx, ty + d, d, h),
+          south: uv(tx + d, ty + d, w, h),
+          east:  uv(tx + d + w, ty + d, d, h),
+          north: uv(tx + d + w + d, ty + d, w, h)
+        };
+      }
+
+      // Base 8x8 head + outer 8x8 hat layer (same isometric orientation as Minecraft GUI)
+      var boxes = [
+        { from: [-4, -4, -4], to: [4, 4, 4], uv: cubeFaces(0, 0, 8, 8, 8), overlay: false },
+        { from: [-4.5, -4.5, -4.5], to: [4.5, 4.5, 4.5], uv: cubeFaces(32, 0, 8, 8, 8), overlay: true }
+      ];
+      var quads = [];
+      function xf(p) {
+        var q = rotY(p, -45);
+        q = rotX(q, 30);
+        return q;
+      }
+      boxes.forEach(function (box) {
+        ['north', 'south', 'east', 'west', 'up', 'down'].forEach(function (fn) {
+          var rv = boxFaceVerts(box.from, box.to, fn);
+          var vs = rv.map(xf);
+          var n = crossNormal(vs[0], vs[1], vs[2]);
+          if (n[2] <= 0.0) return;
+          var uv = box.uv[fn];
+          var zAvg = (vs[0][2] + vs[1][2] + vs[2][2] + vs[3][2]) / 4 + (box.overlay ? 0.25 : 0);
+          var shade = fn === 'up' ? 1.0 : (fn === 'south' ? 0.90 : 0.72);
+          quads.push({
+            vs: vs,
+            uv: [[uv[0], uv[1]], [uv[2], uv[1]], [uv[2], uv[3]], [uv[0], uv[3]]],
+            z: zAvg,
+            shade: shade
+          });
+        });
+      });
+      quads.sort(function (a, b) { return a.z - b.z; });
+      var scale = 4.65;
+      function proj(v) { return [c.width / 2 + v[0] * scale, c.height / 2 - v[1] * scale]; }
+      quads.forEach(function (q) {
+        var p = q.vs.map(proj);
+        drawTexturedTri(ctx, skinImg, p[0], p[1], p[2], q.uv[0][0], q.uv[0][1], q.uv[1][0], q.uv[1][1], q.uv[2][0], q.uv[2][1], q.shade);
+        drawTexturedTri(ctx, skinImg, p[0], p[2], p[3], q.uv[0][0], q.uv[0][1], q.uv[2][0], q.uv[2][1], q.uv[3][0], q.uv[3][1], q.shade);
+      });
+      return c;
+    }
+
+    function applyPlayerHeadVisual(div, item) {
+      var urls = [];
+      if (item.skullUrl) {
+        urls.push(String(item.skullUrl).replace(/^http:\/\//i, 'https://'));
+      }
+      if (item.skullOwner) {
+        urls.push('https://mc-heads.net/skin/' + encodeURIComponent(item.skullOwner));
+      }
+      urls.push(ASSET_BASE + 'entity/player/wide/steve.png');
+
+      (function tryUrl(idx) {
+        if (idx >= urls.length || div.dataset.nexoApplied) return;
+        loadImage(urls[idx], true).then(function (imgEl) {
+          if (div.dataset.nexoApplied) return;
+          var visual = div.querySelector('.mc-item-img, .mc-item-fallback');
+          if (!visual) return;
+          visual.replaceWith(renderHead3DCanvas(imgEl));
+        }).catch(function () {
+          tryUrl(idx + 1);
+        });
+      })(0);
+    }
+
+    function applyVanillaBlock3D(div, item, onFail) {
+      if (div.dataset.nexoApplied) return;
+      var mat = String(item.material || '').toLowerCase();
+      loadVanillaBlockModel(mat).then(function (model) {
+        if (div.dataset.nexoApplied) return;
+        if (!model || !model.tex) {
+          if (onFail) onFail();
+          return;
+        }
+        var keys = Object.keys(model.tex);
+        if (!keys.length) {
+          if (onFail) onFail();
+          return;
+        }
+        var texImages = {};
+        return Promise.all(keys.map(function (k) {
+          var src = ASSET_BASE + model.tex[k] + '.png';
+          return loadImage(src, true).then(function (im) {
+            texImages[k] = im;
+          }).catch(function () {});
+        })).then(function () {
+          if (div.dataset.nexoApplied) return;
+          var c = document.createElement('canvas');
+          c.width = 72; c.height = 72;
+          c.className = 'mc-item-img';
+          if (renderNexoModelToCanvas(c, model, texImages)) {
+            var visual = div.querySelector('.mc-item-img, .mc-item-fallback');
+            if (visual) visual.replaceWith(c);
+          } else if (onFail) {
+            onFail();
+          }
+        });
+      }).catch(function () {
+        if (onFail) onFail();
+      });
+    }
+
     function escapeHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -978,21 +1247,36 @@
       );
     }
 
-    function attachVanillaFallback(div) {
+    function attachVanillaFallback(div, item) {
       var img = div.querySelector('img.mc-item-img');
       if (!img) return;
       img.addEventListener('error', function onErr() {
-        var fbBlock = img.getAttribute('data-fallback-block');
-        if (fbBlock && img.src !== fbBlock) {
-          img.src = fbBlock;
-          img.removeAttribute('data-fallback-block');
-          return;
-        }
         img.removeEventListener('error', onErr);
-        var span = document.createElement('span');
-        span.className = 'mc-item-fallback';
-        span.textContent = img.getAttribute('data-fallback-label') || '?';
-        img.replaceWith(span);
+        if (div.dataset.nexoApplied) return;
+        applyVanillaBlock3D(div, item, function () {
+          if (div.dataset.nexoApplied) return;
+          var fbBlock = img.getAttribute('data-fallback-block');
+          if (fbBlock) {
+            var bImg = document.createElement('img');
+            bImg.className = 'mc-item-img';
+            bImg.src = fbBlock;
+            bImg.alt = item.name || item.material || '';
+            bImg.addEventListener('error', function () {
+              var span = document.createElement('span');
+              span.className = 'mc-item-fallback';
+              span.textContent = img.getAttribute('data-fallback-label') || '?';
+              bImg.replaceWith(span);
+            });
+            var cur = div.querySelector('.mc-item-img, .mc-item-fallback');
+            if (cur) cur.replaceWith(bImg);
+            return;
+          }
+          var span = document.createElement('span');
+          span.className = 'mc-item-fallback';
+          span.textContent = img.getAttribute('data-fallback-label') || '?';
+          var cur2 = div.querySelector('.mc-item-img, .mc-item-fallback');
+          if (cur2) cur2.replaceWith(span);
+        });
       });
     }
 
@@ -1004,6 +1288,7 @@
         loadImage(src, false).then(function (imgEl) {
           var visual = div.querySelector('.mc-item-img, .mc-item-fallback');
           if (!visual) return;
+          div.dataset.nexoApplied = '1';
           if (entry.anim && imgEl.height > imgEl.width) {
             var c = document.createElement('canvas');
             c.width = 64; c.height = 64;
@@ -1035,6 +1320,7 @@
             c.width = 72; c.height = 72;
             c.className = 'mc-item-img';
             if (renderNexoModelToCanvas(c, model, texImages)) {
+              div.dataset.nexoApplied = '1';
               var visual = div.querySelector('.mc-item-img, .mc-item-fallback');
               if (visual) visual.replaceWith(c);
             }
@@ -1102,8 +1388,15 @@
         if (Array.isArray(item.enchantments) && item.enchantments.length) {
           div.classList.add('enchanted');
         }
-        div.innerHTML = itemVanillaVisualHtml(item) + itemOverlayHtml(item);
-        attachVanillaFallback(div);
+        var matUpper = String(item.material || '').toUpperCase();
+        var isPlayerHead = matUpper === 'PLAYER_HEAD';
+        if (isPlayerHead) {
+          div.innerHTML = '<span class="mc-item-img"></span>' + itemOverlayHtml(item);
+          applyPlayerHeadVisual(div, item);
+        } else {
+          div.innerHTML = itemVanillaVisualHtml(item) + itemOverlayHtml(item);
+          attachVanillaFallback(div, item);
+        }
         if (manifest) {
           applyNexoVisual(div, item, manifest);
         }
