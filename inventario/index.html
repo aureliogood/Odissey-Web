@@ -103,6 +103,7 @@
       border: 2px solid var(--gold-dim);
       background: #1b2230;
       flex-shrink: 0;
+      display: block;
     }
     .inv-header-meta { flex: 1; min-width: 180px; }
     .inv-title {
@@ -125,27 +126,27 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       font-weight: 700;
-      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold);
       background: rgba(245, 185, 66, 0.12);
       border: 1px solid rgba(245, 185, 66, 0.35);
-      color: var(--gold);
+      border-radius: 999px;
+      padding: 5px 11px;
+      white-space: nowrap;
     }
     .badge.expired {
-      background: rgba(231, 76, 60, 0.14);
-      border-color: rgba(231, 76, 60, 0.4);
-      color: #ff8a7d;
+      color: #ff7b7b;
+      background: rgba(255, 90, 90, 0.12);
+      border-color: rgba(255, 90, 90, 0.38);
     }
 
-    /* Authentic Minecraft Inventory Frame */
     .mc-gui-outer {
       display: flex;
       justify-content: center;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding: 6px 0;
     }
     .mc-gui {
       background: var(--mc-panel);
@@ -153,27 +154,18 @@
       border-left: 4px solid var(--mc-border-light);
       border-right: 4px solid var(--mc-border-dark);
       border-bottom: 4px solid var(--mc-border-dark);
-      border-radius: 4px;
-      padding: 14px;
-      box-shadow: 0 0 0 3px #1b1b1b, 0 18px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 0 3px #141414, 0 18px 40px rgba(0, 0, 0, 0.65);
+      padding: 16px;
       user-select: none;
-      width: fit-content;
-    }
-    .mc-gui-label {
-      color: #3f3f3f;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      margin: 0 0 8px 2px;
-      letter-spacing: 0.02em;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .mc-top-row {
       display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      align-items: flex-start;
     }
     .mc-armor-col {
       display: flex;
@@ -181,31 +173,31 @@
       gap: 2px;
     }
     .mc-player-box {
-      flex: 1;
-      min-width: 150px;
-      background: #000;
-      border-top: 3px solid var(--mc-slot-top);
-      border-left: 3px solid var(--mc-slot-top);
-      border-right: 3px solid var(--mc-slot-bottom);
-      border-bottom: 3px solid var(--mc-slot-bottom);
+      width: 158px;
+      height: 202px;
+      background: #000000;
+      border-top: 3px solid #373737;
+      border-left: 3px solid #373737;
+      border-right: 3px solid #ffffff;
+      border-bottom: 3px solid #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       overflow: hidden;
-      min-height: 196px;
+      flex-shrink: 0;
     }
-    .mc-player-box img {
-      height: 162px;
-      width: auto;
+    .mc-player-box img,
+    .mc-player-box canvas {
+      max-height: 184px;
+      max-width: 140px;
       image-rendering: pixelated;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+      display: block;
     }
     .mc-offhand-col {
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      gap: 2px;
+      height: 202px;
     }
     .mc-side-note {
       flex: 1;
@@ -213,13 +205,28 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      color: #555;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
       text-align: center;
+      color: #3f3f3f;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      line-height: 1.45;
       padding: 0 8px;
-      max-width: 180px;
+      height: 202px;
+      min-width: 130px;
+    }
+    .mc-side-note strong {
+      color: #202020;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .mc-gui-label {
+      color: #404040;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 2px 0 -4px;
     }
 
     .mc-grid {
@@ -228,10 +235,11 @@
       gap: 2px;
     }
     .mc-grid.hotbar {
-      margin-top: 10px;
+      margin-top: 6px;
     }
 
     .mc-slot {
+      position: relative;
       width: 48px;
       height: 48px;
       background: var(--mc-slot);
@@ -239,147 +247,172 @@
       border-left: 3px solid var(--mc-slot-top);
       border-right: 3px solid var(--mc-slot-bottom);
       border-bottom: 3px solid var(--mc-slot-bottom);
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: default;
     }
-    .mc-slot.has-item { cursor: pointer; }
+    .mc-slot.has-item {
+      cursor: pointer;
+    }
     .mc-slot.has-item:hover {
-      background: #a6a6a6;
-      outline: 2px solid #ffffff;
-      outline-offset: -3px;
-      z-index: 2;
+      background: #9f9f9f;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
     }
-    .mc-slot .slot-placeholder {
+    .mc-slot.enchanted::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.0) 0%, rgba(192, 132, 252, 0.34) 48%, rgba(168, 85, 247, 0.0) 100%);
+      mix-blend-mode: screen;
+      animation: glint 2.6s linear infinite;
+    }
+    @keyframes glint {
+      0% { opacity: 0.35; }
+      50% { opacity: 0.85; }
+      100% { opacity: 0.35; }
+    }
+    .mc-slot img.mc-item-img,
+    .mc-slot canvas.mc-item-img {
+      width: 36px;
+      height: 36px;
+      image-rendering: pixelated;
+      pointer-events: none;
+      object-fit: contain;
+    }
+    .mc-slot svg.slot-placeholder {
       width: 24px;
       height: 24px;
       opacity: 0.28;
       pointer-events: none;
     }
-    .mc-item-img {
-      width: 34px;
-      height: 34px;
-      image-rendering: pixelated;
-      pointer-events: none;
-      object-fit: contain;
-    }
     .mc-item-fallback {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 0.55rem;
       font-weight: 700;
-      color: #fff;
-      text-shadow: 1px 1px 0 #000;
+      color: #f4f4f4;
+      background: rgba(25, 25, 35, 0.72);
+      border-radius: 4px;
+      padding: 2px 3px;
       text-align: center;
       line-height: 1.05;
-      padding: 2px;
-      word-break: break-word;
+      max-width: 40px;
+      overflow: hidden;
+      text-overflow: ellipsis;
       pointer-events: none;
-    }
-    .mc-slot.enchanted::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      background: linear-gradient(125deg, rgba(168, 85, 247, 0) 20%, rgba(192, 132, 252, 0.36) 50%, rgba(168, 85, 247, 0) 80%);
-      background-size: 200% 200%;
-      animation: glint 2.6s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes glint {
-      0% { background-position: 0% 0%; }
-      100% { background-position: 200% 200%; }
+      text-transform: uppercase;
     }
     .mc-count {
       position: absolute;
-      right: 3px;
-      bottom: 1px;
+      right: 2px;
+      bottom: 0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 2px 2px 0 #3f3f3f;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #1f1f1f;
       pointer-events: none;
       line-height: 1;
-      z-index: 3;
     }
     .mc-durability {
       position: absolute;
       left: 5px;
       right: 5px;
-      bottom: 4px;
-      height: 4px;
-      background: #000;
+      bottom: 3px;
+      height: 3px;
+      background: #000000;
       pointer-events: none;
-      z-index: 3;
     }
     .mc-durability > i {
       display: block;
       height: 100%;
     }
 
-    /* Authentic Minecraft Tooltip */
     .mc-tooltip {
       position: fixed;
       z-index: 9999;
       pointer-events: none;
-      display: none;
-      max-width: min(360px, calc(100vw - 24px));
-      padding: 8px 11px;
+      max-width: min(390px, calc(100vw - 24px));
+      padding: 9px 12px;
       background: var(--mc-tooltip-bg);
       border: 2px solid var(--mc-tooltip-border-outer);
       box-shadow:
         inset 0 0 0 2px var(--mc-tooltip-border-top),
-        0 10px 28px rgba(0, 0, 0, 0.75);
-      border-radius: 3px;
+        0 12px 32px rgba(0, 0, 0, 0.75);
+      border-radius: 4px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 0.82rem;
       line-height: 1.38;
-      color: #ffffff;
-      text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.85);
-      word-wrap: break-word;
+      color: #e6e6e6;
+      display: none;
+      word-break: break-word;
     }
     .mc-tooltip-name {
       font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 4px;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.85);
     }
-    .mc-tooltip-line { white-space: pre-wrap; }
-    .mc-tooltip-spacer { height: 6px; }
-    .mc-tooltip-ench { color: #a8a8a8; }
+    .mc-tooltip-line {
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.75);
+      min-height: 0.65rem;
+    }
+    .mc-tooltip-spacer { height: 7px; }
+    .mc-tooltip-ench { color: #aaaaaa; }
     .mc-tooltip-meta {
-      margin-top: 7px;
+      margin-top: 6px;
       padding-top: 5px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: #777777;
-      font-size: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.7rem;
+      color: #7c8598;
     }
 
-    /* States */
     .state-box {
       text-align: center;
-      padding: 46px 20px;
-      border: 1px dashed #2d3a52;
-      border-radius: 14px;
-      background: rgba(12, 16, 25, 0.65);
+      padding: 56px 20px;
     }
-    .state-box h2 { margin: 0 0 10px; font-size: 1.3rem; }
-    .state-box p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .state-box h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+    .state-box p {
+      margin: 0 auto;
+      max-width: 440px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.94rem;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(245, 185, 66, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .readonly-note {
+      margin: 18px 0 0;
       text-align: center;
-      margin-top: 16px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     @media (max-width: 560px) {
       .wrapper { padding: 18px 10px 22px; }
-      .mc-grid { grid-template-columns: repeat(9, 36px); }
-      .mc-slot { width: 36px; height: 36px; border-width: 2px; }
-      .mc-item-img { width: 25px; height: 25px; }
-      .mc-count { font-size: 10px; }
-      .mc-player-box { min-width: 100px; min-height: 150px; }
-      .mc-player-box img { height: 120px; }
+      .mc-gui { padding: 10px; }
+      .mc-grid { grid-template-columns: repeat(9, 34px); gap: 2px; }
+      .mc-slot { width: 34px; height: 34px; border-width: 2px; }
+      .mc-slot img.mc-item-img,
+      .mc-slot canvas.mc-item-img { width: 26px; height: 26px; }
+      .mc-count { font-size: 0.68rem; }
+      .mc-player-box { width: 108px; height: 142px; }
+      .mc-player-box img,
+      .mc-player-box canvas { max-height: 128px; max-width: 96px; }
+      .mc-offhand-col { height: 142px; }
       .mc-side-note { display: none; }
     }
   </style>
@@ -394,21 +427,22 @@
   </header>
 
   <main class="wrapper" id="app">
-    <div class="state-box" id="loading-state">
+    <div class="state-box">
+      <div class="spinner"></div>
       <h2>Cargando inventario…</h2>
-      <p>Conectando con OdisseyMC para obtener la vista temporal.</p>
+      <p>Verificando enlace temporal en OdisseyMC.</p>
     </div>
   </main>
 
-  <div class="mc-tooltip" id="tooltip" role="tooltip"></div>
+  <div class="mc-tooltip" id="mc-tooltip" role="tooltip"></div>
 
-  <script src="/site-config.js"></script>
+  <script src="/site-config.js?v=1"></script>
   <script>
   (function () {
     'use strict';
 
     var app = document.getElementById('app');
-    var tooltip = document.getElementById('tooltip');
+    var tooltip = document.getElementById('mc-tooltip');
 
     var MC_COLORS = {
       '0': '#000000', '1': '#0000aa', '2': '#00aa00', '3': '#00aaaa',
@@ -418,6 +452,393 @@
     };
 
     var ASSET_BASE = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/';
+    var NEXO_BASE = '/nexo-assets/';
+    var nexoManifestPromise = null;
+    var nexoModelCache = {};
+    var imageCache = {};
+
+    function loadNexoManifest() {
+      if (!nexoManifestPromise) {
+        nexoManifestPromise = fetch(NEXO_BASE + 'manifest.json?v=1')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+      return nexoManifestPromise;
+    }
+
+    function loadNexoModel(relPath) {
+      if (!nexoModelCache[relPath]) {
+        nexoModelCache[relPath] = fetch(NEXO_BASE + relPath)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+      return nexoModelCache[relPath];
+    }
+
+    function loadImage(src, cors) {
+      var key = (cors ? 'c:' : '') + src;
+      if (!imageCache[key]) {
+        imageCache[key] = new Promise(function (resolve, reject) {
+          var img = new Image();
+          if (cors) img.crossOrigin = 'anonymous';
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { reject(new Error('img load failed')); };
+          img.src = src;
+        });
+      }
+      return imageCache[key];
+    }
+
+    function resolveNexoEntry(manifest, item) {
+      if (!manifest || !item) return null;
+      var items = manifest.items || {};
+      var shortMap = manifest.short || {};
+      if (item.itemModel) {
+        var im = String(item.itemModel).toLowerCase();
+        if (items[im]) return items[im];
+      }
+      if (item.nexoId) {
+        var nid = String(item.nexoId).toLowerCase();
+        if (items['nexo:' + nid]) return items['nexo:' + nid];
+        if (shortMap[nid] && items[shortMap[nid]]) return items[shortMap[nid]];
+        var base = nid.split('/').pop();
+        if (shortMap[base] && items[shortMap[base]]) return items[shortMap[base]];
+      }
+      if (item.customModelData != null && manifest.cmd) {
+        var matKey = String(item.material || '').toUpperCase();
+        var list = manifest.cmd[matKey];
+        if (Array.isArray(list)) {
+          var cmd = Number(item.customModelData);
+          var best = null;
+          for (var i = 0; i < list.length; i++) {
+            if (cmd >= list[i][0]) best = list[i][1];
+          }
+          if (best) return best;
+        }
+      }
+      return null;
+    }
+
+    /* =====================================================================
+     *  Mini motor 3D ortográfico (modelos Blockbench GUI + skins de jugador)
+     * ===================================================================== */
+    function rotX(p, deg) {
+      var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
+    }
+    function rotY(p, deg) {
+      var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+    }
+    function rotZ(p, deg) {
+      var a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+      return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
+    }
+    function applyElemRot(p, r) {
+      if (!r || !r.d) return p;
+      var o = r.o || [8, 8, 8];
+      var q = [p[0] - o[0], p[1] - o[1], p[2] - o[2]];
+      var a = r.a;
+      if (a === 'x') q = rotX(q, r.d);
+      else if (a === 'y') q = rotY(q, r.d);
+      else q = rotZ(q, r.d);
+      if (r.s) {
+        var factor = 1 / Math.max(0.01, Math.cos(r.d * Math.PI / 180));
+        if (a === 'x') { q[1] *= factor; q[2] *= factor; }
+        else if (a === 'y') { q[0] *= factor; q[2] *= factor; }
+        else { q[0] *= factor; q[1] *= factor; }
+      }
+      return [q[0] + o[0], q[1] + o[1], q[2] + o[2]];
+    }
+    function boxFaceVerts(f, t, faceName) {
+      var x1 = f[0], y1 = f[1], z1 = f[2];
+      var x2 = t[0], y2 = t[1], z2 = t[2];
+      switch (faceName) {
+        case 'north': return [[x2, y2, z1], [x1, y2, z1], [x1, y1, z1], [x2, y1, z1]];
+        case 'south': return [[x1, y2, z2], [x2, y2, z2], [x2, y1, z2], [x1, y1, z2]];
+        case 'east':  return [[x2, y2, z2], [x2, y2, z1], [x2, y1, z1], [x2, y1, z2]];
+        case 'west':  return [[x1, y2, z1], [x1, y2, z2], [x1, y1, z2], [x1, y1, z1]];
+        case 'up':    return [[x1, y2, z1], [x2, y2, z1], [x2, y2, z2], [x1, y2, z2]];
+        case 'down':  return [[x1, y1, z2], [x2, y1, z2], [x2, y1, z1], [x1, y1, z1]];
+      }
+      return null;
+    }
+    function defaultFaceUv(f, t, faceName) {
+      switch (faceName) {
+        case 'north': return [16 - t[0], 16 - t[1], 16 - f[0], 16 - f[1]];
+        case 'south': return [f[0], 16 - t[1], t[0], 16 - f[1]];
+        case 'east':  return [16 - t[2], 16 - t[1], 16 - f[2], 16 - f[1]];
+        case 'west':  return [f[2], 16 - t[1], t[2], 16 - f[1]];
+        case 'up':    return [f[0], f[2], t[0], t[2]];
+        case 'down':  return [f[0], 16 - t[2], t[0], 16 - f[2]];
+      }
+      return [0, 0, 16, 16];
+    }
+    function drawTexturedTri(ctx, img, p0, p1, p2, u0, v0, u1, v1, u2, v2, shade) {
+      var du1 = u1 - u0, dv1 = v1 - v0;
+      var du2 = u2 - u0, dv2 = v2 - v0;
+      var det = du1 * dv2 - du2 * dv1;
+      if (Math.abs(det) < 1e-6) return;
+
+      var dx1 = p1[0] - p0[0], dy1 = p1[1] - p0[1];
+      var dx2 = p2[0] - p0[0], dy2 = p2[1] - p0[1];
+      var a = (dx1 * dv2 - dx2 * dv1) / det;
+      var b = (dy1 * dv2 - dy2 * dv1) / det;
+      var c = (du1 * dx2 - du2 * dx1) / det;
+      var d = (du1 * dy2 - du2 * dy1) / det;
+      var e = p0[0] - a * u0 - c * v0;
+      var f = p0[1] - b * u0 - d * v0;
+
+      // Ligera expansión hacia el centroide para evitar micro-grietas entre triángulos
+      var cx = (p0[0] + p1[0] + p2[0]) / 3;
+      var cy = (p0[1] + p1[1] + p2[1]) / 3;
+      function exp(p) {
+        var vx = p[0] - cx, vy = p[1] - cy;
+        var l = Math.hypot(vx, vy) || 1;
+        return [p[0] + (vx / l) * 0.45, p[1] + (vy / l) * 0.45];
+      }
+      var q0 = exp(p0), q1 = exp(p1), q2 = exp(p2);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(q0[0], q0[1]);
+      ctx.lineTo(q1[0], q1[1]);
+      ctx.lineTo(q2[0], q2[1]);
+      ctx.closePath();
+      ctx.clip();
+      ctx.imageSmoothingEnabled = false;
+      if (shade != null && shade < 0.99 && 'filter' in ctx) {
+        ctx.filter = 'brightness(' + Math.round(shade * 100) + '%)';
+      }
+      ctx.transform(a, b, c, d, e, f);
+      ctx.drawImage(img, 0, 0);
+      ctx.restore();
+    }
+
+    function shadeForFace(normal, guiLight) {
+      var nx = normal[0], ny = normal[1], nz = normal[2];
+      if (guiLight === 'front') {
+        var f = 0.8 + 0.14 * ny + 0.12 * nz + 0.04 * nx;
+        return Math.max(0.55, Math.min(1.0, f));
+      }
+      var s = 0.72 + 0.28 * ny + 0.12 * nz - 0.08 * nx;
+      return Math.max(0.45, Math.min(1.0, s));
+    }
+
+    function crossNormal(v0, v1, v2) {
+      // Face vertices are wound clockwise when viewed from outside (+Z viewer),
+      // so (v2 - v0) x (v1 - v0) produces the outward-pointing normal.
+      var ax = v2[0] - v0[0], ay = v2[1] - v0[1], az = v2[2] - v0[2];
+      var bx = v1[0] - v0[0], by = v1[1] - v0[1], bz = v1[2] - v0[2];
+      var nx = ay * bz - az * by;
+      var ny = az * bx - ax * bz;
+      var nz = ax * by - ay * bx;
+      var len = Math.hypot(nx, ny, nz) || 1;
+      return [nx / len, ny / len, nz / len];
+    }
+
+    function renderNexoModelToCanvas(canvas, model, texImages) {
+      var W = canvas.width, H = canvas.height;
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, W, H);
+      ctx.imageSmoothingEnabled = false;
+
+      var gui = model.gui || {};
+      var rot = gui.rotation || [30, 225, 0];
+      var trans = gui.translation || [0, 0, 0];
+      var scale = gui.scale || [0.625, 0.625, 0.625];
+      var animSet = {};
+      if (Array.isArray(model.anim)) {
+        model.anim.forEach(function (k) { animSet[k] = true; });
+      }
+
+      function transformPoint(p) {
+        var q = [(p[0] - 8), (p[1] - 8), (p[2] - 8)];
+        q = rotZ(q, rot[2] || 0);
+        q = rotY(q, rot[1] || 0);
+        q = rotX(q, rot[0] || 0);
+        q = [q[0] * scale[0] + trans[0], q[1] * scale[1] + trans[1], q[2] * scale[2] + trans[2]];
+        return q;
+      }
+
+      var quads = [];
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+      (model.el || []).forEach(function (el) {
+        Object.keys(el.faces || {}).forEach(function (fn) {
+          var fd = el.faces[fn];
+          var img = texImages[fd.tex];
+          if (!img) return;
+          var rawVerts = boxFaceVerts(el.from, el.to, fn);
+          if (!rawVerts) return;
+          var verts = rawVerts.map(function (v) {
+            return transformPoint(applyElemRot(v, el.rot));
+          });
+          var n = crossNormal(verts[0], verts[1], verts[2]);
+          // Back-face cull in orthographic view looking toward -Z (viewer at +Z)
+          if (n[2] < -0.02) return;
+
+          verts.forEach(function (v) {
+            if (v[0] < minX) minX = v[0];
+            if (v[0] > maxX) maxX = v[0];
+            if (v[1] < minY) minY = v[1];
+            if (v[1] > maxY) maxY = v[1];
+          });
+
+          var zAvg = (verts[0][2] + verts[1][2] + verts[2][2] + verts[3][2]) / 4;
+          var uv = fd.uv || defaultFaceUv(el.from, el.to, fn);
+          var imgW = img.width, imgH = img.height;
+          var frameH = (animSet[fd.tex] && imgH > imgW) ? imgW : imgH;
+          var su = imgW / 16, sv = frameH / 16;
+          var uvCorners = [
+            [uv[0] * su, uv[1] * sv],
+            [uv[2] * su, uv[1] * sv],
+            [uv[2] * su, uv[3] * sv],
+            [uv[0] * su, uv[3] * sv]
+          ];
+          var uvRot = ((fd.rot || 0) % 360 + 360) % 360;
+          var shift = Math.round(uvRot / 90) % 4;
+          if (shift > 0) {
+            var rotated = [];
+            for (var k = 0; k < 4; k++) rotated.push(uvCorners[(k + 4 - shift) % 4]);
+            uvCorners = rotated;
+          }
+
+          quads.push({
+            verts: verts,
+            uv: uvCorners,
+            img: img,
+            z: zAvg,
+            shade: shadeForFace(n, model.light || 'side')
+          });
+        });
+      });
+
+      if (!quads.length) return false;
+      quads.sort(function (a, b) { return a.z - b.z; });
+
+      // Ajuste para llenar el slot preservando proporción (incluye margen para armas grandes)
+      var spanX = Math.max(16, maxX - minX);
+      var spanY = Math.max(16, maxY - minY);
+      var fitScale = Math.min((W - 6) / spanX, (H - 6) / spanY);
+      var cx = (minX + maxX) / 2;
+      var cy = (minY + maxY) / 2;
+
+      function project(v) {
+        return [W / 2 + (v[0] - cx) * fitScale, H / 2 - (v[1] - cy) * fitScale];
+      }
+
+      quads.forEach(function (q) {
+        var p = q.verts.map(project);
+        drawTexturedTri(ctx, q.img, p[0], p[1], p[2], q.uv[0][0], q.uv[0][1], q.uv[1][0], q.uv[1][1], q.uv[2][0], q.uv[2][1], q.shade);
+        drawTexturedTri(ctx, q.img, p[0], p[2], p[3], q.uv[0][0], q.uv[0][1], q.uv[2][0], q.uv[2][1], q.uv[3][0], q.uv[3][1], q.shade);
+      });
+      return true;
+    }
+
+    /* =====================================================================
+     *  Renderizador de skin de jugador (cara 8x8 + cuerpo 3D desde skinUrl)
+     * ===================================================================== */
+    function renderSkinAvatarCanvas(skinImg) {
+      var c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      var ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(skinImg, 8, 8, 8, 8, 0, 0, 64, 64);
+      ctx.drawImage(skinImg, 40, 8, 8, 8, 0, 0, 64, 64);
+      c.className = 'player-avatar';
+      return c;
+    }
+
+    function renderSkinBodyCanvas(skinImg, isSlim) {
+      var c = document.createElement('canvas');
+      c.width = 140; c.height = 184;
+      var ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.imageSmoothingEnabled = false;
+
+      var legacy = skinImg.height === 32;
+      var aw = isSlim ? 3 : 4;
+
+      function cubeFaces(tx, ty, w, h, d, flipX) {
+        function uv(x, y, rw, rh) {
+          return flipX ? [x + rw, y, x, y + rh] : [x, y, x + rw, y + rh];
+        }
+        return {
+          up:    uv(tx + d, ty, w, d),
+          down:  uv(tx + d + w, ty, w, d),
+          west:  uv(tx, ty + d, d, h),
+          south: uv(tx + d, ty + d, w, h),
+          east:  uv(tx + d + w, ty + d, d, h),
+          north: uv(tx + d + w + d, ty + d, w, h)
+        };
+      }
+
+      var boxes = [
+        // Piernas
+        { from: [-4, 0, -2], to: [0, 12, 2],  uv: cubeFaces(0, 16, 4, 12, 4, false) },
+        { from: [0, 0, -2],  to: [4, 12, 2],  uv: legacy ? cubeFaces(0, 16, 4, 12, 4, true) : cubeFaces(16, 48, 4, 12, 4, false) },
+        // Torso
+        { from: [-4, 12, -2], to: [4, 24, 2], uv: cubeFaces(16, 16, 8, 12, 4, false) },
+        // Brazos
+        { from: [-4 - aw, 12, -2], to: [-4, 24, 2], uv: cubeFaces(40, 16, aw, 12, 4, false) },
+        { from: [4, 12, -2],       to: [4 + aw, 24, 2], uv: legacy ? cubeFaces(40, 16, aw, 12, 4, true) : cubeFaces(32, 48, aw, 12, 4, false) },
+        // Cabeza
+        { from: [-4, 24, -4], to: [4, 32, 4], uv: cubeFaces(0, 0, 8, 8, 8, false) }
+      ];
+
+      if (!legacy) {
+        boxes.push(
+          { from: [-4.25, -0.25, -2.25], to: [0.25, 12.25, 2.25], uv: cubeFaces(0, 32, 4, 12, 4, false) },
+          { from: [-0.25, -0.25, -2.25], to: [4.25, 12.25, 2.25], uv: cubeFaces(0, 48, 4, 12, 4, false) },
+          { from: [-4.25, 11.75, -2.25], to: [4.25, 24.25, 2.25], uv: cubeFaces(16, 32, 8, 12, 4, false) },
+          { from: [-4.25 - aw, 11.75, -2.25], to: [-3.75, 24.25, 2.25], uv: cubeFaces(40, 32, aw, 12, 4, false) },
+          { from: [3.75, 11.75, -2.25],       to: [4.25 + aw, 24.25, 2.25], uv: cubeFaces(48, 48, aw, 12, 4, false) }
+        );
+      }
+      // Sombrero / capa exterior de cabeza
+      boxes.push({ from: [-4.5, 23.5, -4.5], to: [4.5, 32.5, 4.5], uv: cubeFaces(32, 0, 8, 8, 8, false) });
+
+      var quads = [];
+      function xf(p) {
+        var q = [p[0], p[1] - 16, p[2]];
+        q = rotY(q, -24);
+        q = rotX(q, 11);
+        return q;
+      }
+
+      boxes.forEach(function (box, bi) {
+        var isOverlay = bi >= 6;
+        // Para skins, la cara frontal de la cabeza está al frente (+Z) y el brazo izquierdo se ve a la derecha (+X)
+        ['north', 'south', 'east', 'west', 'up', 'down'].forEach(function (fn) {
+          var rv = boxFaceVerts(box.from, box.to, fn);
+          var vs = rv.map(xf);
+          var n = crossNormal(vs[0], vs[1], vs[2]);
+          if (n[2] <= 0.0) return;
+          var uv = box.uv[fn];
+          var zAvg = (vs[0][2] + vs[1][2] + vs[2][2] + vs[3][2]) / 4 + (isOverlay ? 0.06 : 0);
+          var shade = fn === 'up' ? 1.0 : (fn === 'south' ? 0.96 : (fn === 'east' || fn === 'west' ? 0.80 : 0.68));
+          quads.push({
+            vs: vs,
+            uv: [[uv[0], uv[1]], [uv[2], uv[1]], [uv[2], uv[3]], [uv[0], uv[3]]],
+            z: zAvg,
+            shade: shade
+          });
+        });
+      });
+
+      quads.sort(function (a, b) { return a.z - b.z; });
+      var scale = 4.65;
+      function proj(v) { return [c.width / 2 + v[0] * scale, c.height / 2 + 2 - v[1] * scale]; }
+
+      quads.forEach(function (q) {
+        var p = q.vs.map(proj);
+        drawTexturedTri(ctx, skinImg, p[0], p[1], p[2], q.uv[0][0], q.uv[0][1], q.uv[1][0], q.uv[1][1], q.uv[2][0], q.uv[2][1], q.shade);
+        drawTexturedTri(ctx, skinImg, p[0], p[2], p[3], q.uv[0][0], q.uv[0][1], q.uv[2][0], q.uv[2][1], q.uv[3][0], q.uv[3][1], q.shade);
+      });
+
+      return c;
+    }
 
     function escapeHtml(str) {
       return String(str == null ? '' : str)
@@ -523,21 +944,7 @@
       return '<svg class="mc-item-img" viewBox="0 0 32 32"><path d="M5 27L20 12" stroke="#6b4a2b" stroke-width="4" stroke-linecap="square"/><polygon points="27,5 15,9 23,17" fill="' + tip + '" stroke="#1e1e1e" stroke-width="1.5"/></svg>';
     }
 
-    function itemInnerHtml(item) {
-      if (!item) return '';
-      var mat = String(item.material || '').toLowerCase();
-      var isSpear = mat.indexOf('_spear') >= 0;
-      var imgHtml;
-      if (isSpear) {
-        imgHtml = spearSvg(mat);
-      } else {
-        var shortLabel = mat.replace(/_/g, ' ').split(' ').slice(0, 2).map(function (w) { return w.slice(0, 3).toUpperCase(); }).join(' ');
-        imgHtml =
-          '<img class="mc-item-img" src="' + ASSET_BASE + 'item/' + escapeHtml(mat) + '.png" ' +
-          'alt="' + escapeHtml(item.name || mat) + '" ' +
-          'data-fallback-block="' + ASSET_BASE + 'block/' + escapeHtml(mat) + '.png" ' +
-          'data-fallback-label="' + escapeHtml(shortLabel) + '">';
-      }
+    function itemOverlayHtml(item) {
       var countHtml = (item.amount && item.amount > 1)
         ? '<span class="mc-count">' + Number(item.amount) + '</span>'
         : '';
@@ -547,7 +954,86 @@
         var col = pct > 55 ? '#55ff55' : (pct > 25 ? '#ffff55' : '#ff5555');
         durHtml = '<span class="mc-durability"><i style="width:' + pct.toFixed(1) + '%;background:' + col + '"></i></span>';
       }
-      return imgHtml + countHtml + durHtml;
+      return countHtml + durHtml;
+    }
+
+    function itemVanillaVisualHtml(item) {
+      var mat = String(item.material || '').toLowerCase();
+      if (mat.indexOf('_spear') >= 0) {
+        return spearSvg(mat);
+      }
+      var shortLabel = mat.replace(/_/g, ' ').split(' ').slice(0, 2).map(function (w) { return w.slice(0, 3).toUpperCase(); }).join(' ');
+      return (
+        '<img class="mc-item-img" src="' + ASSET_BASE + 'item/' + escapeHtml(mat) + '.png" ' +
+        'alt="' + escapeHtml(item.name || mat) + '" ' +
+        'data-fallback-block="' + ASSET_BASE + 'block/' + escapeHtml(mat) + '.png" ' +
+        'data-fallback-label="' + escapeHtml(shortLabel) + '">'
+      );
+    }
+
+    function attachVanillaFallback(div) {
+      var img = div.querySelector('img.mc-item-img');
+      if (!img) return;
+      img.addEventListener('error', function onErr() {
+        var fbBlock = img.getAttribute('data-fallback-block');
+        if (fbBlock && img.src !== fbBlock) {
+          img.src = fbBlock;
+          img.removeAttribute('data-fallback-block');
+          return;
+        }
+        img.removeEventListener('error', onErr);
+        var span = document.createElement('span');
+        span.className = 'mc-item-fallback';
+        span.textContent = img.getAttribute('data-fallback-label') || '?';
+        img.replaceWith(span);
+      });
+    }
+
+    function applyNexoVisual(div, item, manifest) {
+      var entry = resolveNexoEntry(manifest, item);
+      if (!entry) return;
+      if (entry.t) {
+        var src = NEXO_BASE + entry.t;
+        loadImage(src, false).then(function (imgEl) {
+          var visual = div.querySelector('.mc-item-img, .mc-item-fallback');
+          if (!visual) return;
+          if (entry.anim && imgEl.height > imgEl.width) {
+            var c = document.createElement('canvas');
+            c.width = 64; c.height = 64;
+            c.className = 'mc-item-img';
+            var ctx = c.getContext('2d');
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(imgEl, 0, 0, imgEl.width, imgEl.width, 0, 0, 64, 64);
+            visual.replaceWith(c);
+          } else {
+            var nImg = document.createElement('img');
+            nImg.className = 'mc-item-img';
+            nImg.src = src;
+            nImg.alt = item.name || item.nexoId || '';
+            visual.replaceWith(nImg);
+          }
+        }).catch(function () {});
+      } else if (entry.m) {
+        loadNexoModel(entry.m).then(function (model) {
+          if (!model || !model.tex) return;
+          var keys = Object.keys(model.tex);
+          if (!keys.length) return;
+          var texImages = {};
+          return Promise.all(keys.map(function (k) {
+            return loadImage(NEXO_BASE + model.tex[k], false).then(function (im) {
+              texImages[k] = im;
+            }).catch(function () {});
+          })).then(function () {
+            var c = document.createElement('canvas');
+            c.width = 72; c.height = 72;
+            c.className = 'mc-item-img';
+            if (renderNexoModelToCanvas(c, model, texImages)) {
+              var visual = div.querySelector('.mc-item-img, .mc-item-fallback');
+              if (visual) visual.replaceWith(c);
+            }
+          });
+        }).catch(function () {});
+      }
     }
 
     function buildTooltipHtml(item) {
@@ -573,7 +1059,9 @@
         });
       }
       var metaParts = [];
-      if (item.itemId) metaParts.push(item.itemId);
+      if (item.nexoId) metaParts.push('nexo:' + item.nexoId);
+      else if (item.itemModel) metaParts.push(item.itemModel);
+      else if (item.itemId) metaParts.push(item.itemId);
       if (item.maxDurability > 0) metaParts.push('Durabilidad: ' + item.durability + '/' + item.maxDurability);
       if (item.amount > 1) metaParts.push('Cantidad: ' + item.amount);
       if (metaParts.length) {
@@ -599,7 +1087,7 @@
       tooltip.style.top = top + 'px';
     }
 
-    function createSlot(item, placeholderKind) {
+    function createSlot(item, placeholderKind, manifest) {
       var div = document.createElement('div');
       div.className = 'mc-slot';
       if (item) {
@@ -607,22 +1095,10 @@
         if (Array.isArray(item.enchantments) && item.enchantments.length) {
           div.classList.add('enchanted');
         }
-        div.innerHTML = itemInnerHtml(item);
-        var img = div.querySelector('img.mc-item-img');
-        if (img) {
-          img.addEventListener('error', function onErr() {
-            var fbBlock = img.getAttribute('data-fallback-block');
-            if (fbBlock && img.src !== fbBlock) {
-              img.src = fbBlock;
-              img.removeAttribute('data-fallback-block');
-              return;
-            }
-            img.removeEventListener('error', onErr);
-            var span = document.createElement('span');
-            span.className = 'mc-item-fallback';
-            span.textContent = img.getAttribute('data-fallback-label') || '?';
-            img.replaceWith(span);
-          });
+        div.innerHTML = itemVanillaVisualHtml(item) + itemOverlayHtml(item);
+        attachVanillaFallback(div);
+        if (manifest) {
+          applyNexoVisual(div, item, manifest);
         }
         div.addEventListener('mouseenter', function (ev) {
           tooltip.innerHTML = buildTooltipHtml(item);
@@ -652,36 +1128,45 @@
       return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     }
 
-    function renderInventory(row) {
+    function renderInventory(row, manifest) {
       var name = row.player_name || 'Jugador';
-      var uuid = row.player_uuid || '';
       var inv = row.inventory_json || {};
       var armor = Array.isArray(inv.armor) ? inv.armor : [null, null, null, null];
       var main = Array.isArray(inv.main) ? inv.main : [];
       var hotbar = Array.isArray(inv.hotbar) ? inv.hotbar : [];
       var offhand = inv.offhand || null;
+      var skinUrl = inv.skinUrl ? String(inv.skinUrl).replace(/^http:\/\//i, 'https://') : '';
+      var isSlim = String(inv.skinModel || '').toLowerCase() === 'slim';
       var expiresAt = new Date(row.expires_at).getTime();
 
       document.title = 'Inventario de ' + name + ' | OdisseyMC';
 
-      var avatarUrl = uuid
-        ? 'https://mc-heads.net/avatar/' + encodeURIComponent(uuid) + '/64'
-        : 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/64';
-      var bodyUrl = uuid
-        ? 'https://mc-heads.net/body/' + encodeURIComponent(uuid) + '/160'
-        : 'https://mc-heads.net/body/' + encodeURIComponent(name) + '/160';
+      // Fallback inmediato por NOMBRE (no por UUID offline, que devolvía Steve)
+      var avatarFallbackUrl = 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/64';
+      var bodyFallbackUrl = 'https://mc-heads.net/body/' + encodeURIComponent(name) + '/180';
 
       app.innerHTML = '';
 
       var header = document.createElement('div');
       header.className = 'inv-header';
-      header.innerHTML =
-        '<img class="player-avatar" src="' + avatarUrl + '" alt="' + escapeHtml(name) + '">' +
-        '<div class="inv-header-meta">' +
-          '<h1 class="inv-title">Inventario de <span class="gold">' + escapeHtml(name) + '</span></h1>' +
-          '<p class="inv-sub"><span>Vista temporal de solo lectura</span><span>•</span><span>Pasa el mouse sobre cualquier objeto para ver su lore</span></p>' +
-        '</div>' +
-        '<div class="badge" id="expiry-badge">⏱ Expira en ' + formatRemaining(expiresAt - Date.now()) + '</div>';
+      var avatarSlot = document.createElement('img');
+      avatarSlot.className = 'player-avatar';
+      avatarSlot.src = avatarFallbackUrl;
+      avatarSlot.alt = name;
+      header.appendChild(avatarSlot);
+
+      var metaDiv = document.createElement('div');
+      metaDiv.className = 'inv-header-meta';
+      metaDiv.innerHTML =
+        '<h1 class="inv-title">Inventario de <span class="gold">' + escapeHtml(name) + '</span></h1>' +
+        '<p class="inv-sub"><span>Vista temporal de solo lectura</span><span>•</span><span>Pasa el mouse sobre cualquier objeto para ver su lore</span></p>';
+      header.appendChild(metaDiv);
+
+      var badgeEl = document.createElement('div');
+      badgeEl.className = 'badge';
+      badgeEl.id = 'expiry-badge';
+      badgeEl.textContent = '⏱ Expira en ' + formatRemaining(expiresAt - Date.now());
+      header.appendChild(badgeEl);
       app.appendChild(header);
 
       var outer = document.createElement('div');
@@ -697,18 +1182,34 @@
       armorCol.className = 'mc-armor-col';
       var armorKinds = ['helmet', 'chestplate', 'leggings', 'boots'];
       for (var a = 0; a < 4; a++) {
-        armorCol.appendChild(createSlot(armor[a] || null, armorKinds[a]));
+        armorCol.appendChild(createSlot(armor[a] || null, armorKinds[a], manifest));
       }
       topRow.appendChild(armorCol);
 
       var playerBox = document.createElement('div');
       playerBox.className = 'mc-player-box';
-      playerBox.innerHTML = '<img src="' + bodyUrl + '" alt="' + escapeHtml(name) + '">';
+      var bodyImg = document.createElement('img');
+      bodyImg.src = bodyFallbackUrl;
+      bodyImg.alt = name;
+      playerBox.appendChild(bodyImg);
       topRow.appendChild(playerBox);
+
+      // Si el snapshot incluye la textura exacta del perfil (funciona con SkinsRestorer y no-premium)
+      if (skinUrl) {
+        loadImage(skinUrl, true).then(function (skinImg) {
+          var faceCanvas = renderSkinAvatarCanvas(skinImg);
+          avatarSlot.replaceWith(faceCanvas);
+          var fullCanvas = renderSkinBodyCanvas(skinImg, isSlim);
+          playerBox.innerHTML = '';
+          playerBox.appendChild(fullCanvas);
+        }).catch(function () {
+          // Mantiene el fallback de mc-heads.net por nombre de usuario
+        });
+      }
 
       var offhandCol = document.createElement('div');
       offhandCol.className = 'mc-offhand-col';
-      offhandCol.appendChild(createSlot(offhand, 'offhand'));
+      offhandCol.appendChild(createSlot(offhand, 'offhand', manifest));
       topRow.appendChild(offhandCol);
 
       var sideNote = document.createElement('div');
@@ -726,14 +1227,14 @@
       var mainGrid = document.createElement('div');
       mainGrid.className = 'mc-grid';
       for (var m = 0; m < 27; m++) {
-        mainGrid.appendChild(createSlot(main[m] || null, null));
+        mainGrid.appendChild(createSlot(main[m] || null, null, manifest));
       }
       gui.appendChild(mainGrid);
 
       var hotbarGrid = document.createElement('div');
       hotbarGrid.className = 'mc-grid hotbar';
       for (var h = 0; h < 9; h++) {
-        hotbarGrid.appendChild(createSlot(hotbar[h] || null, null));
+        hotbarGrid.appendChild(createSlot(hotbar[h] || null, null, manifest));
       }
       gui.appendChild(hotbarGrid);
 
@@ -782,18 +1283,22 @@
       return;
     }
 
-    fetch(url + '/rest/v1/player_inventories?id=eq.' + encodeURIComponent(id) + '&select=id,player_name,player_uuid,inventory_json,created_at,expires_at&limit=1', {
-      headers: {
-        apikey: key,
-        Authorization: 'Bearer ' + key,
-        Accept: 'application/json'
-      }
-    })
-      .then(function (r) {
+    Promise.all([
+      fetch(url + '/rest/v1/player_inventories?id=eq.' + encodeURIComponent(id) + '&select=id,player_name,player_uuid,inventory_json,created_at,expires_at&limit=1', {
+        headers: {
+          apikey: key,
+          Authorization: 'Bearer ' + key,
+          Accept: 'application/json'
+        }
+      }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      })
-      .then(function (rows) {
+      }),
+      loadNexoManifest()
+    ])
+      .then(function (results) {
+        var rows = results[0];
+        var manifest = results[1];
         if (!Array.isArray(rows) || !rows.length) {
           showError('Inventario no encontrado o expirado', 'Los enlaces generados con [inv] duran 10 minutos y luego se eliminan automáticamente.');
           return;
@@ -803,7 +1308,7 @@
           showError('Este inventario ha expirado', 'Los enlaces generados con [inv] duran únicamente 10 minutos.');
           return;
         }
-        renderInventory(row);
+        renderInventory(row, manifest);
       })
       .catch(function () {
         showError('No se pudo cargar el inventario', 'Inténtalo de nuevo en unos segundos o verifica que el enlace siga vigente.');
