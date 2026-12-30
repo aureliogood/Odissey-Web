@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario | OdisseyMC</title>
+  <meta name="description" content="Visor temporal de inventarios de OdisseyMC.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/img/odissey-icon-48.png?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg-card: #121722;
+      --gold: #f5b942;
+      --gold-dim: #b58425;
+      --text: #eef2f8;
+      --muted: #8f9bb0;
+      --mc-panel: #c6c6c6;
+      --mc-border-light: #ffffff;
+      --mc-border-dark: #555555;
+      --mc-slot: #8b8b8b;
+      --mc-slot-top: #373737;
+      --mc-slot-bottom: #ffffff;
+      --mc-tooltip-bg: rgba(16, 0, 16, 0.94);
+      --mc-tooltip-border-outer: #100010;
+      --mc-tooltip-border-top: #5000ff;
+      --mc-tooltip-border-bottom: #28007f;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; }
+    body {
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(245, 185, 66, 0.14), transparent 70%),
+        radial-gradient(700px 500px at 90% 90%, rgba(88, 101, 242, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 64px;
+    }
+
+    .topbar {
+      width: min(760px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand span b { color: var(--gold); }
+    .back-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid #263042;
+      border-radius: 10px;
+      background: rgba(18, 23, 34, 0.8);
+      transition: border-color .15s, color .15s;
+    }
+    .back-link:hover { color: var(--text); border-color: var(--gold-dim); }
+
+    .wrapper {
+      width: min(760px, 100%);
+      background: linear-gradient(180deg, rgba(20, 26, 38, 0.94), rgba(13, 17, 26, 0.96));
+      border: 1px solid #273247;
+      border-radius: 20px;
+      padding: 26px 24px 30px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .inv-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #232d40;
+    }
+    .player-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      image-rendering: pixelated;
+      border: 2px solid var(--gold-dim);
+      background: #1b2230;
+      flex-shrink: 0;
+    }
+    .inv-header-meta { flex: 1; min-width: 180px; }
+    .inv-title {
+      margin: 0 0 4px;
+      font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .inv-title .gold { color: var(--gold); }
+    .inv-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--gold);
+    }
+    .badge.expired {
+      background: rgba(231, 76, 60, 0.14);
+      border-color: rgba(231, 76, 60, 0.4);
+      color: #ff8a7d;
+    }
+
+    /* Authentic Minecraft Inventory Frame */
+    .mc-gui-outer {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .mc-gui {
+      background: var(--mc-panel);
+      border-top: 4px solid var(--mc-border-light);
+      border-left: 4px solid var(--mc-border-light);
+      border-right: 4px solid var(--mc-border-dark);
+      border-bottom: 4px solid var(--mc-border-dark);
+      border-radius: 4px;
+      padding: 14px;
+      box-shadow: 0 0 0 3px #1b1b1b, 0 18px 40px rgba(0, 0, 0, 0.55);
+      user-select: none;
+      width: fit-content;
+    }
+    .mc-gui-label {
+      color: #3f3f3f;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 8px 2px;
+      letter-spacing: 0.02em;
+    }
+
+    .mc-top-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .mc-armor-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mc-player-box {
+      flex: 1;
+      min-width: 150px;
+      background: #000;
+      border-top: 3px solid var(--mc-slot-top);
+      border-left: 3px solid var(--mc-slot-top);
+      border-right: 3px solid var(--mc-slot-bottom);
+      border-bottom: 3px solid var(--mc-slot-bottom);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 196px;
+    }
+    .mc-player-box img {
+      height: 162px;
+      width: auto;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+    }
+    .mc-offhand-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 2px;
+    }
+    .mc-side-note {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      color: #555;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-align: center;
+      padding: 0 8px;
+      max-width: 180px;
+    }
+
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 48px);
+      gap: 2px;
+    }
+    .mc-grid.hotbar {
+      margin-top: 10px;
+    }
+
+    .mc-slot {
+      width: 48px;
+      height: 48px;
+      background: var(--mc-slot);
+      border-top: 3px solid var(--mc-slot-top);
+      border-left: 3px solid var(--mc-slot-top);
+      border-right: 3px solid var(--mc-slot-bottom);
+      border-bottom: 3px solid var(--mc-slot-bottom);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+    .mc-slot.has-item { cursor: pointer; }
+    .mc-slot.has-item:hover {
+      background: #a6a6a6;
+      outline: 2px solid #ffffff;
+      outline-offset: -3px;
+      z-index: 2;
+    }
+    .mc-slot .slot-placeholder {
+      width: 24px;
+      height: 24px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .mc-item-img {
+      width: 34px;
+      height: 34px;
+      image-rendering: pixelated;
+      pointer-events: none;
+      object-fit: contain;
+    }
+    .mc-item-fallback {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+      text-align: center;
+      line-height: 1.05;
+      padding: 2px;
+      word-break: break-word;
+      pointer-events: none;
+    }
+    .mc-slot.enchanted::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      background: linear-gradient(125deg, rgba(168, 85, 247, 0) 20%, rgba(192, 132, 252, 0.36) 50%, rgba(168, 85, 247, 0) 80%);
+      background-size: 200% 200%;
+      animation: glint 2.6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes glint {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 200%; }
+    }
+    .mc-count {
+      position: absolute;
+      right: 3px;
+      bottom: 1px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 2px 2px 0 #3f3f3f;
+      pointer-events: none;
+      line-height: 1;
+      z-index: 3;
+    }
+    .mc-durability {
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      bottom: 4px;
+      height: 4px;
+      background: #000;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .mc-durability > i {
+      display: block;
+      height: 100%;
+    }
+
+    /* Authentic Minecraft Tooltip */
+    .mc-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      display: none;
+      max-width: min(360px, calc(100vw - 24px));
+      padding: 8px 11px;
+      background: var(--mc-tooltip-bg);
+      border: 2px solid var(--mc-tooltip-border-outer);
+      box-shadow:
+        inset 0 0 0 2px var(--mc-tooltip-border-top),
+        0 10px 28px rgba(0, 0, 0, 0.75);
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.38;
+      color: #ffffff;
+      text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.85);
+      word-wrap: break-word;
+    }
+    .mc-tooltip-name {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .mc-tooltip-line { white-space: pre-wrap; }
+    .mc-tooltip-spacer { height: 6px; }
+    .mc-tooltip-ench { color: #a8a8a8; }
+    .mc-tooltip-meta {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #777777;
+      font-size: 11px;
+    }
+
+    /* States */
+    .state-box {
+      text-align: center;
+      padding: 46px 20px;
+      border: 1px dashed #2d3a52;
+      border-radius: 14px;
+      background: rgba(12, 16, 25, 0.65);
+    }
+    .state-box h2 { margin: 0 0 10px; font-size: 1.3rem; }
+    .state-box p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .readonly-note {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .wrapper { padding: 18px 10px 22px; }
+      .mc-grid { grid-template-columns: repeat(9, 36px); }
+      .mc-slot { width: 36px; height: 36px; border-width: 2px; }
+      .mc-item-img { width: 25px; height: 25px; }
+      .mc-count { font-size: 10px; }
+      .mc-player-box { min-width: 100px; min-height: 150px; }
+      .mc-player-box img { height: 120px; }
+      .mc-side-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/odissey-icon-48.png?v=1" alt="OdisseyMC">
+      <span><b>ODISSEY</b>MC</span>
+    </a>
+    <a class="back-link" href="/">← Volver al inicio</a>
+  </header>
+
+  <main class="wrapper" id="app">
+    <div class="state-box" id="loading-state">
+      <h2>Cargando inventario…</h2>
+      <p>Conectando con OdisseyMC para obtener la vista temporal.</p>
+    </div>
+  </main>
+
+  <div class="mc-tooltip" id="tooltip" role="tooltip"></div>
+
+  <script src="/site-config.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    var app = document.getElementById('app');
+    var tooltip = document.getElementById('tooltip');
+
+    var MC_COLORS = {
+      '0': '#000000', '1': '#0000aa', '2': '#00aa00', '3': '#00aaaa',
+      '4': '#aa0000', '5': '#aa00aa', '6': '#ffaa00', '7': '#aaaaaa',
+      '8': '#555555', '9': '#5555ff', 'a': '#55ff55', 'b': '#55ffff',
+      'c': '#ff5555', 'd': '#ff55ff', 'e': '#ffff55', 'f': '#ffffff'
+    };
+
+    var ASSET_BASE = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/';
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderMcText(raw, defaultColor) {
+      if (raw == null || raw === '') return '';
+      var s = String(raw)
+        .replace(/[&§]x[&§]([0-9a-f])[&§]([0-9a-f])[&§]([0-9a-f])[&§]([0-9a-f])[&§]([0-9a-f])[&§]([0-9a-f])/gi, function (_, a, b, c, d, e, f) {
+          return '\u0001#' + a + b + c + d + e + f + '\u0002';
+        })
+        .replace(/&#([0-9a-f]{6})/gi, function (_, hex) {
+          return '\u0001#' + hex + '\u0002';
+        });
+
+      var color = defaultColor || '#ffffff';
+      var bold = false, italic = false, under = false, strike = false;
+      var out = '';
+
+      function flushSpan(text) {
+        if (!text) return;
+        var styles = ['color:' + color];
+        if (bold) styles.push('font-weight:700');
+        if (italic) styles.push('font-style:italic');
+        var dec = [];
+        if (under) dec.push('underline');
+        if (strike) dec.push('line-through');
+        if (dec.length) styles.push('text-decoration:' + dec.join(' '));
+        out += '<span style="' + styles.join(';') + '">' + escapeHtml(text) + '</span>';
+      }
+
+      var buf = '';
+      for (var i = 0; i < s.length; i++) {
+        var ch = s[i];
+        if (ch === '\u0001' && s[i + 8] === '\u0002') {
+          flushSpan(buf); buf = '';
+          color = s.slice(i + 1, i + 8);
+          bold = italic = under = strike = false;
+          i += 8;
+          continue;
+        }
+        if ((ch === '&' || ch === '§') && i + 1 < s.length) {
+          var code = s[i + 1].toLowerCase();
+          if (MC_COLORS[code]) {
+            flushSpan(buf); buf = '';
+            color = MC_COLORS[code];
+            bold = italic = under = strike = false;
+            i++; continue;
+          }
+          if (code === 'l') { flushSpan(buf); buf = ''; bold = true; i++; continue; }
+          if (code === 'o') { flushSpan(buf); buf = ''; italic = true; i++; continue; }
+          if (code === 'n') { flushSpan(buf); buf = ''; under = true; i++; continue; }
+          if (code === 'm') { flushSpan(buf); buf = ''; strike = true; i++; continue; }
+          if (code === 'r') {
+            flushSpan(buf); buf = '';
+            color = defaultColor || '#ffffff';
+            bold = italic = under = strike = false;
+            i++; continue;
+          }
+          if (code === 'k') { i++; continue; }
+        }
+        buf += ch;
+      }
+      flushSpan(buf);
+      return out;
+    }
+
+    function showError(title, desc) {
+      app.innerHTML =
+        '<div class="state-box">' +
+          '<h2>' + escapeHtml(title) + '</h2>' +
+          '<p>' + escapeHtml(desc) + '</p>' +
+        '</div>';
+    }
+
+    function slotPlaceholderSvg(kind) {
+      var paths = {
+        helmet: 'M4 13a8 8 0 0 1 16 0v3h-4v-3a4 4 0 0 0-8 0v3H4v-3z',
+        chestplate: 'M6 4l4 2h4l4-2 3 3-3 4v9H6v-9L3 7l3-3z',
+        leggings: 'M6 3h12v18h-4v-9h-4v9H6V3z',
+        boots: 'M5 5h5v9h4l2 2v4H5V5zm10 0h4v9h-4V5z',
+        offhand: 'M12 2l8 4v6c0 5-3.4 9.7-8 11-4.6-1.3-8-6-8-11V6l8-4z'
+      };
+      var d = paths[kind] || '';
+      if (!d) return '';
+      return '<svg class="slot-placeholder" viewBox="0 0 24 24" fill="#222"><path d="' + d + '"/></svg>';
+    }
+
+    function spearSvg(material) {
+      var m = String(material || '').toLowerCase();
+      var tip = '#c0c0c0';
+      if (m.indexOf('wooden') >= 0) tip = '#9c7143';
+      else if (m.indexOf('stone') >= 0) tip = '#8f8f8f';
+      else if (m.indexOf('copper') >= 0) tip = '#d47c55';
+      else if (m.indexOf('golden') >= 0) tip = '#f5d042';
+      else if (m.indexOf('diamond') >= 0) tip = '#4ee8df';
+      else if (m.indexOf('netherite') >= 0) tip = '#5b5058';
+      return '<svg class="mc-item-img" viewBox="0 0 32 32"><path d="M5 27L20 12" stroke="#6b4a2b" stroke-width="4" stroke-linecap="square"/><polygon points="27,5 15,9 23,17" fill="' + tip + '" stroke="#1e1e1e" stroke-width="1.5"/></svg>';
+    }
+
+    function itemInnerHtml(item) {
+      if (!item) return '';
+      var mat = String(item.material || '').toLowerCase();
+      var isSpear = mat.indexOf('_spear') >= 0;
+      var imgHtml;
+      if (isSpear) {
+        imgHtml = spearSvg(mat);
+      } else {
+        var shortLabel = mat.replace(/_/g, ' ').split(' ').slice(0, 2).map(function (w) { return w.slice(0, 3).toUpperCase(); }).join(' ');
+        imgHtml =
+          '<img class="mc-item-img" src="' + ASSET_BASE + 'item/' + escapeHtml(mat) + '.png" ' +
+          'alt="' + escapeHtml(item.name || mat) + '" ' +
+          'data-fallback-block="' + ASSET_BASE + 'block/' + escapeHtml(mat) + '.png" ' +
+          'data-fallback-label="' + escapeHtml(shortLabel) + '">';
+      }
+      var countHtml = (item.amount && item.amount > 1)
+        ? '<span class="mc-count">' + Number(item.amount) + '</span>'
+        : '';
+      var durHtml = '';
+      if (item.maxDurability > 0 && item.durability >= 0 && item.durability < item.maxDurability) {
+        var pct = Math.max(0, Math.min(100, (item.durability / item.maxDurability) * 100));
+        var col = pct > 55 ? '#55ff55' : (pct > 25 ? '#ffff55' : '#ff5555');
+        durHtml = '<span class="mc-durability"><i style="width:' + pct.toFixed(1) + '%;background:' + col + '"></i></span>';
+      }
+      return imgHtml + countHtml + durHtml;
+    }
+
+    function buildTooltipHtml(item) {
+      var html = '<div class="mc-tooltip-name">' + renderMcText(item.nameRaw || item.name || item.material, '#ffffff') + '</div>';
+      if (Array.isArray(item.enchantments) && item.enchantments.length) {
+        item.enchantments.forEach(function (e) {
+          html += '<div class="mc-tooltip-line mc-tooltip-ench">' + escapeHtml(e.name + (e.level ? ' ' + e.level : '')) + '</div>';
+        });
+      }
+      if (Array.isArray(item.loreRaw) && item.loreRaw.length) {
+        html += '<div class="mc-tooltip-spacer"></div>';
+        item.loreRaw.forEach(function (line) {
+          if (!line || !String(line).trim()) {
+            html += '<div class="mc-tooltip-spacer"></div>';
+          } else {
+            html += '<div class="mc-tooltip-line">' + renderMcText(line, '#aa00aa') + '</div>';
+          }
+        });
+      } else if (Array.isArray(item.lore) && item.lore.length) {
+        html += '<div class="mc-tooltip-spacer"></div>';
+        item.lore.forEach(function (line) {
+          html += '<div class="mc-tooltip-line">' + escapeHtml(line) + '</div>';
+        });
+      }
+      var metaParts = [];
+      if (item.itemId) metaParts.push(item.itemId);
+      if (item.maxDurability > 0) metaParts.push('Durabilidad: ' + item.durability + '/' + item.maxDurability);
+      if (item.amount > 1) metaParts.push('Cantidad: ' + item.amount);
+      if (metaParts.length) {
+        html += '<div class="mc-tooltip-meta">' + escapeHtml(metaParts.join(' • ')) + '</div>';
+      }
+      return html;
+    }
+
+    function positionTooltip(clientX, clientY) {
+      var pad = 14;
+      tooltip.style.display = 'block';
+      var rect = tooltip.getBoundingClientRect();
+      var left = clientX + pad;
+      var top = clientY - 12;
+      if (left + rect.width > window.innerWidth - 10) {
+        left = Math.max(10, clientX - rect.width - pad);
+      }
+      if (top + rect.height > window.innerHeight - 10) {
+        top = Math.max(10, window.innerHeight - rect.height - 10);
+      }
+      if (top < 10) top = 10;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
+
+    function createSlot(item, placeholderKind) {
+      var div = document.createElement('div');
+      div.className = 'mc-slot';
+      if (item) {
+        div.classList.add('has-item');
+        if (Array.isArray(item.enchantments) && item.enchantments.length) {
+          div.classList.add('enchanted');
+        }
+        div.innerHTML = itemInnerHtml(item);
+        var img = div.querySelector('img.mc-item-img');
+        if (img) {
+          img.addEventListener('error', function onErr() {
+            var fbBlock = img.getAttribute('data-fallback-block');
+            if (fbBlock && img.src !== fbBlock) {
+              img.src = fbBlock;
+              img.removeAttribute('data-fallback-block');
+              return;
+            }
+            img.removeEventListener('error', onErr);
+            var span = document.createElement('span');
+            span.className = 'mc-item-fallback';
+            span.textContent = img.getAttribute('data-fallback-label') || '?';
+            img.replaceWith(span);
+          });
+        }
+        div.addEventListener('mouseenter', function (ev) {
+          tooltip.innerHTML = buildTooltipHtml(item);
+          positionTooltip(ev.clientX, ev.clientY);
+        });
+        div.addEventListener('mousemove', function (ev) {
+          positionTooltip(ev.clientX, ev.clientY);
+        });
+        div.addEventListener('mouseleave', function () {
+          tooltip.style.display = 'none';
+        });
+        div.addEventListener('click', function (ev) {
+          tooltip.innerHTML = buildTooltipHtml(item);
+          positionTooltip(ev.clientX, ev.clientY);
+        });
+      } else if (placeholderKind) {
+        div.innerHTML = slotPlaceholderSvg(placeholderKind);
+      }
+      return div;
+    }
+
+    function formatRemaining(ms) {
+      if (ms <= 0) return 'Expirado';
+      var totalSec = Math.floor(ms / 1000);
+      var m = Math.floor(totalSec / 60);
+      var s = totalSec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function renderInventory(row) {
+      var name = row.player_name || 'Jugador';
+      var uuid = row.player_uuid || '';
+      var inv = row.inventory_json || {};
+      var armor = Array.isArray(inv.armor) ? inv.armor : [null, null, null, null];
+      var main = Array.isArray(inv.main) ? inv.main : [];
+      var hotbar = Array.isArray(inv.hotbar) ? inv.hotbar : [];
+      var offhand = inv.offhand || null;
+      var expiresAt = new Date(row.expires_at).getTime();
+
+      document.title = 'Inventario de ' + name + ' | OdisseyMC';
+
+      var avatarUrl = uuid
+        ? 'https://mc-heads.net/avatar/' + encodeURIComponent(uuid) + '/64'
+        : 'https://mc-heads.net/avatar/' + encodeURIComponent(name) + '/64';
+      var bodyUrl = uuid
+        ? 'https://mc-heads.net/body/' + encodeURIComponent(uuid) + '/160'
+        : 'https://mc-heads.net/body/' + encodeURIComponent(name) + '/160';
+
+      app.innerHTML = '';
+
+      var header = document.createElement('div');
+      header.className = 'inv-header';
+      header.innerHTML =
+        '<img class="player-avatar" src="' + avatarUrl + '" alt="' + escapeHtml(name) + '">' +
+        '<div class="inv-header-meta">' +
+          '<h1 class="inv-title">Inventario de <span class="gold">' + escapeHtml(name) + '</span></h1>' +
+          '<p class="inv-sub"><span>Vista temporal de solo lectura</span><span>•</span><span>Pasa el mouse sobre cualquier objeto para ver su lore</span></p>' +
+        '</div>' +
+        '<div class="badge" id="expiry-badge">⏱ Expira en ' + formatRemaining(expiresAt - Date.now()) + '</div>';
+      app.appendChild(header);
+
+      var outer = document.createElement('div');
+      outer.className = 'mc-gui-outer';
+
+      var gui = document.createElement('div');
+      gui.className = 'mc-gui';
+
+      var topRow = document.createElement('div');
+      topRow.className = 'mc-top-row';
+
+      var armorCol = document.createElement('div');
+      armorCol.className = 'mc-armor-col';
+      var armorKinds = ['helmet', 'chestplate', 'leggings', 'boots'];
+      for (var a = 0; a < 4; a++) {
+        armorCol.appendChild(createSlot(armor[a] || null, armorKinds[a]));
+      }
+      topRow.appendChild(armorCol);
+
+      var playerBox = document.createElement('div');
+      playerBox.className = 'mc-player-box';
+      playerBox.innerHTML = '<img src="' + bodyUrl + '" alt="' + escapeHtml(name) + '">';
+      topRow.appendChild(playerBox);
+
+      var offhandCol = document.createElement('div');
+      offhandCol.className = 'mc-offhand-col';
+      offhandCol.appendChild(createSlot(offhand, 'offhand'));
+      topRow.appendChild(offhandCol);
+
+      var sideNote = document.createElement('div');
+      sideNote.className = 'mc-side-note';
+      sideNote.innerHTML = '<strong>ODISSEYMC</strong><span>Inventario compartido vía Discord ([inv])</span>';
+      topRow.appendChild(sideNote);
+
+      gui.appendChild(topRow);
+
+      var label = document.createElement('div');
+      label.className = 'mc-gui-label';
+      label.textContent = 'Inventario';
+      gui.appendChild(label);
+
+      var mainGrid = document.createElement('div');
+      mainGrid.className = 'mc-grid';
+      for (var m = 0; m < 27; m++) {
+        mainGrid.appendChild(createSlot(main[m] || null, null));
+      }
+      gui.appendChild(mainGrid);
+
+      var hotbarGrid = document.createElement('div');
+      hotbarGrid.className = 'mc-grid hotbar';
+      for (var h = 0; h < 9; h++) {
+        hotbarGrid.appendChild(createSlot(hotbar[h] || null, null));
+      }
+      gui.appendChild(hotbarGrid);
+
+      outer.appendChild(gui);
+      app.appendChild(outer);
+
+      var note = document.createElement('p');
+      note.className = 'readonly-note';
+      note.textContent = 'Este enlace es temporal y se desactiva automáticamente pasados 10 minutos.';
+      app.appendChild(note);
+
+      var badge = document.getElementById('expiry-badge');
+      var timer = setInterval(function () {
+        var rem = expiresAt - Date.now();
+        if (rem <= 0) {
+          clearInterval(timer);
+          if (badge) {
+            badge.classList.add('expired');
+            badge.textContent = 'Expirado';
+          }
+          showError('Este inventario ha expirado', 'Los enlaces compartidos con [inv] duran únicamente 10 minutos.');
+          return;
+        }
+        if (badge) badge.textContent = '⏱ Expira en ' + formatRemaining(rem);
+      }, 1000);
+    }
+
+    document.addEventListener('click', function (ev) {
+      if (!ev.target.closest || !ev.target.closest('.mc-slot.has-item')) {
+        tooltip.style.display = 'none';
+      }
+    });
+
+    var params = new URLSearchParams(window.location.search || '');
+    var id = (params.get('id') || '').trim();
+    if (!id || !/^[a-zA-Z0-9_-]{4,64}$/.test(id)) {
+      showError('Inventario no especificado', 'Abre un enlace válido compartido desde Discord usando [inv] en el servidor.');
+      return;
+    }
+
+    var cfg = window.DEFAULT_SITE_CONFIG || window.SITE_CONFIG || {};
+    var url = String(cfg.supabaseUrl || '').replace(/\/+$/, '');
+    var key = String(cfg.supabaseKey || '');
+    if (!url || !key) {
+      showError('Configuración incompleta', 'No se pudo encontrar la configuración de la base de datos.');
+      return;
+    }
+
+    fetch(url + '/rest/v1/player_inventories?id=eq.' + encodeURIComponent(id) + '&select=id,player_name,player_uuid,inventory_json,created_at,expires_at&limit=1', {
+      headers: {
+        apikey: key,
+        Authorization: 'Bearer ' + key,
+        Accept: 'application/json'
+      }
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) {
+          showError('Inventario no encontrado o expirado', 'Los enlaces generados con [inv] duran 10 minutos y luego se eliminan automáticamente.');
+          return;
+        }
+        var row = rows[0];
+        if (new Date(row.expires_at).getTime() <= Date.now()) {
+          showError('Este inventario ha expirado', 'Los enlaces generados con [inv] duran únicamente 10 minutos.');
+          return;
+        }
+        renderInventory(row);
+      })
+      .catch(function () {
+        showError('No se pudo cargar el inventario', 'Inténtalo de nuevo en unos segundos o verifica que el enlace siga vigente.');
+      });
+  })();
+  </script>
+</body>
+</html>
