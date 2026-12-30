@@ -1048,10 +1048,17 @@
       quads.sort(function (a, b) { return a.z - b.z; });
       var scale = 4.65;
       function proj(v) { return [c.width / 2 + v[0] * scale, c.height / 2 - v[1] * scale]; }
+      var faceCanvas = document.createElement('canvas');
+      faceCanvas.width = 8; faceCanvas.height = 8;
+      var faceCtx = faceCanvas.getContext('2d');
+      faceCtx.imageSmoothingEnabled = false;
       quads.forEach(function (q) {
         var p = q.vs.map(proj);
-        drawTexturedTri(ctx, skinImg, p[0], p[1], p[2], q.uv[0][0], q.uv[0][1], q.uv[1][0], q.uv[1][1], q.uv[2][0], q.uv[2][1], q.shade);
-        drawTexturedTri(ctx, skinImg, p[0], p[2], p[3], q.uv[0][0], q.uv[0][1], q.uv[2][0], q.uv[2][1], q.uv[3][0], q.uv[3][1], q.shade);
+        var u1 = q.uv[0][0], v1 = q.uv[0][1], u2 = q.uv[2][0], v2 = q.uv[2][1];
+        faceCtx.clearRect(0, 0, 8, 8);
+        faceCtx.drawImage(skinImg, u1, v1, u2 - u1, v2 - v1, 0, 0, 8, 8);
+        drawTexturedTri(ctx, faceCanvas, p[0], p[1], p[2], 0, 0, 8, 0, 8, 8, q.shade);
+        drawTexturedTri(ctx, faceCanvas, p[0], p[2], p[3], 0, 0, 8, 8, 0, 8, q.shade);
       });
       return c;
     }
