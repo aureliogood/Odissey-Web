@@ -220,6 +220,13 @@
       letter-spacing: 0.05em;
       margin-bottom: 6px;
     }
+    .mc-side-logo {
+      width: 100%;
+      max-width: 185px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+    }
 
     .mc-gui-label {
       color: #404040;
@@ -1214,7 +1221,7 @@
 
       var sideNote = document.createElement('div');
       sideNote.className = 'mc-side-note';
-      sideNote.innerHTML = '<strong>ODISSEYMC</strong><span>Inventario compartido vía Discord ([inv])</span>';
+      sideNote.innerHTML = '<img class="mc-side-logo" src="/img/logo-web.webp" alt="OdisseyMC">';
       topRow.appendChild(sideNote);
 
       gui.appendChild(topRow);
